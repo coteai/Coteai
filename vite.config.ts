@@ -13,18 +13,22 @@ export default defineConfig({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
       devOptions: {
-        enabled: true, // Habilita PWA também em dev
+        enabled: true,
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest,woff,woff2}'],
+        skipWaiting: true,
+        clientsClaim: true,
+        cleanupOutdatedCaches: true,
+        // NUNCA incluir html no precache para garantir que index.html sempre venha atualizado do servidor Nginx
+        globPatterns: ['**/*.{js,css,ico,png,svg,webmanifest,woff,woff2}'],
         runtimeCaching: [
           {
-            // Cache para chamadas de navegação (SPA fallback)
+            // Cache para chamadas de navegacao (SPA fallback) - sempre busca na rede primeiro
             urlPattern: ({ request }) => request.mode === 'navigate',
             handler: 'NetworkFirst',
             options: {
               cacheName: 'coteai-pages',
-              networkTimeoutSeconds: 5,
+              networkTimeoutSeconds: 3,
             },
           },
           {
@@ -44,7 +48,7 @@ export default defineConfig({
       manifest: {
         name: 'Cote AI - Cotações Inteligentes',
         short_name: 'Cote AI',
-        description: 'Plataforma de cotações de planos de saúde com inteligência artificial',
+        description: 'Plataforma de cotações de proteção veicular e benefícios com inteligência artificial',
         theme_color: '#3b82f6',
         background_color: '#020617',
         display: 'standalone',

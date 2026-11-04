@@ -18,8 +18,8 @@ class ErrorBoundary extends React.Component<
   }
 
   componentDidCatch(error: Error, info: React.ErrorInfo) {
-    console.error('🔴 [ErrorBoundary] Erro capturado:', error);
-    console.error('🔴 [ErrorBoundary] Info do componente:', info.componentStack);
+    console.error('⚠️ [ErrorBoundary] Erro capturado:', error);
+    console.error('⚠️ [ErrorBoundary] Info do componente:', info.componentStack);
     this.setState({ info });
   }
 
@@ -98,18 +98,28 @@ createRoot(document.getElementById('root')!).render(
   </React.StrictMode>,
 )
 
-// Registra o Service Worker para habilitar PWA (cache offline + instalação)
-registerSW({
+// Registra o Service Worker com atualização imediata sem reter versões antigas
+const updateSW = registerSW({
+  immediate: true,
   onNeedRefresh() {
-    // Nova versão disponível — recarrega automaticamente
-    console.log('[PWA] Nova versão disponível. Atualizando...')
-    window.location.reload()
+    console.log('[PWA] Nova versão disponível. Atualizando automaticamente...')
+    updateSW(true)
   },
   onOfflineReady() {
-    console.log('[PWA] App pronto para uso offline! ✅')
+    console.log('[PWA] App pronto para uso offline!')
   },
   onRegistered(registration) {
-    console.log('[PWA] Service Worker registrado com sucesso.', registration)
+    console.log('[PWA] Service Worker registrado com sucesso.')
+    if (registration) {
+      // Checa por atualizações a cada 15 minutos e ao focar a aba
+      setInterval(() => {
+        registration.update().catch(() => {})
+      }, 15 * 60 * 1000)
+
+      window.addEventListener('focus', () => {
+        registration.update().catch(() => {})
+      })
+    }
   },
   onRegisterError(error) {
     console.error('[PWA] Erro ao registrar Service Worker:', error)
