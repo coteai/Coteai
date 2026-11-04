@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Users, Plus, Edit3, Trash2, CheckCircle, X, Save, AlertCircle, Loader2, Search, Zap } from 'lucide-react';
+import { Users, Plus, Edit3, Trash2, CheckCircle, X, Save, AlertCircle, Loader2, Search, Zap, TrendingUp, Award, DollarSign, FileText } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { useAssociation } from '../../contexts/AssociationContext';
+import { normalizeCommercialStatus } from '../../utils/crmStatus';
 
 type Consultant = {
   id: string;
@@ -13,6 +14,11 @@ type Consultant = {
   senha?: string;
   ativo: boolean;
   created_at: string;
+  quotesCount?: number;
+  salesCount?: number;
+  revenue?: number;
+  convRateNum?: number;
+  convRate?: string;
 };
 
 const ConsultantsManager = () => {
@@ -25,17 +31,7 @@ const ConsultantsManager = () => {
   const [error, setError] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
 
-  // Busca ID da associação
-  useEffect(() => {
-    const init = async () => {
-      const defaultSlug = import.meta.env.VITE_DEFAULT_ASSOCIATION_SLUG || 'protemax';
-      const { data: assoc } = await supabase.from('associations').select('id').eq('slug', defaultSlug).single();
-      if (assoc) setAssociationId(assoc.id);
-    };
-    init();
-  }, []);
-
-  // Fetch Consultores
+  // Fetch Consultores e Estatísticas de Conversão
   useEffect(() => {
     if (associationId) {
       fetchConsultants();
@@ -43,15 +39,57 @@ const ConsultantsManager = () => {
   }, [associationId]);
 
   const fetchConsultants = async () => {
+    if (!associationId) return;
     setLoading(true);
-    const { data } = await supabase
-      .from('consultants')
-      .select('*')
-      .eq('association_id', associationId)
-      .order('created_at', { ascending: false });
-    
-    if (data) setConsultants(data as Consultant[]);
-    setLoading(false);
+    try {
+      const [{ data: consData }, { data: quotesData }] = await Promise.all([
+        supabase
+          .from('consultants')
+          .select('*')
+          .eq('association_id', associationId)
+          .order('created_at', { ascending: false }),
+        supabase
+          .from('quotes')
+          .select('id, consultant_id, status, mensalidade')
+          .eq('association_id', associationId),
+      ]);
+
+      const quotes = quotesData || [];
+      const statsMap: Record<string, { quotes: number; sales: number; revenue: number }> = {};
+
+      quotes.forEach((q) => {
+        if (q.consultant_id) {
+          if (!statsMap[q.consultant_id]) {
+            statsMap[q.consultant_id] = { quotes: 0, sales: 0, revenue: 0 };
+          }
+          statsMap[q.consultant_id].quotes++;
+          const st = normalizeCommercialStatus(q.status);
+          if (st === 'convertida') {
+            statsMap[q.consultant_id].sales++;
+            statsMap[q.consultant_id].revenue += Number(q.mensalidade) || 0;
+          }
+        }
+      });
+
+      const enriched: Consultant[] = (consData || []).map((c: any) => {
+        const stats = statsMap[c.id] || { quotes: 0, sales: 0, revenue: 0 };
+        const rate = stats.quotes > 0 ? (stats.sales / stats.quotes) * 100 : 0;
+        return {
+          ...c,
+          quotesCount: stats.quotes,
+          salesCount: stats.sales,
+          revenue: stats.revenue,
+          convRateNum: rate,
+          convRate: rate.toFixed(1),
+        };
+      });
+
+      setConsultants(enriched);
+    } catch (err) {
+      console.error('Erro ao buscar consultores:', err);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const openNew = () => {
@@ -60,7 +98,7 @@ const ConsultantsManager = () => {
       whatsapp: '',
       email: '',
       senha: '',
-      ativo: true
+      ativo: true,
     });
     setError('');
   };
@@ -80,7 +118,7 @@ const ConsultantsManager = () => {
       whatsapp: editingConsultant.whatsapp?.trim() || null,
       email: editingConsultant.email?.trim() || null,
       senha: editingConsultant.senha?.trim() || null,
-      ativo: editingConsultant.ativo ?? true
+      ativo: editingConsultant.ativo ?? true,
     };
 
     let err;
@@ -110,10 +148,20 @@ const ConsultantsManager = () => {
     await fetchConsultants();
   };
 
-  const filteredConsultants = consultants.filter(c => 
-    c.nome.toLowerCase().includes(searchTerm.toLowerCase()) || 
+  const filteredConsultants = consultants.filter((c) =>
+    c.nome.toLowerCase().includes(searchTerm.toLowerCase()) ||
     c.email?.toLowerCase().includes(searchTerm.toLowerCase())
   );
+
+  // Métricas agregadas da equipe
+  const totalConsultants = consultants.length;
+  const activeConsultants = consultants.filter((c) => c.ativo).length;
+  const totalTeamQuotes = consultants.reduce((acc, c) => acc + (c.quotesCount || 0), 0);
+  const totalTeamSales = consultants.reduce((acc, c) => acc + (c.salesCount || 0), 0);
+  const teamAvgRate = totalTeamQuotes > 0 ? ((totalTeamSales / totalTeamQuotes) * 100).toFixed(1) : '0.0';
+  const topPerformer = [...consultants]
+    .filter((c) => (c.quotesCount || 0) > 0)
+    .sort((a, b) => (b.convRateNum || 0) - (a.convRateNum || 0))[0] || null;
 
   return (
     <div className="space-y-5 md:space-y-8 max-w-7xl mx-auto">
@@ -121,7 +169,7 @@ const ConsultantsManager = () => {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-3">
         <div>
           <h1 className="premium-title text-2xl md:text-4xl uppercase tracking-tighter mb-1">Gestão de Equipe</h1>
-          <p className="text-slate-400 text-sm">Cadastre consultores e controle o acesso deles à plataforma.</p>
+          <p className="text-slate-400 text-sm">Acompanhe a performance, taxa de conversão e acessos dos consultores.</p>
         </div>
         <button onClick={openNew} className="premium-button flex items-center space-x-2 shrink-0 w-full sm:w-auto justify-center">
           <Plus size={18} />
@@ -129,16 +177,47 @@ const ConsultantsManager = () => {
         </button>
       </div>
 
+      {/* KPI Cards de Performance da Equipe */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+        <div className="glass-card p-4 rounded-2xl border border-white/5">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Total da Equipe</p>
+          <p className="text-2xl font-black text-white mt-1">{totalConsultants}</p>
+          <p className="text-[11px] text-zinc-500 mt-0.5">{activeConsultants} ativos na plataforma</p>
+        </div>
+
+        <div className="glass-card p-4 rounded-2xl border border-white/5">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-blue-400">Total de Cotações</p>
+          <p className="text-2xl font-black text-white mt-1">{totalTeamQuotes}</p>
+          <p className="text-[11px] text-zinc-500 mt-0.5">{totalTeamSales} vendas convertidas</p>
+        </div>
+
+        <div className="glass-card p-4 rounded-2xl border border-emerald-500/20 bg-emerald-500/5">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Taxa Média da Equipe</p>
+          <p className="text-2xl font-black text-emerald-400 mt-1">{teamAvgRate}%</p>
+          <p className="text-[11px] text-zinc-400 mt-0.5">Eficiência comercial geral</p>
+        </div>
+
+        <div className="glass-card p-4 rounded-2xl border border-violet-500/20 bg-violet-500/5">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-violet-400">Top Conversão</p>
+          <p className="text-xl font-black text-white mt-1 truncate">
+            {topPerformer ? topPerformer.nome.split(' ')[0] : '—'}
+          </p>
+          <p className="text-[11px] text-violet-400 font-bold mt-0.5 font-mono">
+            {topPerformer ? `${topPerformer.convRate}% (${topPerformer.salesCount} vendas)` : 'Sem vendas'}
+          </p>
+        </div>
+      </div>
+
       {/* FILTER TRAY */}
       <div className="glass-card p-3 rounded-xl flex flex-col sm:flex-row items-stretch sm:items-center gap-3 border border-white/5">
         <div className="relative flex-1">
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" />
-          <input 
-            type="text" 
-            placeholder="Buscar por nome ou e-mail..." 
+          <input
+            type="text"
+            placeholder="Buscar consultor por nome ou e-mail..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full bg-black/40 border border-white/10 rounded-lg pl-9 pr-4 py-2 text-white text-sm focus:outline-none focus:border-white/30 transition-all font-medium"
+            className="w-full bg-black/40 border border-white/10 rounded-lg pl-9 pr-4 py-2 text-white text-sm focus:outline-none focus:border-white/30 transition-all font-medium"
           />
         </div>
         <div className="text-sm text-zinc-500 font-medium">
@@ -146,103 +225,127 @@ const ConsultantsManager = () => {
         </div>
       </div>
 
-      {/* LIST/TABLE */}
+      {/* LIST/TABLE COM TAXA DE CONVERSÃO */}
       <div className="glass-panel overflow-hidden rounded-2xl">
         <div className="overflow-x-auto">
-        <table className="w-full text-left border-collapse min-w-[480px]">
-          <thead>
-            <tr>
-              <th className="p-3 border-b border-white/5 bg-white/5 text-xs font-black text-zinc-500 uppercase tracking-widest">Consultor</th>
-              <th className="p-3 border-b border-white/5 bg-white/5 text-xs font-black text-zinc-500 uppercase tracking-widest hidden md:table-cell">Contato</th>
-              <th className="p-3 border-b border-white/5 bg-white/5 text-xs font-black text-zinc-500 uppercase tracking-widest">Status</th>
-              <th className="p-3 border-b border-white/5 bg-white/5 text-xs font-black text-zinc-500 uppercase tracking-widest text-right">Ações</th>
-            </tr>
-          </thead>
-          <tbody>
-            {loading ? (
+          <table className="w-full text-left border-collapse min-w-[680px]">
+            <thead>
               <tr>
-                <td colSpan={4} className="p-12 text-center">
-                  <Loader2 size={32} className="animate-spin text-zinc-400 mx-auto" />
-                </td>
+                <th className="p-3.5 border-b border-white/5 bg-white/5 text-xs font-black text-zinc-400 uppercase tracking-widest">Consultor</th>
+                <th className="p-3.5 border-b border-white/5 bg-white/5 text-xs font-black text-zinc-400 uppercase tracking-widest text-center">Cotações</th>
+                <th className="p-3.5 border-b border-white/5 bg-white/5 text-xs font-black text-zinc-400 uppercase tracking-widest text-center">Vendas</th>
+                <th className="p-3.5 border-b border-white/5 bg-white/5 text-xs font-black text-emerald-400 uppercase tracking-widest text-center">Taxa de Conversão</th>
+                <th className="p-3.5 border-b border-white/5 bg-white/5 text-xs font-black text-zinc-400 uppercase tracking-widest hidden md:table-cell">Contato</th>
+                <th className="p-3.5 border-b border-white/5 bg-white/5 text-xs font-black text-zinc-400 uppercase tracking-widest text-center">Status</th>
+                <th className="p-3.5 border-b border-white/5 bg-white/5 text-xs font-black text-zinc-400 uppercase tracking-widest text-right">Ações</th>
               </tr>
-            ) : filteredConsultants.length === 0 ? (
-              <tr>
-                <td colSpan={4} className="p-12 text-center">
-                  <Users size={40} className="text-zinc-700 mx-auto mb-3" />
-                  <p className="text-white font-bold">Nenhum consultor encontrado</p>
-                  <p className="text-zinc-500 text-sm">Cadastre sua equipe para que eles gerem cotações.</p>
-                </td>
-              </tr>
-            ) : (
-              filteredConsultants.map((consultant) => (
-                <tr key={consultant.id} className="hover:bg-white/[0.02] transition-colors border-b border-white/5 group">
-                  <td className="p-3">
-                    <div className="flex items-center space-x-3">
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 border uppercase font-black text-xs
-                        ${consultant.ativo ? 'bg-white/10 border-white/20 text-white' : 'bg-white/5 border-white/10 text-zinc-500'}`}>
-                        {consultant.nome.charAt(0)}
-                      </div>
-                      <div className="flex flex-col min-w-0">
-                        <span className="font-bold text-white text-sm truncate">{consultant.nome}</span>
-                        <span className="text-xs text-zinc-500">{new Date(consultant.created_at).toLocaleDateString('pt-BR')}</span>
-                      </div>
-                    </div>
-                  </td>
-                  <td className="p-3 hidden md:table-cell">
-                    <div className="flex flex-col">
-                      <span className="text-sm font-medium text-zinc-300">{consultant.whatsapp || '—'}</span>
-                      <span className="text-xs text-zinc-500 font-mono">{consultant.email || '—'}</span>
-                    </div>
-                  </td>
-                  <td className="p-3">
-                    {consultant.ativo ? (
-                      <span className="inline-flex items-center space-x-1.5 px-2 py-1 rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-xs font-bold text-emerald-400">
-                        <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></div>
-                        <span>Ativo</span>
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center space-x-1.5 px-2 py-1 rounded-lg border border-zinc-700/50 bg-white/5 text-xs font-bold text-zinc-600">
-                        <div className="w-1.5 h-1.5 rounded-full bg-zinc-700"></div>
-                        <span>Inativo</span>
-                      </span>
-                    )}
-                  </td>
-                  <td className="p-3 text-right">
-                    <div className="flex justify-end items-center space-x-1">
-                      <button 
-                        onClick={() => toggleActive(consultant)}
-                        className={`p-1.5 rounded-lg transition-all ${
-                          consultant.ativo
-                            ? 'text-zinc-500 hover:bg-red-500/10 hover:text-red-400'
-                            : 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20'
-                        }`}
-                        title={consultant.ativo ? 'Bloquear' : 'Liberar'}
-                      >
-                        <CheckCircle size={15} />
-                      </button>
-                      <button 
-                        onClick={() => setEditingConsultant(consultant)}
-                        className="p-1.5 text-indigo-400 hover:bg-indigo-500/10 rounded-lg transition-colors"
-                      >
-                        <Edit3 size={15} />
-                      </button>
-                      <button 
-                        onClick={() => handleDelete(consultant.id)}
-                        className="p-1.5 text-red-500/50 hover:bg-red-500/10 hover:text-red-400 rounded-lg transition-colors"
-                      >
-                        <Trash2 size={15} />
-                      </button>
-                    </div>
+            </thead>
+            <tbody>
+              {loading ? (
+                <tr>
+                  <td colSpan={7} className="p-12 text-center">
+                    <Loader2 size={32} className="animate-spin text-zinc-400 mx-auto" />
                   </td>
                 </tr>
-              ))
-            )}
-          </tbody>
-        </table>
+              ) : filteredConsultants.length === 0 ? (
+                <tr>
+                  <td colSpan={7} className="p-12 text-center">
+                    <Users size={40} className="text-zinc-700 mx-auto mb-3" />
+                    <p className="text-white font-bold">Nenhum consultor encontrado</p>
+                    <p className="text-zinc-500 text-sm">Cadastre sua equipe para que eles gerem cotações.</p>
+                  </td>
+                </tr>
+              ) : (
+                filteredConsultants.map((consultant) => (
+                  <tr key={consultant.id} className="hover:bg-white/[0.02] transition-colors border-b border-white/5 group">
+                    <td className="p-3.5">
+                      <div className="flex items-center space-x-3">
+                        <div className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 border uppercase font-black text-xs
+                          ${consultant.ativo ? 'bg-white/10 border-white/20 text-white' : 'bg-white/5 border-white/10 text-zinc-500'}`}>
+                          {consultant.nome.charAt(0)}
+                        </div>
+                        <div className="flex flex-col min-w-0">
+                          <span className="font-bold text-white text-sm truncate">{consultant.nome}</span>
+                          <span className="text-xs text-zinc-500">{new Date(consultant.created_at).toLocaleDateString('pt-BR')}</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="p-3.5 text-center">
+                      <span className="font-mono text-sm text-zinc-200 font-bold">{consultant.quotesCount || 0}</span>
+                    </td>
+                    <td className="p-3.5 text-center">
+                      <span className="font-mono text-sm text-emerald-400 font-extrabold">{consultant.salesCount || 0}</span>
+                    </td>
+                    <td className="p-3.5 text-center">
+                      <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold font-mono border ${
+                        (consultant.convRateNum || 0) >= 15
+                          ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40 shadow-[0_0_10px_rgba(16,185,129,0.2)]'
+                          : (consultant.convRateNum || 0) >= 5
+                          ? 'bg-blue-500/20 text-blue-400 border-blue-500/30'
+                          : (consultant.quotesCount || 0) > 0
+                          ? 'bg-white/5 text-slate-300 border-white/10'
+                          : 'bg-zinc-800/40 text-zinc-500 border-zinc-700/30'
+                      }`}>
+                        {consultant.convRate || '0.0'}%
+                      </span>
+                    </td>
+                    <td className="p-3.5 hidden md:table-cell">
+                      <div className="flex flex-col">
+                        <span className="text-sm font-medium text-zinc-300">{consultant.whatsapp || '—'}</span>
+                        <span className="text-xs text-zinc-500 font-mono">{consultant.email || '—'}</span>
+                      </div>
+                    </td>
+                    <td className="p-3.5 text-center">
+                      {consultant.ativo ? (
+                        <span className="inline-flex items-center space-x-1.5 px-2 py-1 rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-xs font-bold text-emerald-400">
+                          <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></div>
+                          <span>Ativo</span>
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center space-x-1.5 px-2 py-1 rounded-lg border border-red-500/30 bg-red-500/10 text-xs font-bold text-red-400">
+                          <div className="w-1.5 h-1.5 rounded-full bg-red-400"></div>
+                          <span>Inativo</span>
+                        </span>
+                      )}
+                    </td>
+                    <td className="p-3.5 text-right">
+                      <div className="flex items-center justify-end space-x-1">
+                        <button
+                          onClick={() => toggleActive(consultant)}
+                          className={`p-1.5 rounded-lg transition-colors ${
+                            consultant.ativo
+                              ? 'text-zinc-500 hover:text-amber-400 hover:bg-amber-500/10'
+                              : 'text-zinc-500 hover:text-emerald-400 hover:bg-emerald-500/10'
+                          }`}
+                          title={consultant.ativo ? 'Bloquear' : 'Liberar'}
+                        >
+                          <CheckCircle size={15} />
+                        </button>
+                        <button
+                          onClick={() => setEditingConsultant(consultant)}
+                          className="p-1.5 text-indigo-400 hover:bg-indigo-500/10 rounded-lg transition-colors"
+                          title="Editar Consultor"
+                        >
+                          <Edit3 size={15} />
+                        </button>
+                        <button
+                          onClick={() => handleDelete(consultant.id)}
+                          className="p-1.5 text-red-500/50 hover:bg-red-500/10 hover:text-red-400 rounded-lg transition-colors"
+                          title="Remover Consultor"
+                        >
+                          <Trash2 size={15} />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
         </div>
       </div>
 
-      {/* ─── Modal Novo/Editar Consultor ──────────────────────────────────────── */}
+      {/* Modal Novo/Editar Consultor */}
       <AnimatePresence>
         {editingConsultant && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
@@ -269,7 +372,7 @@ const ConsultantsManager = () => {
 
                 <div>
                   <label className="block text-xs font-black text-zinc-500 uppercase tracking-widest mb-2">Nome Completo *</label>
-                  <input type="text" value={editingConsultant.nome}
+                  <input type="text" value={editingConsultant.nome || ''}
                     onChange={e => setEditingConsultant({ ...editingConsultant, nome: e.target.value })}
                     placeholder="Ex: João da Silva"
                     className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/30 transition-colors"
@@ -303,7 +406,7 @@ const ConsultantsManager = () => {
                       placeholder="••••••••"
                       className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/30 transition-colors font-mono"
                     />
-                    <button 
+                    <button
                       type="button"
                       onClick={() => setEditingConsultant({ ...editingConsultant, senha: Math.random().toString(36).slice(-8) })}
                       className="px-4 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-zinc-400 hover:text-white transition-colors flex items-center justify-center shrink-0"
@@ -351,4 +454,3 @@ const ConsultantsManager = () => {
 };
 
 export default ConsultantsManager;
-

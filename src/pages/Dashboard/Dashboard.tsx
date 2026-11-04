@@ -123,7 +123,8 @@ const Dashboard = () => {
     nao_convertidas: number;
   }>({ novas: 0, negociacao: 0, proposta_enviada: 0, convertidas: 0, nao_convertidas: 0 });
 
-  const [rankingTab, setRankingTab] = useState<'vendas' | 'cotacoes'>('vendas');
+  const [rankingTab, setRankingTab] = useState<'vendas' | 'cotacoes' | 'conversao'>('vendas');
+  const [conversionRanking, setConversionRanking] = useState<any[]>([]);
   const [salesRanking, setSalesRanking] = useState<any[]>([]);
   const [quotesRanking, setQuotesRanking] = useState<any[]>([]);
   const [chartData, setChartData] = useState<any[]>([]);
@@ -240,29 +241,36 @@ const Dashboard = () => {
         }
       });
 
-      const statsList = Object.values(consultantsMap);
+      const statsList = Object.values(consultantsMap).map(c => {
+        const rate = c.quotesCount > 0 ? (c.salesCount / c.quotesCount) * 100 : 0;
+        return {
+          ...c,
+          convRateNum: rate,
+          convRate: rate.toFixed(1),
+        };
+      });
 
       // Ranking por Vendas
       const bySales = [...statsList]
-        .sort((a, b) => b.salesCount - a.salesCount || b.quotesCount - a.quotesCount)
+        .sort((a, b) => b.salesCount - a.salesCount || b.convRateNum - a.convRateNum || b.quotesCount - a.quotesCount)
         .slice(0, 5)
-        .map((c, i) => ({
-          pos: i + 1,
-          ...c,
-          convRate: c.quotesCount > 0 ? ((c.salesCount / c.quotesCount) * 100).toFixed(0) : '0',
-        }));
+        .map((c, i) => ({ pos: i + 1, ...c }));
       setSalesRanking(bySales);
 
       // Ranking por Cotações Totais
       const byQuotes = [...statsList]
         .sort((a, b) => b.quotesCount - a.quotesCount || b.salesCount - a.salesCount)
         .slice(0, 5)
-        .map((c, i) => ({
-          pos: i + 1,
-          ...c,
-          convRate: c.quotesCount > 0 ? ((c.salesCount / c.quotesCount) * 100).toFixed(0) : '0',
-        }));
+        .map((c, i) => ({ pos: i + 1, ...c }));
       setQuotesRanking(byQuotes);
+
+      // Ranking por Taxa de Conversão Individual
+      const byConversion = [...statsList]
+        .filter(c => c.quotesCount > 0)
+        .sort((a, b) => b.convRateNum - a.convRateNum || b.salesCount - a.salesCount || b.quotesCount - a.quotesCount)
+        .slice(0, 5)
+        .map((c, i) => ({ pos: i + 1, ...c }));
+      setConversionRanking(byConversion);
 
       // 4. Veículos em Alta
       const vehiclesMap: Record<string, { name: string; tipo: string; count: number }> = {};
@@ -367,7 +375,14 @@ const Dashboard = () => {
     window.dispatchEvent(new CustomEvent('open-coteai-assistant', { detail: { query: promptQuery } }));
   };
 
-  const currentRanking = rankingTab === 'vendas' ? salesRanking : quotesRanking;
+  const currentRanking =
+    rankingTab === 'vendas'
+      ? salesRanking
+      : rankingTab === 'cotacoes'
+      ? quotesRanking
+      : conversionRanking;
+
+  const bestConsultant = conversionRanking.length > 0 ? conversionRanking[0] : null;
 
   return (
     <div className="space-y-6 md:space-y-8">
@@ -499,7 +514,8 @@ const Dashboard = () => {
             <StatCard
               title="Taxa de Conversão"
               value={`${kpis.conversionRate}%`}
-              change="Conversão cotação → venda"
+              subValue={bestConsultant ? `Top: ${bestConsultant.convRate}% (${bestConsultant.name.split(' ')[0]})` : undefined}
+              change="Média geral da associação"
               icon={TrendingUp}
               delay={0.4}
               accentHex={accentHex}
@@ -683,18 +699,18 @@ const Dashboard = () => {
               className="glass-card p-5 md:p-6 flex flex-col relative overflow-hidden"
               style={{ background: `linear-gradient(135deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0) 100%)` }}
             >
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                 <div>
                   <h3 className="premium-label text-slate-400">Ranking Comercial</h3>
-                  <p className="text-xs text-zinc-400">Liderança da equipe</p>
+                  <p className="text-xs text-zinc-400">Liderança da equipe & Taxa de Conversão</p>
                 </div>
-                {/* Tabs de Ranking */}
-                <div className="flex bg-black/40 border border-white/10 rounded-xl p-0.5">
+                {/* Tabs de Ranking: Vendas, Cotações e Conversão */}
+                <div className="flex bg-black/40 border border-white/10 rounded-xl p-0.5 self-start sm:self-auto">
                   <button
                     type="button"
                     onClick={() => setRankingTab('vendas')}
                     className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all ${
-                      rankingTab === 'vendas' ? 'bg-emerald-500 text-white' : 'text-zinc-400 hover:text-white'
+                      rankingTab === 'vendas' ? 'bg-emerald-500 text-white shadow-md' : 'text-zinc-400 hover:text-white'
                     }`}
                   >
                     Vendas
@@ -703,10 +719,19 @@ const Dashboard = () => {
                     type="button"
                     onClick={() => setRankingTab('cotacoes')}
                     className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all ${
-                      rankingTab === 'cotacoes' ? 'bg-blue-500 text-white' : 'text-zinc-400 hover:text-white'
+                      rankingTab === 'cotacoes' ? 'bg-blue-500 text-white shadow-md' : 'text-zinc-400 hover:text-white'
                     }`}
                   >
                     Cotações
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setRankingTab('conversao')}
+                    className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all ${
+                      rankingTab === 'conversao' ? 'bg-violet-500 text-white shadow-md' : 'text-zinc-400 hover:text-white'
+                    }`}
+                  >
+                    Taxa Conv.
                   </button>
                 </div>
               </div>
@@ -732,22 +757,47 @@ const Dashboard = () => {
                         >
                           {c.pos}
                         </div>
-                        <div>
-                          <p className="font-sans text-xs md:text-sm font-semibold truncate max-w-[130px] text-white">
-                            {c.name}
-                          </p>
-                          <p className="text-[10px] text-zinc-400">
-                            {c.quotesCount} cotações • {c.convRate}% conv.
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <p className="font-sans text-xs md:text-sm font-semibold truncate max-w-[110px] sm:max-w-[150px] text-white">
+                              {c.name}
+                            </p>
+                            <span className={`px-1.5 py-0.5 rounded-md text-[9px] font-bold font-mono border shrink-0 ${
+                              c.convRateNum >= 15
+                                ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40 shadow-[0_0_8px_rgba(16,185,129,0.2)]'
+                                : c.convRateNum >= 5
+                                ? 'bg-blue-500/20 text-blue-400 border-blue-500/30'
+                                : 'bg-white/5 text-slate-300 border-white/10'
+                            }`}>
+                              {c.convRate}% conv.
+                            </span>
+                          </div>
+                          <p className="text-[10px] text-zinc-400 mt-0.5">
+                            {c.salesCount} {c.salesCount === 1 ? 'venda' : 'vendas'} • {c.quotesCount} {c.quotesCount === 1 ? 'cotação' : 'cotações'}
                           </p>
                         </div>
                       </div>
 
-                      <div className="flex flex-col items-end relative z-10">
-                        <span className="font-mono text-sm text-white font-black">
-                          {rankingTab === 'vendas' ? c.salesCount : c.quotesCount}
+                      <div className="flex flex-col items-end relative z-10 shrink-0 ml-2">
+                        <span className={`font-mono text-sm font-black ${
+                          rankingTab === 'conversao'
+                            ? 'text-violet-400'
+                            : rankingTab === 'vendas'
+                            ? 'text-emerald-400'
+                            : 'text-blue-400'
+                        }`}>
+                          {rankingTab === 'vendas'
+                            ? c.salesCount
+                            : rankingTab === 'cotacoes'
+                            ? c.quotesCount
+                            : `${c.convRate}%`}
                         </span>
                         <span className="text-[9px] text-slate-400 uppercase font-bold tracking-tight">
-                          {rankingTab === 'vendas' ? 'Vendas' : 'Cots.'}
+                          {rankingTab === 'vendas'
+                            ? 'Vendas'
+                            : rankingTab === 'cotacoes'
+                            ? 'Cots.'
+                            : 'Conversão'}
                         </span>
                       </div>
                     </div>
