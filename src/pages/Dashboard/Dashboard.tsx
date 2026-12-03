@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import {
@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
+import { fetchAllRows } from '@/lib/supabasePagination';
 import { normalizeCommercialStatus, COMMERCIAL_STATUSES } from '../../utils/crmStatus';
 import { useAssociation } from '../../contexts/AssociationContext';
 import { getThemeConfig } from '../../utils/themePresets';
@@ -135,20 +136,20 @@ const Dashboard = () => {
   const themeConfig = getThemeConfig(associationData?.theme || 'emerald');
   const accentHex = themeConfig.primary;
 
-  useEffect(() => {
-    if (associationData?.id) {
-      fetchDashboardData();
-    }
-  }, [associationData]);
-
-  const fetchDashboardData = async () => {
-    setLoading(true);
+  const fetchDashboardData = useCallback(async (silent = false) => {
+    if (!associationData?.id) return;
+    if (!silent) setLoading(true);
 
     try {
-      const { data: quotesData, error } = await supabase
-        .from('quotes')
-        .select('id, created_at, status, mensalidade, plano_selecionado, modelo, valor_fipe, consultant_id, consultants(id, nome), vehicle_categories(tipo_veiculo)')
-        .eq('association_id', associationData?.id);
+      const { data: quotesData, error } = await fetchAllRows((from, to) =>
+        supabase
+          .from('quotes')
+          .select('id, created_at, status, mensalidade, plano_selecionado, modelo, valor_fipe, consultant_id, consultants(id, nome), vehicle_categories(tipo_veiculo)')
+          .eq('association_id', associationData.id)
+          .order('created_at', { ascending: false })
+          .order('id', { ascending: false })
+          .range(from, to)
+      );
 
       if (error) {
         console.error('Erro ao buscar cotações do dashboard:', error);
@@ -367,9 +368,51 @@ const Dashboard = () => {
     } catch (err) {
       console.error('Erro geral no Dashboard:', err);
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
-  };
+  }, [associationData?.id]);
+
+  useEffect(() => {
+    if (!associationData?.id) return;
+    fetchDashboardData(false);
+
+    let debounceTimer: ReturnType<typeof setTimeout> | null = null;
+    const scheduleSilentRefresh = () => {
+      if (debounceTimer) clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => {
+        fetchDashboardData(true);
+      }, 600);
+    };
+
+    const channel = supabase
+      .channel(`dashboard-quotes-${associationData.id}`)
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'quotes',
+          filter: `association_id=eq.${associationData.id}`,
+        },
+        () => {
+          scheduleSilentRefresh();
+        }
+      )
+      .subscribe();
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        fetchDashboardData(true);
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    return () => {
+      if (debounceTimer) clearTimeout(debounceTimer);
+      document.removeEventListener('visibilitychange', handleVisibility);
+      supabase.removeChannel(channel);
+    };
+  }, [associationData?.id, fetchDashboardData]);
 
   const handleOpenAiAssistant = (promptQuery?: string) => {
     window.dispatchEvent(new CustomEvent('open-coteai-assistant', { detail: { query: promptQuery } }));
@@ -411,7 +454,7 @@ const Dashboard = () => {
             <span className="sm:hidden">IA</span>
           </button>
           <button
-            onClick={fetchDashboardData}
+            onClick={() => fetchDashboardData(false)}
             disabled={loading}
             className="px-5 md:px-6 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider glass-card hover:scale-105 active:scale-95 transition-all text-white border-white/20 disabled:opacity-50 disabled:hover:scale-100 flex items-center gap-2 shadow-md"
           >

@@ -1,4 +1,5 @@
 ﻿import { supabase } from '@/lib/supabase';
+import { fetchAllRows } from '@/lib/supabasePagination';
 import type { CommercialStatus } from '../utils/crmStatus';
 import { normalizeCommercialStatus } from '../utils/crmStatus';
 
@@ -135,14 +136,9 @@ async function fetchSecureQuotes(ctx: AiContext, period?: PeriodFilter): Promise
   }
   if (!assocId) return [];
 
-  let query = supabase
-    .from('quotes')
-    .select('id, created_at, status, mensalidade, plano_selecionado, cliente_nome, cliente_whatsapp, placa, modelo, valor_fipe, consultant_id, consultants(id, nome)')
-    .eq('association_id', assocId);
-
-  // SEGURANÇA: Se for consultor, restringe OBRIGATORIAMENTE ao seu consultant_id
+  let consId: string | undefined;
   if (ctx.role === 'consultor') {
-    let consId = ctx.consultantId;
+    consId = ctx.consultantId;
     if (!consId) {
       try {
         const consultorSession = localStorage.getItem('consultor_session');
@@ -150,17 +146,30 @@ async function fetchSecureQuotes(ctx: AiContext, period?: PeriodFilter): Promise
       } catch (e) {}
     }
     if (!consId) return [];
-    query = query.eq('consultant_id', consId);
   }
 
-  if (period?.startDate) {
-    query = query.gte('created_at', period.startDate.toISOString());
-  }
-  if (period?.endDate) {
-    query = query.lte('created_at', period.endDate.toISOString());
-  }
+  const { data, error } = await fetchAllRows((from, to) => {
+    let query = supabase
+      .from('quotes')
+      .select('id, created_at, status, mensalidade, plano_selecionado, cliente_nome, cliente_whatsapp, placa, modelo, valor_fipe, consultant_id, consultants(id, nome)')
+      .eq('association_id', assocId);
 
-  const { data, error } = await query;
+    // SEGURANÇA: Se for consultor, restringe OBRIGATORIAMENTE ao seu consultant_id
+    if (consId) {
+      query = query.eq('consultant_id', consId);
+    }
+    if (period?.startDate) {
+      query = query.gte('created_at', period.startDate.toISOString());
+    }
+    if (period?.endDate) {
+      query = query.lte('created_at', period.endDate.toISOString());
+    }
+
+    return query
+      .order('created_at', { ascending: false })
+      .order('id', { ascending: false })
+      .range(from, to);
+  });
   if (error) {
     console.error('Erro na consulta segura do assistente:', error);
     return [];

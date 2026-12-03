@@ -5,6 +5,7 @@ import {
   Sparkles, Send, XCircle, LayoutGrid, ListFilter, ChevronRight
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
+import { fetchAllRows } from '@/lib/supabasePagination';
 import { useConsultorAuth } from '../../contexts/ConsultorAuthContext';
 import { useAssociation } from '../../contexts/AssociationContext';
 import { getThemeConfig } from '../../utils/themePresets';
@@ -45,21 +46,29 @@ const ConsultorVendas = () => {
       // Otimização de Performance: campos necessários leves
       const selectFields = 'id, created_at, updated_at, status, mensalidade, plano_selecionado, cliente_nome, cliente_whatsapp, placa, modelo, valor_fipe, consultant_id, observacoes';
       
-      let { data, error } = await supabase
-        .from('quotes')
-        .select(selectFields)
-        .eq('consultant_id', consultor.id)
-        .eq('association_id', associationData.id)
-        .order('created_at', { ascending: false });
+      let { data, error } = await fetchAllRows<any>((from, to) =>
+        supabase
+          .from('quotes')
+          .select(selectFields)
+          .eq('consultant_id', consultor.id)
+          .eq('association_id', associationData.id)
+          .order('created_at', { ascending: false })
+          .order('id', { ascending: false })
+          .range(from, to)
+      );
 
       if (error && (error.code === '42703' || error.code === 'PGRST204' || String(error.message || '').includes('does not exist') || String(error.message || '').includes('Could not find'))) {
         const minimalFields = 'id, created_at, status, mensalidade, plano_selecionado, cliente_nome, cliente_whatsapp, placa, modelo, valor_fipe, consultant_id';
-        const retry = await supabase
-          .from('quotes')
-          .select(minimalFields)
-          .eq('consultant_id', consultor.id)
-          .eq('association_id', associationData.id)
-          .order('created_at', { ascending: false });
+        const retry = await fetchAllRows<any>((from, to) =>
+          supabase
+            .from('quotes')
+            .select(minimalFields)
+            .eq('consultant_id', consultor.id)
+            .eq('association_id', associationData.id)
+            .order('created_at', { ascending: false })
+            .order('id', { ascending: false })
+            .range(from, to)
+        );
         data = retry.data;
         error = retry.error;
       }

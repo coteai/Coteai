@@ -6,6 +6,7 @@ import {
   Sparkles, Send, TrendingUp, LayoutGrid, ListFilter, Filter, ChevronRight
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
+import { fetchAllRows } from '@/lib/supabasePagination';
 import { useAssociation } from '../../contexts/AssociationContext';
 import type { CommercialStatus, CrmMetrics } from '../../utils/crmStatus';
 import {
@@ -44,20 +45,28 @@ const QuotesManager = () => {
       // Otimização de Performance: busca apenas os campos necessários (sem planos_cotados que é pesado)
       const selectFields = 'id, created_at, updated_at, status, mensalidade, plano_selecionado, cliente_nome, cliente_whatsapp, placa, modelo, valor_fipe, consultant_id, observacoes, consultants(id, nome)';
       
-      let { data: qData, error: qError } = await supabase
-        .from('quotes')
-        .select(selectFields)
-        .eq('association_id', assocId)
-        .order('created_at', { ascending: false });
+      let { data: qData, error: qError } = await fetchAllRows<any>((from, to) =>
+        supabase
+          .from('quotes')
+          .select(selectFields)
+          .eq('association_id', assocId)
+          .order('created_at', { ascending: false })
+          .order('id', { ascending: false })
+          .range(from, to)
+      );
 
       // Fallback gracioso se updated_at ou observacoes ainda nao existirem no banco
       if (qError && (qError.code === '42703' || qError.code === 'PGRST204' || String(qError.message || '').includes('does not exist') || String(qError.message || '').includes('Could not find'))) {
         const minimalFields = 'id, created_at, status, mensalidade, plano_selecionado, cliente_nome, cliente_whatsapp, placa, modelo, valor_fipe, consultant_id, consultants(id, nome)';
-        const retry = await supabase
-          .from('quotes')
-          .select(minimalFields)
-          .eq('association_id', assocId)
-          .order('created_at', { ascending: false });
+        const retry = await fetchAllRows<any>((from, to) =>
+          supabase
+            .from('quotes')
+            .select(minimalFields)
+            .eq('association_id', assocId)
+            .order('created_at', { ascending: false })
+            .order('id', { ascending: false })
+            .range(from, to)
+        );
         qData = retry.data;
         qError = retry.error;
       }

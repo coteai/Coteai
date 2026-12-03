@@ -5,6 +5,7 @@ import {
   Loader2, Send, XCircle, Sparkles, AlertTriangle, ArrowUpRight, ChevronRight
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
+import { fetchAllRows } from '@/lib/supabasePagination';
 import { useConsultorAuth } from '../../contexts/ConsultorAuthContext';
 import { useAssociation } from '../../contexts/AssociationContext';
 import { getThemeConfig } from '../../utils/themePresets';
@@ -94,12 +95,16 @@ const ConsultorDashboard = () => {
 
     try {
       // Isolamento estrito: busca apenas cotacoes deste consultor nesta associacao
-      const { data, error } = await supabase
-        .from('quotes')
-        .select('*')
-        .eq('consultant_id', consultor.id)
-        .eq('association_id', associationData.id)
-        .order('created_at', { ascending: false });
+      const { data, error } = await fetchAllRows((from, to) =>
+        supabase
+          .from('quotes')
+          .select('*')
+          .eq('consultant_id', consultor.id)
+          .eq('association_id', associationData.id)
+          .order('created_at', { ascending: false })
+          .order('id', { ascending: false })
+          .range(from, to)
+      );
 
       if (!error && data) {
         setQuotes(data);

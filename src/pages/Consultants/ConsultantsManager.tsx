@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Users, Plus, Edit3, Trash2, CheckCircle, X, Save, AlertCircle, Loader2, Search, Zap, TrendingUp, Award, DollarSign, FileText } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
+import { fetchAllRows } from '@/lib/supabasePagination';
 import { useAssociation } from '../../contexts/AssociationContext';
 import { normalizeCommercialStatus } from '../../utils/crmStatus';
 
@@ -48,10 +49,15 @@ const ConsultantsManager = () => {
           .select('*')
           .eq('association_id', associationId)
           .order('created_at', { ascending: false }),
-        supabase
-          .from('quotes')
-          .select('id, consultant_id, status, mensalidade')
-          .eq('association_id', associationId),
+        fetchAllRows((from, to) =>
+          supabase
+            .from('quotes')
+            .select('id, consultant_id, status, mensalidade')
+            .eq('association_id', associationId)
+            .order('created_at', { ascending: false })
+            .order('id', { ascending: false })
+            .range(from, to)
+        ),
       ]);
 
       const quotes = quotesData || [];
