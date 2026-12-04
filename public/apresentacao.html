@@ -152,21 +152,30 @@
     .media-frame img {
       display: block; width: auto; max-width: 100%; height: auto;
     }
-    .interactive-hint {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
-      letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue-soft);
-      background: rgba(59, 130, 246, 0.09); border: 1px solid rgba(59, 130, 246, 0.26);
-      padding: 4px 11px; border-radius: 999px; margin-bottom: 8px;
+    @keyframes blueBtnPulse {
+      0%, 100% {
+        border-color: rgba(59, 130, 246, 0.28);
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.0);
+        background: rgba(59, 130, 246, 0.05);
+      }
+      50% {
+        border-color: rgba(96, 165, 250, 0.85);
+        box-shadow: 0 0 14px rgba(59, 130, 246, 0.42);
+        background: rgba(59, 130, 246, 0.16);
+      }
     }
-    .pulse-dot {
-      width: 6px; height: 6px; border-radius: 50%; background: var(--blue-soft);
-      animation: pulseRing 2s infinite; flex-shrink: 0;
+    .tab-btn:not(.active) {
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #93C5FD;
+      animation: blueBtnPulse 2.1s ease-in-out infinite;
     }
-    @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(96, 165, 250, 0.75); }
-      70% { box-shadow: 0 0 0 7px rgba(96, 165, 250, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(96, 165, 250, 0); }
+    .demo-btn:not(.selected) {
+      animation: blueBtnPulse 2.1s ease-in-out infinite;
+    }
+    .media-zoom {
+      border-color: rgba(59, 130, 246, 0.45) !important;
+      color: #93C5FD !important;
+      animation: blueBtnPulse 2.3s ease-in-out infinite;
     }
     .media-zoom {
       position: absolute; bottom: 10px; right: 10px;
@@ -405,7 +414,7 @@
     <section class="slide" data-title="Motor de Cotações & Precificação">
       <div class="slide-inner split-left-visual">
         <div>
-          <div class="interactive-hint"><span class="pulse-dot"></span> Interativo • Clique para alternar</div><br/><div class="tab-bar" data-tabbar="s4">
+          <div class="tab-bar" data-tabbar="s4">
             <button class="tab-btn active" onclick="switchTab('s4', 0, this)">Máquina de Cotação</button>
             <button class="tab-btn" onclick="switchTab('s4', 1, this)">Como Funciona (3 Passos)</button>
           </div>
@@ -492,7 +501,7 @@
     <section class="slide" data-title="Propostas PDF & WhatsApp">
       <div class="slide-inner split-left-visual">
         <div>
-          <div class="interactive-hint"><span class="pulse-dot"></span> Interativo • Clique para ver as 2 páginas</div><br/><div class="tab-bar" data-tabbar="s6">
+          <div class="tab-bar" data-tabbar="s6">
             <button class="tab-btn active" onclick="switchTab('s6', 0, this)">Capa &amp; Coberturas</button>
             <button class="tab-btn" onclick="switchTab('s6', 1, this)">Comparativo de Planos</button>
           </div>
@@ -546,10 +555,10 @@
             <div class="section-tag"><span class="section-tag-line"></span> 07 • Central de Vendas &amp; CRM</div>
             <h2 style="margin-bottom:0;">Pipeline Kanban em 5 etapas com controle financeiro por coluna</h2>
           </div>
-          <div style="display:flex; flex-direction:column; align-items:flex-end;"><div class="interactive-hint"><span class="pulse-dot"></span> Interativo • Clique para testar</div><div class="tab-bar" data-tabbar="s7" style="margin-bottom:0;">
+          <div class="tab-bar" data-tabbar="s7" style="margin-bottom:0;">
             <button class="tab-btn active" onclick="switchTab('s7', 0, this)">Pipeline Real</button>
             <button class="tab-btn" onclick="switchTab('s7', 1, this)">Simulação de Etapas</button>
-          </div></div>
+          </div>
         </div>
 
         <div data-pane-group="s7" style="margin-bottom:18px;">
@@ -599,10 +608,10 @@
             <div class="section-tag"><span class="section-tag-line"></span> 08 • Visão Global</div>
             <h2 style="margin-bottom:0;">Dashboard em tempo real &amp; Conversão Individual por Consultor</h2>
           </div>
-          <div style="display:flex; flex-direction:column; align-items:flex-end;"><div class="interactive-hint"><span class="pulse-dot"></span> Interativo • Alterne a visualização</div><div class="tab-bar" data-tabbar="s8" style="margin-bottom:0;">
+          <div class="tab-bar" data-tabbar="s8" style="margin-bottom:0;">
             <button class="tab-btn active" onclick="switchTab('s8', 0, this)">Visão Global &amp; Funil</button>
             <button class="tab-btn" onclick="switchTab('s8', 1, this)">Curva 14 Dias &amp; Ranking</button>
-          </div></div>
+          </div>
         </div>
 
         <div data-pane-group="s8" style="margin-bottom:18px;">
@@ -680,14 +689,14 @@
             <div class="section-tag"><span class="section-tag-line"></span> 10 • Operação de Sinistros</div>
             <h2 style="margin-bottom:0;">Gestão completa de Eventos e Rastreamento pelo Associado</h2>
           </div>
-          <div style="display:flex; flex-direction:column; align-items:flex-end;"><div class="interactive-hint"><span class="pulse-dot"></span> Interativo • Navegue pelas 6 telas do evento</div><div class="tab-bar" data-tabbar="s10" style="margin-bottom:0;">
+          <div class="tab-bar" data-tabbar="s10" style="margin-bottom:0;">
             <button class="tab-btn active" onclick="switchTab('s10', 0, this)">Resumo</button>
             <button class="tab-btn" onclick="switchTab('s10', 1, this)">Etapas</button>
             <button class="tab-btn" onclick="switchTab('s10', 2, this)">Orçamentos</button>
             <button class="tab-btn" onclick="switchTab('s10', 3, this)">Peças</button>
             <button class="tab-btn" onclick="switchTab('s10', 4, this)">Arquivos</button>
             <button class="tab-btn" onclick="switchTab('s10', 5, this)">Visão Associado</button>
-          </div></div>
+          </div>
         </div>
 
         <div data-pane-group="s10">
@@ -794,7 +803,7 @@
           <p class="lead">Sem filtros complexos ou planilhas: o Cote AI Manager consulta a base real em tempo real e responde em segundos.</p>
 
           <div style="margin:18px 0;">
-            <div class="interactive-hint"><span class="pulse-dot"></span> Interativo • Clique em uma pergunta para testar</div>
+            
             <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:12px;">
               <button class="demo-btn selected" onclick="selectAiPrompt(0, this)">Compare este mês com o mês passado</button>
               <button class="demo-btn" onclick="selectAiPrompt(1, this)">Quem tem melhor taxa de conversão na equipe?</button>
