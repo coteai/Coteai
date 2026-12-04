@@ -135,20 +135,38 @@
     }
     .benefit-strip p { font-size: 0.85rem; line-height: 1.48; color: #E2E8F0; }
 
-    /* Clean Borderless-Feel Media Frame */
+    /* Clean Media Frame hugging exact image bounds (no sidebars) */
+    .media-center { display: flex; flex-direction: column; align-items: center; width: 100%; }
     .media-frame {
-      position: relative; border-radius: 12px; overflow: hidden;
-      cursor: zoom-in; background: #04091A;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
-      border: 1px solid rgba(255,255,255,0.06);
+      position: relative; display: inline-block; width: fit-content; max-width: 100%; margin: 0 auto;
+      border-radius: 12px; overflow: hidden;
+      cursor: zoom-in; background: transparent;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255,255,255,0.08);
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
     .media-frame:hover {
-      border-color: rgba(59,130,246,0.35);
+      border-color: rgba(59,130,246,0.45);
       transform: translateY(-2px);
     }
     .media-frame img {
-      display: block; width: 100%; height: auto; object-fit: cover;
+      display: block; width: auto; max-width: 100%; height: auto;
+    }
+    .interactive-hint {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue-soft);
+      background: rgba(59, 130, 246, 0.09); border: 1px solid rgba(59, 130, 246, 0.26);
+      padding: 4px 11px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .pulse-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--blue-soft);
+      animation: pulseRing 2s infinite; flex-shrink: 0;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(96, 165, 250, 0.75); }
+      70% { box-shadow: 0 0 0 7px rgba(96, 165, 250, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(96, 165, 250, 0); }
     }
     .media-zoom {
       position: absolute; bottom: 10px; right: 10px;
@@ -387,18 +405,18 @@
     <section class="slide" data-title="Motor de Cotações & Precificação">
       <div class="slide-inner split-left-visual">
         <div>
-          <div class="tab-bar" data-tabbar="s4">
+          <div class="interactive-hint"><span class="pulse-dot"></span> Interativo • Clique para alternar</div><br/><div class="tab-bar" data-tabbar="s4">
             <button class="tab-btn active" onclick="switchTab('s4', 0, this)">Máquina de Cotação</button>
             <button class="tab-btn" onclick="switchTab('s4', 1, this)">Como Funciona (3 Passos)</button>
           </div>
           <div data-pane-group="s4">
-            <div class="tab-pane active" data-idx="0">
+            <div class="tab-pane active" data-idx="0" style="text-align:center;">
               <div class="media-frame" onclick="openLightbox('./apresentacao-assets/maquina_cotacao.jpg', 'Máquina de Cotação — Consulta por Categoria, Placa e UF')">
                 <img src="./apresentacao-assets/maquina_cotacao.jpg" alt="Máquina de Cotação" />
-                <span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Ampliar</span>
+                <span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Clique para ampliar</span>
               </div>
             </div>
-            <div class="tab-pane" data-idx="1">
+            <div class="tab-pane" data-idx="1" style="text-align:center;">
               <div class="surface-block">
                 <div class="compare-row"><strong>01. Categoria, Placa e UF</strong>Selecione Carro, Moto ou Caminhão e informe a placa para buscar versões na FIPE.</div>
                 <div class="compare-row"><strong>02. Aplicação Automática de Regras</strong>O motor cruza a faixa FIPE com os planos e benefícios configurados pela associação.</div>
@@ -464,7 +482,7 @@
         <div>
           <div class="media-frame" onclick="openLightbox('./apresentacao-assets/estimativa_ia.jpg', 'Estimativa IA — Análise Completa do Veículo')">
             <img src="./apresentacao-assets/estimativa_ia.jpg" alt="Estimativa IA" style="max-height:470px; object-fit:contain;" />
-            <span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Ampliar</span>
+            <span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Clique para ampliar</span>
           </div>
         </div>
       </div>
@@ -474,21 +492,21 @@
     <section class="slide" data-title="Propostas PDF & WhatsApp">
       <div class="slide-inner split-left-visual">
         <div>
-          <div class="tab-bar" data-tabbar="s6">
+          <div class="interactive-hint"><span class="pulse-dot"></span> Interativo • Clique para ver as 2 páginas</div><br/><div class="tab-bar" data-tabbar="s6">
             <button class="tab-btn active" onclick="switchTab('s6', 0, this)">Capa &amp; Coberturas</button>
             <button class="tab-btn" onclick="switchTab('s6', 1, this)">Comparativo de Planos</button>
           </div>
           <div data-pane-group="s6">
-            <div class="tab-pane active" data-idx="0">
+            <div class="tab-pane active" data-idx="0" style="text-align:center;">
               <div class="media-frame" onclick="openLightbox('./apresentacao-assets/proposta_p1.jpg', 'Proposta PDF — Capa White-Label, Dados do Veículo e Coberturas')">
                 <img src="./apresentacao-assets/proposta_p1.jpg" alt="Proposta Página 1" style="max-height:460px; object-fit:contain;" />
-                <span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Ampliar</span>
+                <span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Clique para ampliar</span>
               </div>
             </div>
-            <div class="tab-pane" data-idx="1">
+            <div class="tab-pane" data-idx="1" style="text-align:center;">
               <div class="media-frame" onclick="openLightbox('./apresentacao-assets/proposta_p2.jpg', 'Proposta PDF — Comparativo Estrutural de Benefícios entre Planos')">
                 <img src="./apresentacao-assets/proposta_p2.jpg" alt="Proposta Página 2" style="max-height:460px; object-fit:contain;" />
-                <span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Ampliar</span>
+                <span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Clique para ampliar</span>
               </div>
             </div>
           </div>
@@ -528,20 +546,20 @@
             <div class="section-tag"><span class="section-tag-line"></span> 07 • Central de Vendas &amp; CRM</div>
             <h2 style="margin-bottom:0;">Pipeline Kanban em 5 etapas com controle financeiro por coluna</h2>
           </div>
-          <div class="tab-bar" data-tabbar="s7" style="margin-bottom:0;">
+          <div style="display:flex; flex-direction:column; align-items:flex-end;"><div class="interactive-hint"><span class="pulse-dot"></span> Interativo • Clique para testar</div><div class="tab-bar" data-tabbar="s7" style="margin-bottom:0;">
             <button class="tab-btn active" onclick="switchTab('s7', 0, this)">Pipeline Real</button>
             <button class="tab-btn" onclick="switchTab('s7', 1, this)">Simulação de Etapas</button>
-          </div>
+          </div></div>
         </div>
 
         <div data-pane-group="s7" style="margin-bottom:18px;">
-          <div class="tab-pane active" data-idx="0">
+          <div class="tab-pane active" data-idx="0" style="text-align:center;">
             <div class="media-frame" onclick="openLightbox('./apresentacao-assets/crm_kanban.jpg', 'Central de Vendas & CRM — Pipeline Kanban Completo')">
               <img src="./apresentacao-assets/crm_kanban.jpg" alt="CRM Kanban" style="max-height:365px; object-fit:contain;" />
-              <span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Ampliar</span>
+              <span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Clique para ampliar</span>
             </div>
           </div>
-          <div class="tab-pane" data-idx="1">
+          <div class="tab-pane" data-idx="1" style="text-align:center;">
             <div class="surface-block">
               <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:14px;">
                 <button class="demo-btn selected" onclick="selectCrmStage(0, this)">1. Novas Cotações</button>
@@ -581,23 +599,23 @@
             <div class="section-tag"><span class="section-tag-line"></span> 08 • Visão Global</div>
             <h2 style="margin-bottom:0;">Dashboard em tempo real &amp; Conversão Individual por Consultor</h2>
           </div>
-          <div class="tab-bar" data-tabbar="s8" style="margin-bottom:0;">
+          <div style="display:flex; flex-direction:column; align-items:flex-end;"><div class="interactive-hint"><span class="pulse-dot"></span> Interativo • Alterne a visualização</div><div class="tab-bar" data-tabbar="s8" style="margin-bottom:0;">
             <button class="tab-btn active" onclick="switchTab('s8', 0, this)">Visão Global &amp; Funil</button>
             <button class="tab-btn" onclick="switchTab('s8', 1, this)">Curva 14 Dias &amp; Ranking</button>
-          </div>
+          </div></div>
         </div>
 
         <div data-pane-group="s8" style="margin-bottom:18px;">
-          <div class="tab-pane active" data-idx="0">
+          <div class="tab-pane active" data-idx="0" style="text-align:center;">
             <div class="media-frame" onclick="openLightbox('./apresentacao-assets/dash_global.jpg', 'Dashboard — KPIs Globais e Funil de Vendas do CRM')">
               <img src="./apresentacao-assets/dash_global.jpg" alt="Dashboard Global" style="max-height:365px; object-fit:contain;" />
-              <span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Ampliar</span>
+              <span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Clique para ampliar</span>
             </div>
           </div>
-          <div class="tab-pane" data-idx="1">
+          <div class="tab-pane" data-idx="1" style="text-align:center;">
             <div class="media-frame" onclick="openLightbox('./apresentacao-assets/dash_ranking.jpg', 'Dashboard — Atividade dos Últimos 14 Dias e Ranking por Taxa de Conversão')">
               <img src="./apresentacao-assets/dash_ranking.jpg" alt="Dashboard Ranking" style="max-height:365px; object-fit:contain;" />
-              <span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Ampliar</span>
+              <span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Clique para ampliar</span>
             </div>
           </div>
         </div>
@@ -662,65 +680,65 @@
             <div class="section-tag"><span class="section-tag-line"></span> 10 • Operação de Sinistros</div>
             <h2 style="margin-bottom:0;">Gestão completa de Eventos e Rastreamento pelo Associado</h2>
           </div>
-          <div class="tab-bar" data-tabbar="s10" style="margin-bottom:0;">
+          <div style="display:flex; flex-direction:column; align-items:flex-end;"><div class="interactive-hint"><span class="pulse-dot"></span> Interativo • Navegue pelas 6 telas do evento</div><div class="tab-bar" data-tabbar="s10" style="margin-bottom:0;">
             <button class="tab-btn active" onclick="switchTab('s10', 0, this)">Resumo</button>
             <button class="tab-btn" onclick="switchTab('s10', 1, this)">Etapas</button>
             <button class="tab-btn" onclick="switchTab('s10', 2, this)">Orçamentos</button>
             <button class="tab-btn" onclick="switchTab('s10', 3, this)">Peças</button>
             <button class="tab-btn" onclick="switchTab('s10', 4, this)">Arquivos</button>
             <button class="tab-btn" onclick="switchTab('s10', 5, this)">Visão Associado</button>
-          </div>
+          </div></div>
         </div>
 
         <div data-pane-group="s10">
-          <div class="tab-pane active" data-idx="0">
+          <div class="tab-pane active" data-idx="0" style="text-align:center;">
             <div class="split-left-visual" style="grid-template-columns:1.25fr 0.75fr; gap:28px;">
-              <div class="media-frame" onclick="openLightbox('./apresentacao-assets/evt_resumo.jpg', 'Evento — Resumo, Custo Total Aprovado e Link Público')"><img src="./apresentacao-assets/evt_resumo.jpg" alt="Evento Resumo" style="max-height:390px; object-fit:contain;" /><span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Ampliar</span></div>
+              <div class="media-frame" onclick="openLightbox('./apresentacao-assets/evt_resumo.jpg', 'Evento — Resumo, Custo Total Aprovado e Link Público')"><img src="./apresentacao-assets/evt_resumo.jpg" alt="Evento Resumo" style="max-height:390px; object-fit:contain;" /><span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Clique para ampliar</span></div>
               <div>
                 <div class="ed-point"><h4>Visão Geral do Sinistro</h4><p>Reúne veículo segurado, proprietário, relato dos danos, custo total aprovado e status atual em uma única tela.</p></div>
                 <div class="benefit-strip" style="margin-top:20px;"><div class="benefit-strip-label">Link Público Pronto</div><p>Gera automaticamente um token exclusivo para envio ao associado no WhatsApp.</p></div>
               </div>
             </div>
           </div>
-          <div class="tab-pane" data-idx="1">
+          <div class="tab-pane" data-idx="1" style="text-align:center;">
             <div class="split-left-visual" style="grid-template-columns:1.25fr 0.75fr; gap:28px;">
-              <div class="media-frame" onclick="openLightbox('./apresentacao-assets/evt_etapas.jpg', 'Evento — Fluxo de 8 Etapas e Histórico Cronológico')"><img src="./apresentacao-assets/evt_etapas.jpg" alt="Evento Etapas" style="max-height:390px; object-fit:contain;" /><span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Ampliar</span></div>
+              <div class="media-frame" onclick="openLightbox('./apresentacao-assets/evt_etapas.jpg', 'Evento — Fluxo de 8 Etapas e Histórico Cronológico')"><img src="./apresentacao-assets/evt_etapas.jpg" alt="Evento Etapas" style="max-height:390px; object-fit:contain;" /><span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Clique para ampliar</span></div>
               <div>
                 <div class="ed-point"><h4>Fluxo em 8 Etapas Configuráveis</h4><p>Aberto → Vistoria → Orçamentos → Aprovado → Peças compradas → Em reparo → Concluído → Entregue.</p></div>
                 <div class="benefit-strip" style="margin-top:20px;"><div class="benefit-strip-label">Auditoria Completa</div><p>Cada avanço registra usuário, data, hora e observação no histórico cronológico.</p></div>
               </div>
             </div>
           </div>
-          <div class="tab-pane" data-idx="2">
+          <div class="tab-pane" data-idx="2" style="text-align:center;">
             <div class="split-left-visual" style="grid-template-columns:1.25fr 0.75fr; gap:28px;">
-              <div class="media-frame" onclick="openLightbox('./apresentacao-assets/evt_orcamentos.jpg', 'Evento — Comparativo de Orçamentos com Trava Única')"><img src="./apresentacao-assets/evt_orcamentos.jpg" alt="Evento Orçamentos" style="max-height:390px; object-fit:contain;" /><span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Ampliar</span></div>
+              <div class="media-frame" onclick="openLightbox('./apresentacao-assets/evt_orcamentos.jpg', 'Evento — Comparativo de Orçamentos com Trava Única')"><img src="./apresentacao-assets/evt_orcamentos.jpg" alt="Evento Orçamentos" style="max-height:390px; object-fit:contain;" /><span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Clique para ampliar</span></div>
               <div>
                 <div class="ed-point"><h4>Comparativo de Oficinas</h4><p>Cadastre orçamentos concorrentes lado a lado com destaque automático para o menor valor e prazo.</p></div>
                 <div class="benefit-strip" style="margin-top:20px;"><div class="benefit-strip-label">Trava de Segurança</div><p>Garante tecnicamente que apenas 1 orçamento seja aprovado por evento, atualizando o custo total.</p></div>
               </div>
             </div>
           </div>
-          <div class="tab-pane" data-idx="3">
+          <div class="tab-pane" data-idx="3" style="text-align:center;">
             <div class="split-left-visual" style="grid-template-columns:1.25fr 0.75fr; gap:28px;">
-              <div class="media-frame" onclick="openLightbox('./apresentacao-assets/evt_pecas.jpg', 'Evento — Controle de Peças e Status de Entrega')"><img src="./apresentacao-assets/evt_pecas.jpg" alt="Evento Peças" style="max-height:390px; object-fit:contain;" /><span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Ampliar</span></div>
+              <div class="media-frame" onclick="openLightbox('./apresentacao-assets/evt_pecas.jpg', 'Evento — Controle de Peças e Status de Entrega')"><img src="./apresentacao-assets/evt_pecas.jpg" alt="Evento Peças" style="max-height:390px; object-fit:contain;" /><span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Clique para ampliar</span></div>
               <div>
                 <div class="ed-point"><h4>Rastreio de Peças</h4><p>Controle individual de cada item comprado (fornecedor, valor unitário e status: A Caminho / Recebida).</p></div>
                 <div class="benefit-strip" style="margin-top:20px;"><div class="benefit-strip-label">Zero Gargalo de Oficina</div><p>A equipe acompanha se o reparo está parado por falta de peça ou aguardando entrega.</p></div>
               </div>
             </div>
           </div>
-          <div class="tab-pane" data-idx="4">
+          <div class="tab-pane" data-idx="4" style="text-align:center;">
             <div class="split-left-visual" style="grid-template-columns:1.25fr 0.75fr; gap:28px;">
-              <div class="media-frame" onclick="openLightbox('./apresentacao-assets/evt_arquivos.jpg', 'Evento — Anexos, Vistorias, BO e Notas Fiscais')"><img src="./apresentacao-assets/evt_arquivos.jpg" alt="Evento Arquivos" style="max-height:390px; object-fit:contain;" /><span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Ampliar</span></div>
+              <div class="media-frame" onclick="openLightbox('./apresentacao-assets/evt_arquivos.jpg', 'Evento — Anexos, Vistorias, BO e Notas Fiscais')"><img src="./apresentacao-assets/evt_arquivos.jpg" alt="Evento Arquivos" style="max-height:390px; object-fit:contain;" /><span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Clique para ampliar</span></div>
               <div>
                 <div class="ed-point"><h4>Dossiê Digital do Evento</h4><p>Centralize fotos da avaria, boletim de ocorrência, laudo de vistoria e notas fiscais em repositório privado.</p></div>
                 <div class="benefit-strip" style="margin-top:20px;"><div class="benefit-strip-label">Organização Total</div><p>Nunca mais perca um documento ou nota fiscal em conversas antigas de WhatsApp.</p></div>
               </div>
             </div>
           </div>
-          <div class="tab-pane" data-idx="5">
+          <div class="tab-pane" data-idx="5" style="text-align:center;">
             <div class="split-left-visual" style="grid-template-columns:1.25fr 0.75fr; gap:28px;">
-              <div class="media-frame" onclick="openLightbox('./apresentacao-assets/portal_publico.jpg', 'Portal Público do Associado — Acompanhamento sem Login')"><img src="./apresentacao-assets/portal_publico.jpg" alt="Portal Público" style="max-height:390px; object-fit:contain;" /><span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Ampliar</span></div>
+              <div class="media-frame" onclick="openLightbox('./apresentacao-assets/portal_publico.jpg', 'Portal Público do Associado — Acompanhamento sem Login')"><img src="./apresentacao-assets/portal_publico.jpg" alt="Portal Público" style="max-height:390px; object-fit:contain;" /><span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Clique para ampliar</span></div>
               <div>
                 <div class="ed-point"><h4>Experiência do Associado</h4><p>Tela pública sem senha exibindo progresso da recuperação e atualizações recentes direto no celular.</p></div>
                 <div class="benefit-strip" style="margin-top:20px;"><div class="benefit-strip-label">Menos Chamados no Suporte</div><p>Não expõe valores internos de oficina e oferece botão direto para falar no WhatsApp.</p></div>
@@ -740,7 +758,7 @@
 
         <div class="media-frame" style="margin-bottom:22px;" onclick="openLightbox('./apresentacao-assets/indicadores.jpg', 'Indicadores Comerciais & Operacionais — 8 Métricas Estratégicas')">
           <img src="./apresentacao-assets/indicadores.jpg" alt="Indicadores Comerciais" style="max-height:285px; object-fit:contain;" />
-          <span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Ampliar</span>
+          <span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Clique para ampliar</span>
         </div>
 
         <div class="cols-3">
@@ -764,10 +782,10 @@
     <section class="slide" data-title="Cote AI Manager (Assistente IA)">
       <div class="slide-inner split-left-visual">
         <div>
-          <div class="media-frame" onclick="openLightbox('./apresentacao-assets/ai_manager.jpg', 'Cote AI Manager — Assistente Inteligente Conectado aos Dados Reais')">
-            <img src="./apresentacao-assets/ai_manager.jpg" alt="Cote AI Manager" style="max-height:460px; object-fit:contain;" />
-            <span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Ampliar</span>
-          </div>
+          <div class="media-center"><div class="media-frame" onclick="openLightbox('./apresentacao-assets/ai_manager.jpg', 'Cote AI Manager — Assistente Inteligente Conectado aos Dados Reais')">
+            <img src="./apresentacao-assets/ai_manager.jpg" alt="Cote AI Manager" style="max-height:460px;" />
+            <span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Clique para ampliar</span>
+          </div></div>
         </div>
 
         <div>
@@ -776,7 +794,7 @@
           <p class="lead">Sem filtros complexos ou planilhas: o Cote AI Manager consulta a base real em tempo real e responde em segundos.</p>
 
           <div style="margin:18px 0;">
-            <div style="font-family:'JetBrains Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.12em; color:var(--blue-soft); margin-bottom:8px;">Teste exemplos de perguntas:</div>
+            <div class="interactive-hint"><span class="pulse-dot"></span> Interativo • Clique em uma pergunta para testar</div>
             <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:12px;">
               <button class="demo-btn selected" onclick="selectAiPrompt(0, this)">Compare este mês com o mês passado</button>
               <button class="demo-btn" onclick="selectAiPrompt(1, this)">Quem tem melhor taxa de conversão na equipe?</button>
