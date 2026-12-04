@@ -365,95 +365,57 @@
       align-items: center;
     }
 
-    /* Slide 02 — Origem da Evolução (Vídeo de fundo + Foto do segundo momento) */
+    /* Slide 02 — Origem da Evolução (Vídeo claro, estruturado e sem cortes) */
     .origin-slide {
       position: relative;
       overflow: hidden;
-    }
-    .origin-bg-video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
-      opacity: 0.36;
-      filter: saturate(0.88) contrast(1.06);
-      z-index: 0;
-      pointer-events: none;
-    }
-    .origin-bg-scrim {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 28% 35%, rgba(59, 130, 246, 0.14) 0%, transparent 55%),
-        linear-gradient(105deg, rgba(2, 6, 23, 0.72) 0%, rgba(2, 6, 23, 0.56) 45%, rgba(2, 6, 23, 0.88) 100%);
-      z-index: 1;
-      pointer-events: none;
     }
     .origin-content {
       position: relative;
       z-index: 2;
       display: grid;
-      grid-template-columns: 0.78fr 1.22fr;
-      gap: 36px;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 40px;
       align-items: center;
     }
-    .origin-photo-card {
+    .origin-video-stage {
+      position: relative;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 10px;
+      justify-content: center;
+      height: min(74vh, 530px);
+      aspect-ratio: 9 / 16;
+      max-width: 100%;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      background: radial-gradient(circle at 50% 45%, rgba(59, 130, 246, 0.14), rgba(2, 6, 23, 0.85) 80%);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72), 0 0 40px rgba(59, 130, 246, 0.08);
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
-    .origin-photo-frame {
-      border-radius: 14px;
-      border-color: rgba(59, 130, 246, 0.32);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+    .origin-video-stage:hover {
+      border-color: rgba(96, 165, 250, 0.55);
+      transform: translateY(-2px);
     }
-    .origin-photo-frame img {
-      max-height: 410px;
-      width: auto;
-      object-fit: cover;
-      object-position: center 15%;
-    }
-    .origin-photo-caption {
-      font-size: 11.5px;
-      line-height: 1.45;
-      color: var(--text-secondary);
-      text-align: center;
-      max-width: 320px;
-      background: rgba(2, 6, 23, 0.65);
-      padding: 6px 12px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    .origin-video-main {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: brightness(1.08) contrast(1.04);
+      -webkit-mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 78%, transparent 100%);
+      mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 78%, transparent 100%);
     }
     .origin-glass {
-      padding: 24px 28px;
+      padding: 26px 30px;
       border-radius: 16px;
-      background: rgba(2, 6, 23, 0.68);
-      border: 1px solid rgba(59, 130, 246, 0.24);
+      background: rgba(11, 17, 32, 0.74);
+      border: 1px solid rgba(59, 130, 246, 0.22);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
-    }
-    .origin-video-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-family: 'Inter', sans-serif;
-      font-size: 12px;
-      font-weight: 600;
-      color: #93C5FD;
-      background: rgba(59, 130, 246, 0.12);
-      border: 1px solid rgba(59, 130, 246, 0.4);
-      padding: 8px 14px;
-      border-radius: 9px;
-      cursor: pointer;
-      animation: blueBtnPulse 2.1s ease-in-out infinite;
-    }
-    .origin-video-btn:hover {
-      background: rgba(59, 130, 246, 0.24);
-      color: #FFF;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
     }
     .lightbox-video {
       max-width: 100%;
@@ -556,22 +518,14 @@
         grid-template-columns: 1fr;
         margin: 24px 0;
       }
-      .origin-slide {
-        overflow: hidden;
-      }
-      .origin-bg-video {
-        object-position: center top;
-        opacity: 0.30;
-      }
       .origin-content {
         grid-template-columns: 1fr !important;
         gap: 18px !important;
       }
-      .origin-photo-frame img {
-        max-height: 390px !important;
-        width: 100% !important;
-        object-fit: cover;
-        object-position: center 15%;
+      .origin-video-stage {
+        height: 410px;
+        width: auto;
+        max-width: 100%;
       }
       .origin-glass {
         padding: 18px 16px;
@@ -637,22 +591,12 @@
 
     <!-- INICIO_BLOCO_ORIGEM_EVENTO (Remova este <section> se quiser voltar para a versão genérica) -->
     <section class="slide origin-slide" data-title="Daquela Conversa à Evolução">
-      <video class="origin-bg-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="apresentacao-assets/origem-canto.jpg">
-        <source src="apresentacao-assets/origem-conversa.mp4" type="video/mp4" />
-      </video>
-      <div class="origin-bg-scrim"></div>
-
       <div class="slide-inner origin-content">
-        <div class="origin-photo-card">
-          <div class="media-frame origin-photo-frame" onclick="openLightbox('apresentacao-assets/origem-canto.jpg', 'Momento em que saímos para um canto separado para analisar o sistema de perto')">
-            <img src="apresentacao-assets/origem-canto.jpg" alt="Conversa reservada no evento analisando o sistema no celular" />
-            <span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Clique para ampliar</span>
-          </div>
-          <p class="origin-photo-caption">Logo após o vídeo ao fundo: quando saímos para um canto para analisar a plataforma no detalhe.</p>
-          <button type="button" class="origin-video-btn" onclick="openLightboxVideo('apresentacao-assets/origem-conversa.mp4', 'Registro da conversa inicial no evento — onde tudo começou')">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            <span>Ver vídeo completo do encontro</span>
-          </button>
+        <div class="origin-video-stage" onclick="openLightboxVideo('apresentacao-assets/origem-conversa.mp4', 'Registro da conversa inicial no evento — onde tudo começou')">
+          <video class="origin-video-main" autoplay muted loop playsinline webkit-playsinline preload="auto">
+            <source src="apresentacao-assets/origem-conversa.mp4" type="video/mp4" />
+          </video>
+          <span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg> Ver com som / Ampliar</span>
         </div>
 
         <div class="origin-glass">
@@ -663,7 +607,7 @@
           <div class="editorial-points">
             <div class="ed-point">
               <h4>01 • A escuta e o direcionamento</h4>
-              <p>Na conversa do vídeo ao fundo, você parou para ouvir com atenção, chamou para um canto separado e mostrou com clareza o que precisava ser adaptado.</p>
+              <p>Naquele dia você parou para ouvir com atenção, chamou para conversarmos de perto e mostrou com clareza o que precisava ser adaptado.</p>
             </div>
             <div class="ed-point">
               <h4>02 • Meses entendendo a operação por dentro</h4>
@@ -1477,7 +1421,7 @@
       current = idx;
       slides.forEach((s, i) => {
         s.classList.toggle('active', i === current);
-        const bgVid = s.querySelector('video.origin-bg-video');
+        const bgVid = s.querySelector('video.origin-video-main');
         if (bgVid) {
           if (i === current) {
             bgVid.muted = true;
