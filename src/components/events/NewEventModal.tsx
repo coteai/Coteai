@@ -1,4 +1,5 @@
 ﻿import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ShieldAlert, Car, User, Calendar, FileText } from 'lucide-react';
 import type { Evento, EventoTipo, SgaAssociado, SgaVeiculo } from '../../types/events';
@@ -82,20 +83,20 @@ export const NewEventModal: React.FC<NewEventModalProps> = ({
     }
   };
 
-  if (!isOpen) return null;
+  if (!isOpen || typeof document === 'undefined') return null;
 
-  return (
+  return createPortal(
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto bg-black/80 backdrop-blur-md">
+      <div className="fixed inset-0 z-[9999] flex items-end sm:items-center justify-center p-0 sm:p-6 bg-black/80 backdrop-blur-md">
         <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 15 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 15 }}
-          className="relative w-full max-w-xl rounded-3xl border border-white/10 bg-[#0B1120] text-white shadow-2xl overflow-hidden"
+          className="relative w-full max-w-xl max-h-[92dvh] flex flex-col rounded-t-3xl sm:rounded-3xl border border-white/10 bg-[#0B1120] text-white shadow-2xl overflow-hidden"
           style={{ boxShadow: `0 25px 60px -15px rgba(0,0,0,0.8), 0 0 30px ${accentHex}15` }}
         >
           {/* Header */}
-          <div className="flex items-center justify-between px-6 py-5 border-b border-white/10 bg-white/[0.02]">
+          <div className="shrink-0 flex items-center justify-between px-4 sm:px-6 py-4 sm:py-5 border-b border-white/10 bg-white/[0.02]">
             <div className="flex items-center space-x-3">
               <div
                 className="p-2.5 rounded-2xl border"
@@ -118,7 +119,7 @@ export const NewEventModal: React.FC<NewEventModalProps> = ({
           </div>
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="p-6 space-y-4">
+          <form onSubmit={handleSubmit} className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-4 styled-scrollbar">
             <div>
               <label className="text-xs text-zinc-300 font-bold block mb-1.5 flex items-center space-x-1.5">
                 <User size={14} style={{ color: accentHex }} />
@@ -224,6 +225,7 @@ export const NewEventModal: React.FC<NewEventModalProps> = ({
           </form>
         </motion.div>
       </div>
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 };

@@ -1,4 +1,5 @@
-﻿import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Copy, Check, ShieldAlert, FileText, Clock, Wrench, DollarSign, Image as ImageIcon } from 'lucide-react';
 import { isDemoMode } from '../../lib/demoMode';
@@ -56,12 +57,19 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
   const [historico, setHistorico] = useState<EventoHistorico[]>([]);
   const [arquivos, setArquivos] = useState<EventoArquivo[]>([]);
   const [copiedLink, setCopiedLink] = useState(false);
+  const bodyScrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (evento && isOpen) {
       loadDetails(evento.id, evento.associacao_id);
     }
   }, [evento, isOpen]);
+
+  useEffect(() => {
+    if (bodyScrollRef.current) {
+      bodyScrollRef.current.scrollTop = 0;
+    }
+  }, [activeTab, evento?.id, isOpen]);
 
   const loadDetails = async (eventoId: string, assocId: string) => {
     const [etps, orcs, pcs, hst, arqs] = await Promise.all([
@@ -138,35 +146,37 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
   };
 
   const tabs = [
-    { id: 'resumo', label: 'Resumo', icon: <FileText size={16} /> },
-    { id: 'etapas', label: 'Etapas & Linha do Tempo', icon: <Clock size={16} /> },
-    { id: 'pecas', label: `Peças (${pecas.length})`, icon: <Wrench size={16} /> },
-    { id: 'orcamentos', label: `Orçamentos (${orcamentos.length})`, icon: <DollarSign size={16} /> },
-    { id: 'arquivos', label: `Arquivos (${arquivos.length})`, icon: <ImageIcon size={16} /> },
+    { id: 'resumo', label: 'Resumo', icon: <FileText size={15} /> },
+    { id: 'etapas', label: 'Etapas', icon: <Clock size={15} /> },
+    { id: 'pecas', label: 'Peças', count: pecas.length, icon: <Wrench size={15} /> },
+    { id: 'orcamentos', label: 'Orçamentos', count: orcamentos.length, icon: <DollarSign size={15} /> },
+    { id: 'arquivos', label: 'Arquivos', count: arquivos.length, icon: <ImageIcon size={15} /> },
   ] as const;
 
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto bg-black/80 backdrop-blur-md">
+      <div className="fixed inset-0 z-[9999] flex items-end sm:items-center justify-center p-0 sm:p-6 bg-black/80 backdrop-blur-md">
         <motion.div
           initial={{ opacity: 0, scale: 0.96, y: 15 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 15 }}
           transition={{ duration: 0.25 }}
-          className="relative w-full max-w-5xl max-h-[92vh] flex flex-col rounded-3xl border border-white/10 bg-[#0B1120] text-white shadow-2xl overflow-hidden"
+          className="relative w-full max-w-5xl h-[92dvh] sm:h-auto sm:max-h-[90dvh] flex flex-col rounded-t-3xl sm:rounded-3xl border border-white/10 bg-[#0B1120] text-white shadow-2xl overflow-hidden"
           style={{ boxShadow: `0 25px 60px -15px rgba(0,0,0,0.8), 0 0 30px ${accentHex}15` }}
         >
           {/* Header */}
-          <div className="flex items-center justify-between px-6 py-5 border-b border-white/10 bg-white/[0.02]">
-            <div className="flex items-center space-x-3">
+          <div className="shrink-0 flex items-center justify-between gap-3 px-4 sm:px-6 py-4 sm:py-5 border-b border-white/10 bg-white/[0.02]">
+            <div className="flex items-center space-x-3 min-w-0">
               <div
-                className="p-2.5 rounded-2xl border"
+                className="p-2.5 rounded-2xl border shrink-0"
                 style={{ backgroundColor: `${accentHex}18`, borderColor: `${accentHex}40`, color: accentHex }}
               >
                 <ShieldAlert size={22} />
               </div>
-              <div>
-                <div className="flex items-center space-x-2.5">
+              <div className="min-w-0">
+                <div className="flex items-center space-x-2.5 flex-wrap gap-y-1">
                   <span className="font-mono text-sm sm:text-base font-bold text-white tracking-wider">
                     {evento.protocolo}
                   </span>
@@ -188,27 +198,28 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                       : 'Aberto'}
                   </span>
                 </div>
-                <p className="text-xs text-zinc-400 mt-0.5">
+                <p className="text-xs text-zinc-400 mt-0.5 truncate">
                   {evento.tipo.toUpperCase()} • Ocorrência em{' '}
                   {new Date(evento.data_ocorrencia).toLocaleDateString('pt-BR')}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center space-x-2">
+            <div className="flex items-center space-x-2 shrink-0">
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="hidden sm:flex items-center space-x-1.5 px-3 py-1.5 rounded-xl border border-white/10 text-xs font-semibold text-zinc-300 hover:text-white hover:bg-white/5 transition-all"
+                className="flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-white/10 text-xs font-semibold text-zinc-300 hover:text-white hover:bg-white/5 transition-all"
                 title="Copiar link público de acompanhamento"
               >
                 {copiedLink ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
-                <span>{copiedLink ? 'Copiado!' : 'Link Público'}</span>
+                <span className="hidden sm:inline">{copiedLink ? 'Copiado!' : 'Link Público'}</span>
               </button>
               <button
                 type="button"
                 onClick={onClose}
                 className="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-white/10 transition-colors"
+                aria-label="Fechar detalhes do evento"
               >
                 <X size={20} />
               </button>
@@ -216,30 +227,62 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
           </div>
 
           {/* Abas */}
-          <div className="flex items-center space-x-2 px-6 pt-3 border-b border-white/5 overflow-x-auto styled-scrollbar bg-black/20">
-            {tabs.map((tab) => {
-              const isActive = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center space-x-2 px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold transition-all border-b-2 whitespace-nowrap ${
-                    isActive
-                      ? 'border-white text-white bg-white/5'
-                      : 'border-transparent text-zinc-400 hover:text-zinc-200'
-                  }`}
-                  style={isActive ? { borderColor: accentHex, color: accentHex } : {}}
-                >
-                  {tab.icon}
-                  <span>{tab.label}</span>
-                </button>
-              );
-            })}
+          <div className="shrink-0 px-4 sm:px-6 py-2.5 border-b border-white/10 bg-[#070B14]/70">
+            <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-white/[0.03] border border-white/10 overflow-x-auto no-scrollbar touch-pan-x snap-x snap-mandatory">
+              {tabs.map((tab) => {
+                const isActive = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={(e) => {
+                      setActiveTab(tab.id);
+                      e.currentTarget.scrollIntoView({
+                        behavior: 'smooth',
+                        inline: 'center',
+                        block: 'nearest',
+                      });
+                    }}
+                    className={`shrink-0 sm:flex-1 snap-center flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all border whitespace-nowrap ${
+                      isActive
+                        ? 'text-white shadow-sm'
+                        : 'border-transparent text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.04]'
+                    }`}
+                    style={
+                      isActive
+                        ? {
+                            borderColor: `${accentHex}55`,
+                            backgroundColor: `${accentHex}1F`,
+                            color: '#FFFFFF',
+                          }
+                        : undefined
+                    }
+                  >
+                    <span style={isActive ? { color: accentHex } : undefined} className="shrink-0">
+                      {tab.icon}
+                    </span>
+                    <span>{tab.label}</span>
+                    {'count' in tab && typeof tab.count === 'number' && (
+                      <span
+                        className={`px-1.5 py-0.5 rounded-md text-[10px] font-bold leading-none ${
+                          isActive ? 'bg-white/15 text-white' : 'bg-white/5 text-zinc-400'
+                        }`}
+                      >
+                        {tab.count}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {/* Conteúdo das Abas */}
-          <div className="flex-1 overflow-y-auto p-6 space-y-6 styled-scrollbar">
+          <div
+            ref={bodyScrollRef}
+            className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain p-4 sm:p-6 space-y-5 sm:space-y-6 styled-scrollbar"
+            style={{ paddingBottom: 'max(env(safe-area-inset-bottom), 1.5rem)' }}
+          >
             {activeTab === 'resumo' && (
               <EventOverviewTab
                 evento={evento}
@@ -287,6 +330,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
           </div>
         </motion.div>
       </div>
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 };

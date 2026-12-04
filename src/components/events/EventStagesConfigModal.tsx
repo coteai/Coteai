@@ -1,4 +1,5 @@
 ﻿import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Settings, MessageSquare, Check, Loader2 } from 'lucide-react';
 import type { EventoEtapaConfig } from '../../types/events';
@@ -63,20 +64,20 @@ export const EventStagesConfigModal: React.FC<Props> = ({
     }
   };
 
-  if (!isOpen) return null;
+  if (!isOpen || typeof document === 'undefined') return null;
 
-  return (
+  return createPortal(
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto bg-black/80 backdrop-blur-md">
+      <div className="fixed inset-0 z-[9999] flex items-end sm:items-center justify-center p-0 sm:p-6 bg-black/80 backdrop-blur-md">
         <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 15 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 15 }}
-          className="relative w-full max-w-2xl rounded-3xl border border-white/10 bg-[#0B1120] text-white shadow-2xl overflow-hidden"
+          className="relative w-full max-w-2xl max-h-[90dvh] flex flex-col rounded-t-3xl sm:rounded-3xl border border-white/10 bg-[#0B1120] text-white shadow-2xl overflow-hidden"
           style={{ boxShadow: `0 25px 60px -15px rgba(0,0,0,0.8), 0 0 30px ${accentHex}15` }}
         >
           {/* Header */}
-          <div className="flex items-center justify-between px-6 py-5 border-b border-white/10 bg-white/[0.02]">
+          <div className="shrink-0 flex items-center justify-between px-4 sm:px-6 py-4 sm:py-5 border-b border-white/10 bg-white/[0.02]">
             <div className="flex items-center space-x-3">
               <div
                 className="p-2.5 rounded-2xl border"
@@ -101,7 +102,7 @@ export const EventStagesConfigModal: React.FC<Props> = ({
           </div>
 
           {/* List */}
-          <div className="p-6 space-y-3 max-h-[65vh] overflow-y-auto styled-scrollbar">
+          <div className="flex-1 min-h-0 p-4 sm:p-6 space-y-3 overflow-y-auto overscroll-contain styled-scrollbar">
             {loading ? (
               <div className="py-8 flex justify-center">
                 <Loader2 className="animate-spin text-zinc-400" size={24} />
@@ -164,7 +165,10 @@ export const EventStagesConfigModal: React.FC<Props> = ({
           </div>
 
           {/* Footer */}
-          <div className="px-6 py-4 border-t border-white/10 bg-white/[0.01] flex justify-end">
+          <div
+            className="shrink-0 px-4 sm:px-6 py-4 border-t border-white/10 bg-white/[0.01] flex justify-end"
+            style={{ paddingBottom: 'max(env(safe-area-inset-bottom), 1rem)' }}
+          >
             <button
               type="button"
               onClick={onClose}
@@ -176,6 +180,7 @@ export const EventStagesConfigModal: React.FC<Props> = ({
           </div>
         </motion.div>
       </div>
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 };

@@ -172,11 +172,11 @@ const EventsManager: React.FC = () => {
           />
         </div>
 
-        <div className="flex items-center space-x-2">
+        <div className="grid grid-cols-[1fr_1fr_auto] md:flex items-center gap-2">
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+            className="w-full md:w-auto bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
           >
             <option value="all">Todos os Status</option>
             <option value="aberto">Abertos</option>
@@ -188,7 +188,7 @@ const EventsManager: React.FC = () => {
           <select
             value={etapaFilter}
             onChange={(e) => setEtapaFilter(e.target.value)}
-            className="bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none max-w-[150px] truncate"
+            className="w-full md:w-auto md:max-w-[170px] truncate bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
           >
             <option value="all">Todas as Etapas</option>
             {etapas.map((et) => (
@@ -201,7 +201,7 @@ const EventsManager: React.FC = () => {
           <button
             type="button"
             onClick={loadData}
-            className="p-2 rounded-xl border border-white/10 bg-white/5 text-zinc-400 hover:text-white transition-colors"
+            className="p-2 rounded-xl border border-white/10 bg-white/5 text-zinc-400 hover:text-white transition-colors shrink-0"
             title="Recarregar"
           >
             <RefreshCw size={15} className={loading ? 'animate-spin' : ''} />

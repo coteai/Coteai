@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { Check, ChevronRight, Clock } from 'lucide-react';
 import type { Evento, EventoEtapaConfig, EventoHistorico } from '../../types/events';
 
@@ -25,6 +25,10 @@ export const EventTimelineTab: React.FC<Props> = ({
   const [observacao, setObservacao] = useState('');
   const [loading, setLoading] = useState(false);
 
+  useEffect(() => {
+    setSelectedEtapaId(evento.etapa_atual_id || (etapas[0] ? etapas[0].id : ''));
+  }, [evento.id, evento.etapa_atual_id, etapas]);
+
   const handleAdvance = async () => {
     if (!selectedEtapaId) return;
     setLoading(true);
@@ -41,30 +45,43 @@ export const EventTimelineTab: React.FC<Props> = ({
   return (
     <div className="space-y-6">
       {/* Stepper Visual */}
-      <div className="glass-card p-6 rounded-2xl border border-white/5 bg-white/[0.02]">
-        <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-6">
-          Fluxo de Etapas do Sinistro
-        </h4>
+      <div className="glass-card p-4 sm:p-6 rounded-2xl border border-white/5 bg-white/[0.02]">
+        <div className="flex items-center justify-between gap-2 mb-4 sm:mb-6">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+            Fluxo de Etapas do Sinistro
+          </h4>
+          {!readOnly && (
+            <span className="text-[10px] text-zinc-500">Toque para selecionar</span>
+          )}
+        </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
           {etapas.map((et, idx) => {
             const isCurrent = et.id === evento.etapa_atual_id;
+            const isSelected = !readOnly && et.id === selectedEtapaId && !isCurrent;
             const isPassed = atualOrdem >= et.ordem;
             return (
-              <div
+              <button
                 key={et.id}
+                type="button"
+                disabled={readOnly}
+                onClick={() => !readOnly && setSelectedEtapaId(et.id)}
                 className={`flex flex-col items-center p-3 rounded-xl border text-center transition-all ${
                   isCurrent
                     ? 'border-blue-500 bg-blue-500/10 shadow-[0_0_15px_rgba(59,130,246,0.3)]'
+                    : isSelected
+                    ? 'border-amber-400/60 bg-amber-400/10 text-white'
                     : isPassed
                     ? 'border-emerald-500/40 bg-emerald-500/5 text-zinc-300'
-                    : 'border-white/5 bg-white/[0.01] text-zinc-500'
-                }`}
+                    : 'border-white/5 bg-white/[0.01] text-zinc-500 hover:border-white/15'
+                } ${readOnly ? 'cursor-default' : 'cursor-pointer active:scale-95'}`}
                 style={isCurrent ? { borderColor: accentHex, backgroundColor: `${accentHex}15` } : {}}
               >
                 <div
                   className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold mb-2 ${
                     isCurrent
                       ? 'bg-white text-black'
+                      : isSelected
+                      ? 'bg-amber-400 text-black'
                       : isPassed
                       ? 'bg-emerald-500/20 text-emerald-400'
                       : 'bg-white/5 text-zinc-500'
@@ -73,7 +90,7 @@ export const EventTimelineTab: React.FC<Props> = ({
                   {isPassed && !isCurrent ? <Check size={14} /> : idx + 1}
                 </div>
                 <span className="text-[11px] font-bold leading-tight">{et.nome}</span>
-              </div>
+              </button>
             );
           })}
         </div>
@@ -81,7 +98,7 @@ export const EventTimelineTab: React.FC<Props> = ({
 
       {/* Avançar Etapa */}
       {!readOnly && (
-        <div className="glass-card p-5 rounded-2xl border border-white/5 bg-white/[0.02] space-y-3">
+        <div className="glass-card p-4 sm:p-5 rounded-2xl border border-white/5 bg-white/[0.02] space-y-3">
           <h4 className="text-xs font-bold uppercase tracking-wider text-white flex items-center space-x-2">
             <ChevronRight size={16} style={{ color: accentHex }} />
             <span>Tramitar / Avançar para Nova Etapa</span>
@@ -103,13 +120,13 @@ export const EventTimelineTab: React.FC<Props> = ({
             </div>
             <div className="sm:col-span-2">
               <label className="text-[11px] text-zinc-400 block mb-1">Observação do Histórico:</label>
-              <div className="flex space-x-2">
+              <div className="flex flex-col sm:flex-row gap-2">
                 <input
                   type="text"
                   placeholder="Ex: Peças conferidas na oficina e veículo desmontado..."
                   value={observacao}
                   onChange={(e) => setObservacao(e.target.value)}
-                  className="flex-1 bg-black/50 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+                  className="flex-1 min-w-0 bg-black/50 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
                 />
                 <button
                   type="button"

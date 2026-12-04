@@ -1,5 +1,6 @@
 ﻿import React, { useState } from 'react';
 import { Car, User, DollarSign, Sparkles, Copy, Check, ExternalLink } from 'lucide-react';
+import { isDemoMode } from '../../lib/demoMode';
 import type { Evento, EventoStatus } from '../../types/events';
 
 interface Props {
@@ -16,7 +17,7 @@ export const EventOverviewTab: React.FC<Props> = ({
   onStatusChange,
 }) => {
   const [copied, setCopied] = useState(false);
-  const publicUrl = `${window.location.origin}/acompanhar/${evento.token_acompanhamento}`;
+  const publicUrl = `${window.location.origin}/acompanhar/${evento.token_acompanhamento}${isDemoMode() ? '?demo=1' : ''}`;
 
   const handleCopy = () => {
     navigator.clipboard.writeText(publicUrl);
@@ -104,24 +105,24 @@ export const EventOverviewTab: React.FC<Props> = ({
       </div>
 
       {/* Rastreio Público */}
-      <div className="glass-card p-5 rounded-2xl border border-white/5 bg-white/[0.02] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
+      <div className="glass-card p-4 sm:p-5 rounded-2xl border border-white/5 bg-white/[0.02] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="min-w-0 flex-1">
           <h4 className="text-sm font-bold text-white flex items-center space-x-2">
-            <Sparkles size={16} style={{ color: accentHex }} />
+            <Sparkles size={16} className="shrink-0" style={{ color: accentHex }} />
             <span>Link de Acompanhamento do Associado</span>
           </h4>
-          <p className="text-xs text-zinc-400 mt-0.5">
+          <p className="text-xs text-zinc-400 mt-0.5 leading-relaxed">
             Envie este link direto para o associado acompanhar o reparo sem login.
           </p>
-          <code className="text-xs font-mono text-zinc-300 block mt-2 bg-black/40 px-3 py-1.5 rounded-lg border border-white/5 truncate max-w-xl">
+          <code className="text-[11px] sm:text-xs font-mono text-zinc-200 block w-full mt-2.5 bg-black/40 px-3 py-2.5 rounded-xl border border-white/10 break-all whitespace-normal select-all leading-relaxed">
             {publicUrl}
           </code>
         </div>
-        <div className="flex items-center space-x-2 shrink-0">
+        <div className="grid grid-cols-2 sm:flex sm:items-center gap-2.5 shrink-0 w-full lg:w-auto">
           <button
             type="button"
             onClick={handleCopy}
-            className="px-4 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition-all flex items-center space-x-2"
+            className="px-4 py-2.5 sm:py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition-all flex items-center justify-center space-x-2"
           >
             {copied ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
             <span>{copied ? 'Copiado!' : 'Copiar Link'}</span>
@@ -130,7 +131,7 @@ export const EventOverviewTab: React.FC<Props> = ({
             href={publicUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-4 py-2 rounded-xl text-xs font-bold text-white transition-all flex items-center space-x-2 border"
+            className="px-4 py-2.5 sm:py-2 rounded-xl text-xs font-bold text-white transition-all flex items-center justify-center space-x-2 border"
             style={{
               backgroundColor: `${accentHex}25`,
               borderColor: `${accentHex}60`,
