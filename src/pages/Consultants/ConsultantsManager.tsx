@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Users, Plus, Edit3, Trash2, CheckCircle, X, Save, AlertCircle, Loader2, Search, Zap, TrendingUp, Award, DollarSign, FileText } from 'lucide-react';
+import { Users, Plus, Edit3, Trash2, CheckCircle, X, Save, AlertCircle, Loader2, Search, Zap, TrendingUp, Award, DollarSign, FileText, ChevronDown } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { fetchAllRows } from '@/lib/supabasePagination';
 import { useAssociation } from '../../contexts/AssociationContext';
@@ -31,6 +32,7 @@ const ConsultantsManager = () => {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
+  const [expandedConsultantId, setExpandedConsultantId] = useState<string | null>(null);
 
   // Fetch Consultores e Estatísticas de Conversão
   useEffect(() => {
@@ -231,8 +233,133 @@ const ConsultantsManager = () => {
         </div>
       </div>
 
-      {/* LIST/TABLE COM TAXA DE CONVERSÃO */}
-      <div className="glass-panel overflow-hidden rounded-2xl">
+      {/* MOBILE: LISTA COMPACTADA (TOQUE PARA EXPANDIR) */}
+      <div className="md:hidden glass-panel rounded-2xl overflow-hidden border border-white/10 divide-y divide-white/5">
+        {loading ? (
+          <div className="p-10 text-center">
+            <Loader2 size={28} className="animate-spin text-zinc-400 mx-auto" />
+          </div>
+        ) : filteredConsultants.length === 0 ? (
+          <div className="p-10 text-center">
+            <Users size={36} className="text-zinc-700 mx-auto mb-3" />
+            <p className="text-white font-bold text-sm">Nenhum consultor encontrado</p>
+            <p className="text-zinc-500 text-xs mt-1">Cadastre sua equipe para que eles gerem cotações.</p>
+          </div>
+        ) : (
+          filteredConsultants.map((consultant) => {
+            const isExpanded = expandedConsultantId === consultant.id;
+            return (
+              <div key={consultant.id} className="transition-colors">
+                <button
+                  type="button"
+                  onClick={() => setExpandedConsultantId(isExpanded ? null : consultant.id)}
+                  className="w-full p-3.5 flex items-center justify-between gap-3 text-left hover:bg-white/[0.02] active:bg-white/[0.04]"
+                >
+                  <div className="flex items-center space-x-3 min-w-0 flex-1">
+                    <div className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 border uppercase font-black text-xs relative
+                      ${consultant.ativo ? 'bg-white/10 border-white/20 text-white' : 'bg-white/5 border-white/10 text-zinc-500'}`}>
+                      {consultant.nome.charAt(0)}
+                      <span
+                        className={`absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 border-[#0B1120] ${
+                          consultant.ativo ? 'bg-emerald-400' : 'bg-red-400'
+                        }`}
+                      />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="font-bold text-white text-sm truncate">{consultant.nome}</p>
+                      <p className="text-[11px] text-zinc-400 mt-0.5 font-mono">
+                        {consultant.quotesCount || 0} cot. • <span className="text-emerald-400 font-bold">{consultant.salesCount || 0} vendas</span>
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center space-x-2 shrink-0">
+                    <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold font-mono border ${
+                      (consultant.convRateNum || 0) >= 15
+                        ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
+                        : (consultant.convRateNum || 0) >= 5
+                        ? 'bg-blue-500/20 text-blue-400 border-blue-500/30'
+                        : (consultant.quotesCount || 0) > 0
+                        ? 'bg-white/5 text-slate-300 border-white/10'
+                        : 'bg-zinc-800/40 text-zinc-500 border-zinc-700/30'
+                    }`}>
+                      {consultant.convRate || '0.0'}%
+                    </span>
+                    <ChevronDown
+                      size={16}
+                      className={`text-zinc-400 transition-transform duration-200 ${isExpanded ? 'rotate-180 text-white' : ''}`}
+                    />
+                  </div>
+                </button>
+
+                {isExpanded && (
+                  <div className="px-3.5 pb-3.5 pt-2 bg-black/25 border-t border-white/5 space-y-3">
+                    <div className="grid grid-cols-2 gap-2.5 text-xs">
+                      <div className="p-2.5 rounded-xl bg-white/[0.02] border border-white/5">
+                        <span className="text-[10px] uppercase tracking-wider text-zinc-500 block">Status & Cadastro</span>
+                        <div className="mt-1 flex items-center justify-between gap-1">
+                          <span className={`font-bold text-xs ${consultant.ativo ? 'text-emerald-400' : 'text-red-400'}`}>
+                            {consultant.ativo ? 'Ativo' : 'Inativo'}
+                          </span>
+                          <span className="text-[11px] text-zinc-400 font-mono">
+                            {new Date(consultant.created_at).toLocaleDateString('pt-BR')}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="p-2.5 rounded-xl bg-white/[0.02] border border-white/5">
+                        <span className="text-[10px] uppercase tracking-wider text-zinc-500 block">Desempenho</span>
+                        <div className="mt-1 font-mono font-bold text-white text-xs">
+                          {consultant.quotesCount || 0} cot. / {consultant.salesCount || 0} vendas
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-2.5 rounded-xl bg-white/[0.02] border border-white/5 text-xs space-y-1">
+                      <span className="text-[10px] uppercase tracking-wider text-zinc-500 block">Contato</span>
+                      <p className="text-zinc-200 font-medium">{consultant.whatsapp || 'Sem WhatsApp'}</p>
+                      <p className="text-zinc-400 font-mono text-[11px] break-all">{consultant.email || 'Sem e-mail'}</p>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => toggleActive(consultant)}
+                        className={`px-2.5 py-2 rounded-xl border text-xs font-bold flex items-center justify-center space-x-1.5 transition-colors ${
+                          consultant.ativo
+                            ? 'border-amber-500/30 bg-amber-500/10 text-amber-300'
+                            : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
+                        }`}
+                      >
+                        <CheckCircle size={13} />
+                        <span>{consultant.ativo ? 'Bloquear' : 'Liberar'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setEditingConsultant(consultant)}
+                        className="px-2.5 py-2 rounded-xl border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 text-xs font-bold flex items-center justify-center space-x-1.5"
+                      >
+                        <Edit3 size={13} />
+                        <span>Editar</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(consultant.id)}
+                        className="px-2.5 py-2 rounded-xl border border-red-500/30 bg-red-500/10 text-red-300 text-xs font-bold flex items-center justify-center space-x-1.5"
+                      >
+                        <Trash2 size={13} />
+                        <span>Excluir</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })
+        )}
+      </div>
+
+      {/* LIST/TABLE COM TAXA DE CONVERSÃO (DESKTOP) */}
+      <div className="hidden md:block glass-panel overflow-hidden rounded-2xl">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[680px]">
             <thead>
@@ -352,24 +479,25 @@ const ConsultantsManager = () => {
       </div>
 
       {/* Modal Novo/Editar Consultor */}
-      <AnimatePresence>
-        {editingConsultant && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-            <motion.div initial={{ scale: 0.95, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.95, y: 20 }}
-              className="bg-zinc-950 border border-white/10 shadow-[0_0_60px_rgba(0,0,0,0.5)] rounded-2xl w-full max-w-lg flex flex-col overflow-hidden relative">
-              <div className="absolute top-0 w-full h-px bg-white/20"></div>
+      {typeof document !== 'undefined' && createPortal(
+        <AnimatePresence>
+          {editingConsultant && (
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              className="fixed inset-0 z-[9999] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 backdrop-blur-sm">
+              <motion.div initial={{ scale: 0.95, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.95, y: 20 }}
+                className="bg-zinc-950 border border-white/10 shadow-[0_0_60px_rgba(0,0,0,0.5)] rounded-t-3xl sm:rounded-2xl w-full max-w-lg max-h-[92dvh] flex flex-col overflow-hidden relative">
+                <div className="absolute top-0 w-full h-px bg-white/20"></div>
 
-              {/* Header */}
-              <div className="p-6 border-b border-white/10 flex justify-between items-center shrink-0">
-                <h3 className="text-xl font-black text-white">{editingConsultant.id ? 'Editar Consultor' : 'Novo Consultor'}</h3>
-                <button onClick={() => setEditingConsultant(null)} className="p-2 text-zinc-400 hover:text-white bg-white/5 rounded-full hover:bg-red-500/20 transition-all">
-                  <X size={20} />
-                </button>
-              </div>
+                {/* Header */}
+                <div className="p-5 sm:p-6 border-b border-white/10 flex justify-between items-center shrink-0">
+                  <h3 className="text-lg sm:text-xl font-black text-white">{editingConsultant.id ? 'Editar Consultor' : 'Novo Consultor'}</h3>
+                  <button onClick={() => setEditingConsultant(null)} className="p-2 text-zinc-400 hover:text-white bg-white/5 rounded-full hover:bg-red-500/20 transition-all">
+                    <X size={20} />
+                  </button>
+                </div>
 
-              {/* Body */}
-              <div className="p-6 space-y-5">
+                {/* Body */}
+                <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-5 sm:p-6 space-y-5">
                 {error && (
                   <div className="flex items-center space-x-3 bg-red-500/10 border border-red-500/30 text-red-400 rounded-xl px-4 py-3 text-sm">
                     <AlertCircle size={16} className="shrink-0" /><span>{error}</span>
@@ -441,20 +569,22 @@ const ConsultantsManager = () => {
                 </div>
               </div>
 
-              {/* Footer */}
-              <div className="p-6 border-t border-white/10 bg-black/30 flex justify-end space-x-3">
-                <button onClick={() => setEditingConsultant(null)} className="px-5 py-3 text-zinc-400 font-bold hover:text-white transition-colors">
-                  Cancelar
-                </button>
-                <button onClick={handleSave} disabled={saving} className="premium-button flex items-center space-x-2 disabled:opacity-50 min-w-[140px] justify-center">
-                  {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
-                  <span>{saving ? 'Salvando...' : 'Salvar Dados'}</span>
-                </button>
-              </div>
+                {/* Footer */}
+                <div className="shrink-0 p-5 sm:p-6 border-t border-white/10 bg-black/30 flex justify-end space-x-3">
+                  <button onClick={() => setEditingConsultant(null)} className="px-5 py-3 text-zinc-400 font-bold hover:text-white transition-colors">
+                    Cancelar
+                  </button>
+                  <button onClick={handleSave} disabled={saving} className="premium-button flex items-center space-x-2 disabled:opacity-50 min-w-[140px] justify-center">
+                    {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
+                    <span>{saving ? 'Salvando...' : 'Salvar Dados'}</span>
+                  </button>
+                </div>
+              </motion.div>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
     </div>
   );
 };

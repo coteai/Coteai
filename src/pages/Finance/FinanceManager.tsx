@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Wallet, ArrowUpRight, ArrowDownRight, TrendingUp, Search, Plus,
   CheckCircle2, Clock, Users,
-  Loader2, X, Save, Receipt, CreditCard, RefreshCw, MessageSquare
+  Loader2, X, Save, Receipt, CreditCard, RefreshCw, MessageSquare, ChevronDown
 } from 'lucide-react';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend
@@ -26,6 +26,7 @@ const FinanceManager: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [receberFilter, setReceberFilter] = useState<'all' | 'paga' | 'aberta' | 'atrasada'>('all');
+  const [expandedMobileId, setExpandedMobileId] = useState<string | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   // Dados carregados
@@ -675,7 +676,74 @@ const FinanceManager: React.FC = () => {
               </div>
 
               <div className="glass-panel rounded-2xl overflow-hidden">
-                <div className="overflow-x-auto">
+                {/* Mobile compact list (tap to reveal details) */}
+                <div className="md:hidden divide-y divide-white/5">
+                  {filteredMensalidades.map((m) => {
+                    const key = `m-${m.id}`;
+                    const isExpanded = expandedMobileId === key;
+                    return (
+                      <div key={m.id}>
+                        <button
+                          type="button"
+                          onClick={() => setExpandedMobileId(isExpanded ? null : key)}
+                          className="w-full p-3.5 flex items-center justify-between gap-3 text-left hover:bg-white/[0.02]"
+                        >
+                          <div className="min-w-0 flex-1">
+                            <p className="text-sm font-bold text-white truncate">{m.associado_nome}</p>
+                            <p className="text-[11px] text-zinc-400 truncate mt-0.5">
+                              {m.veiculo_placa} • Venc. {new Date(m.data_vencimento + 'T12:00:00').toLocaleDateString('pt-BR')}
+                            </p>
+                          </div>
+                          <div className="flex items-center gap-2 shrink-0">
+                            <div className="text-right">
+                              <p className="font-mono text-xs font-bold text-white">{formatCurrency(m.valor)}</p>
+                              <span className={`text-[10px] font-bold ${
+                                m.situacao === 'paga' ? 'text-emerald-400' : m.situacao === 'atrasada' ? 'text-rose-400' : 'text-amber-400'
+                              }`}>
+                                {m.situacao === 'paga' ? 'Paga' : m.situacao === 'atrasada' ? 'Atrasada' : 'Em Aberto'}
+                              </span>
+                            </div>
+                            <ChevronDown size={15} className={`text-zinc-400 transition-transform ${isExpanded ? 'rotate-180 text-white' : ''}`} />
+                          </div>
+                        </button>
+                        {isExpanded && (
+                          <div className="px-3.5 pb-3.5 pt-2 bg-black/25 border-t border-white/5 space-y-2.5 text-xs">
+                            <div className="flex items-center justify-between text-zinc-400">
+                              <span className="font-mono">{m.id_externo} ({m.forma_pagamento || 'PIX/Boleto'})</span>
+                              <span className="truncate ml-2">{m.veiculo_modelo}</span>
+                            </div>
+                            {m.situacao !== 'paga' ? (
+                              <div className="grid grid-cols-2 gap-2">
+                                <button
+                                  type="button"
+                                  onClick={() => showToast(`Lembrete de pagamento enviado no WhatsApp para ${m.associado_nome}.`)}
+                                  className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-zinc-200 inline-flex items-center justify-center gap-1.5"
+                                >
+                                  <MessageSquare size={13} />
+                                  <span>Cobrar</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleBaixaMensalidade(m)}
+                                  className="px-3 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-xs font-bold text-emerald-300"
+                                >
+                                  Dar Baixa
+                                </button>
+                              </div>
+                            ) : (
+                              <p className="text-[11px] text-zinc-400 font-mono">
+                                Pago em {m.data_pagamento ? new Date(m.data_pagamento + 'T12:00:00').toLocaleDateString('pt-BR') : '—'}
+                              </p>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Desktop table */}
+                <div className="hidden md:block overflow-x-auto">
                   <table className="w-full text-left border-collapse min-w-[700px]">
                     <thead>
                       <tr>
@@ -754,7 +822,56 @@ const FinanceManager: React.FC = () => {
           {/* TAB 3: CONTAS A PAGAR & LANÇAMENTOS */}
           {activeTab === 'pagar' && (
             <div className="glass-panel rounded-2xl overflow-hidden">
-              <div className="overflow-x-auto">
+              {/* Mobile compact list */}
+              <div className="md:hidden divide-y divide-white/5">
+                {filteredLancamentos.map((l) => {
+                  const key = `l-${l.id}`;
+                  const isExpanded = expandedMobileId === key;
+                  return (
+                    <div key={l.id}>
+                      <button
+                        type="button"
+                        onClick={() => setExpandedMobileId(isExpanded ? null : key)}
+                        className="w-full p-3.5 flex items-center justify-between gap-3 text-left hover:bg-white/[0.02]"
+                      >
+                        <div className="min-w-0 flex-1">
+                          <p className="text-sm font-bold text-white truncate">{l.descricao}</p>
+                          <p className="text-[11px] text-zinc-400 truncate mt-0.5">
+                            {l.categoria} • {new Date(l.vencimento + 'T12:00:00').toLocaleDateString('pt-BR')}
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0">
+                          <div className="text-right">
+                            <p className={`font-mono text-xs font-bold ${l.tipo === 'entrada' ? 'text-emerald-400' : 'text-white'}`}>
+                              {l.tipo === 'entrada' ? '+' : '-'} {formatCurrency(l.valor)}
+                            </p>
+                            <span className={`text-[10px] font-bold ${l.status === 'pago' ? 'text-emerald-400' : 'text-amber-400'}`}>
+                              {l.status === 'pago' ? 'Liquidado' : 'Pendente'}
+                            </span>
+                          </div>
+                          <ChevronDown size={15} className={`text-zinc-400 transition-transform ${isExpanded ? 'rotate-180 text-white' : ''}`} />
+                        </div>
+                      </button>
+                      {isExpanded && (
+                        <div className="px-3.5 pb-3.5 pt-2 bg-black/25 border-t border-white/5 flex items-center justify-between gap-3 text-xs">
+                          <div className="text-zinc-400">
+                            <span className="font-semibold text-zinc-200">{l.tipo === 'entrada' ? 'Entrada' : 'Saída'}</span> • {l.centro_custo}
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => handleToggleLancamentoPago(l)}
+                            className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-zinc-200 shrink-0"
+                          >
+                            {l.status === 'pago' ? 'Reabrir' : 'Marcar Pago'}
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left border-collapse min-w-[700px]">
                   <thead>
                     <tr>
@@ -825,7 +942,58 @@ const FinanceManager: React.FC = () => {
                   Cálculo automático baseado nas <strong>vendas convertidas</strong> no CRM (regra demonstração: 100% da 1ª mensalidade por adesão confirmada).
                 </p>
               </div>
-              <div className="overflow-x-auto">
+              {/* Mobile compact list */}
+              <div className="md:hidden divide-y divide-white/5">
+                {commissionList.map((c) => {
+                  const key = `c-${c.id}`;
+                  const isExpanded = expandedMobileId === key;
+                  return (
+                    <div key={c.id}>
+                      <button
+                        type="button"
+                        onClick={() => setExpandedMobileId(isExpanded ? null : key)}
+                        className="w-full p-3.5 flex items-center justify-between gap-3 text-left hover:bg-white/[0.02]"
+                      >
+                        <div className="min-w-0 flex-1">
+                          <p className="text-sm font-bold text-white truncate">{c.nome}</p>
+                          <p className="text-[11px] text-zinc-400 font-mono mt-0.5">
+                            {c.totalCotacoes} cot. • <span className="text-emerald-400 font-bold">{c.vendasCount} vendas</span>
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0">
+                          <div className="text-right">
+                            <p className="font-mono text-xs font-black text-white">{formatCurrency(c.comissaoTotal)}</p>
+                            <span className={`text-[10px] font-bold ${c.repasseStatus === 'pago' ? 'text-emerald-400' : 'text-amber-400'}`}>
+                              {c.repasseStatus === 'pago' ? 'Pago' : 'Aguardando'}
+                            </span>
+                          </div>
+                          <ChevronDown size={15} className={`text-zinc-400 transition-transform ${isExpanded ? 'rotate-180 text-white' : ''}`} />
+                        </div>
+                      </button>
+                      {isExpanded && (
+                        <div className="px-3.5 pb-3.5 pt-2 bg-black/25 border-t border-white/5 flex items-center justify-between gap-3 text-xs">
+                          <span className="text-zinc-400 font-mono truncate">{c.whatsapp || 'Sem WhatsApp'}</span>
+                          {c.repasseStatus !== 'pago' && c.comissaoTotal > 0 ? (
+                            <button
+                              type="button"
+                              onClick={() => handleLiberarRepasse(c.id, c.nome)}
+                              className="px-3 py-1.5 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-xs font-bold text-blue-300 shrink-0"
+                            >
+                              Liberar Repasse
+                            </button>
+                          ) : (
+                            <span className="text-xs text-zinc-500 font-mono shrink-0">
+                              {c.pagoEm ? new Date(c.pagoEm).toLocaleDateString('pt-BR') : '—'}
+                            </span>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left border-collapse min-w-[650px]">
                   <thead>
                     <tr>

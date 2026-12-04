@@ -225,8 +225,59 @@ const EventsManager: React.FC = () => {
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto styled-scrollbar">
-            <table className="w-full text-left border-collapse">
+          <>
+            {/* Mobile Compact List (no horizontal scroll — tap to inspect) */}
+            <div className="md:hidden divide-y divide-white/5">
+              {eventos.map((evt) => (
+                <button
+                  key={evt.id}
+                  type="button"
+                  onClick={() => setSelectedEvento(evt)}
+                  className="w-full p-3.5 text-left hover:bg-white/[0.03] active:bg-white/[0.05] transition-colors flex items-center justify-between gap-3"
+                >
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="font-mono text-xs font-bold text-white">{evt.protocolo}</span>
+                      <span
+                        className={`text-[9px] font-bold uppercase px-2 py-0.5 rounded-md border ${
+                          evt.status === 'concluido'
+                            ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
+                            : evt.status === 'cancelado'
+                            ? 'bg-rose-500/10 text-rose-400 border-rose-500/30'
+                            : 'bg-blue-500/10 text-blue-400 border-blue-500/30'
+                        }`}
+                      >
+                        {evt.status === 'em_andamento'
+                          ? 'Em Andamento'
+                          : evt.status === 'concluido'
+                          ? 'Concluído'
+                          : evt.status === 'cancelado'
+                          ? 'Cancelado'
+                          : 'Aberto'}
+                      </span>
+                    </div>
+                    <p className="text-xs font-semibold text-zinc-200 truncate">
+                      {evt.veiculo?.modelo || 'Veículo não informado'}
+                    </p>
+                    <div className="flex items-center gap-2 text-[11px] text-zinc-400">
+                      <span className="font-mono">{evt.veiculo?.placa || 'Sem placa'}</span>
+                      <span>•</span>
+                      <span
+                        className="truncate font-semibold"
+                        style={{ color: accentHex }}
+                      >
+                        {evt.etapa_atual?.nome || 'Aberto'}
+                      </span>
+                    </div>
+                  </div>
+                  <ChevronRight size={16} className="text-zinc-500 shrink-0" />
+                </button>
+              ))}
+            </div>
+
+            {/* Desktop Table */}
+            <div className="hidden md:block overflow-x-auto styled-scrollbar">
+              <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-white/5 text-[10px] font-bold uppercase tracking-wider text-zinc-500 bg-white/[0.01]">
                   <th className="py-3 px-4">Protocolo</th>
@@ -355,7 +406,8 @@ const EventsManager: React.FC = () => {
                 ))}
               </tbody>
             </table>
-          </div>
+            </div>
+          </>
         )}
       </div>
 
