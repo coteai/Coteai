@@ -365,57 +365,160 @@
       align-items: center;
     }
 
-    /* Slide 02 — Origem da Evolução (Vídeo claro, estruturado e sem cortes) */
-    .origin-slide {
-      position: relative;
-      overflow: hidden;
+    /* Slide 02 — Origem da Evolução (Vídeo nítido de fundo + transição no scroll) */
+    .slide.origin-slide {
+      display: block;
+      padding: 0;
+      overflow-x: clip;
+      overflow-y: auto;
+      --origin-p: 0;
     }
-    .origin-content {
+    .origin-sticky-bg {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      z-index: 1;
+      background: radial-gradient(circle at 50% 38%, rgba(37, 99, 235, 0.16) 0%, #020617 72%);
+      pointer-events: none;
+    }
+    .origin-bg-video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      filter: brightness(1.1) contrast(1.04);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+    }
+    .origin-bg-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(2, 6, 23, 0.02) 0%, rgba(2, 6, 23, 0.05) 58%, rgba(2, 6, 23, 0.72) 100%);
+    }
+    .origin-bg-scrim-deep {
+      position: absolute;
+      inset: 0;
+      background: rgba(2, 6, 23, 1);
+      opacity: 0;
+      transition: opacity 0.14s linear;
+    }
+    .origin-scroll-layer {
       position: relative;
       z-index: 2;
-      display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: 40px;
-      align-items: center;
+      margin-top: -100vh;
+      margin-top: -100dvh;
+      padding-bottom: 130px;
     }
-    .origin-video-stage {
-      position: relative;
+    .origin-hero-stage {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: center;
+      padding: 90px 28px 96px;
+      will-change: opacity, transform;
+    }
+    .origin-hero-box {
+      max-width: 720px;
+      width: 100%;
+      padding: 18px 24px;
+      border-radius: 16px;
+      background: rgba(2, 6, 23, 0.46);
+      border: 1px solid rgba(59, 130, 246, 0.26);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .origin-hero-actions {
       display: flex;
       align-items: center;
       justify-content: center;
-      height: min(74vh, 530px);
-      aspect-ratio: 9 / 16;
-      max-width: 100%;
-      margin: 0 auto;
-      border-radius: 16px;
-      overflow: hidden;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .origin-action-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #E0F2FE;
+      background: rgba(37, 99, 235, 0.24);
+      border: 1px solid rgba(96, 165, 250, 0.65);
+      padding: 9px 16px;
+      border-radius: 999px;
       cursor: pointer;
-      background: radial-gradient(circle at 50% 45%, rgba(59, 130, 246, 0.14), rgba(2, 6, 23, 0.85) 80%);
-      border: 1px solid rgba(59, 130, 246, 0.28);
-      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72), 0 0 40px rgba(59, 130, 246, 0.08);
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      animation: blueBtnPulse 2.1s ease-in-out infinite;
     }
-    .origin-video-stage:hover {
-      border-color: rgba(96, 165, 250, 0.55);
-      transform: translateY(-2px);
+    .origin-action-pill:hover {
+      background: rgba(37, 99, 235, 0.42);
+      color: #FFF;
     }
-    .origin-video-main {
-      display: block;
+    .origin-action-pill.subtle {
+      background: rgba(2, 6, 23, 0.62);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #CBD5E1;
+      animation: none;
+    }
+    .origin-action-pill.subtle:hover {
+      border-color: rgba(96, 165, 250, 0.6);
+      color: #FFF;
+    }
+    .origin-cards-flow {
+      max-width: 680px;
       width: 100%;
-      height: 100%;
-      object-fit: contain;
-      filter: brightness(1.08) contrast(1.04);
-      -webkit-mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 78%, transparent 100%);
-      mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 78%, transparent 100%);
+      margin: 0 auto;
+      padding: 20px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
     }
-    .origin-glass {
-      padding: 26px 30px;
+    .origin-card {
+      padding: 22px 24px;
       border-radius: 16px;
-      background: rgba(11, 17, 32, 0.74);
-      border: 1px solid rgba(59, 130, 246, 0.22);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      background: rgba(2, 6, 23, 0.56);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .origin-card.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .origin-card h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #FFF;
+      margin-bottom: 6px;
+    }
+    .origin-card p {
+      font-size: 0.92rem;
+      line-height: 1.58;
+      color: #E2E8F0;
+    }
+    .origin-card-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue-soft);
+      margin-bottom: 6px;
     }
     .lightbox-video {
       max-width: 100%;
@@ -431,7 +534,7 @@
       html, body {
         height: auto;
         min-height: 100dvh;
-        overflow-x: hidden;
+        overflow-x: clip;
         overflow-y: auto;
       }
       body {
@@ -518,17 +621,56 @@
         grid-template-columns: 1fr;
         margin: 24px 0;
       }
-      .origin-content {
-        grid-template-columns: 1fr !important;
-        gap: 18px !important;
+      .slide.origin-slide {
+        display: none;
+        padding: 0 !important;
+        overflow: visible;
       }
-      .origin-video-stage {
-        height: 410px;
-        width: auto;
-        max-width: 100%;
+      .slide.origin-slide.active {
+        display: block;
       }
-      .origin-glass {
+      .origin-sticky-bg {
+        top: 56px;
+        height: calc(100dvh - 114px);
+      }
+      .origin-scroll-layer {
+        margin-top: calc(-100dvh + 114px);
+        padding-bottom: 40px;
+      }
+      .origin-hero-stage {
+        min-height: calc(100dvh - 114px);
+        padding: 20px 14px 20px;
+      }
+      .origin-hero-box {
+        padding: 13px 14px;
+      }
+      .origin-hero-box h2 {
+        font-size: 1.32rem;
+        margin-bottom: 4px;
+      }
+      .origin-hero-box .lead {
+        font-size: 0.82rem !important;
+        line-height: 1.45;
+      }
+      .origin-cards-flow {
+        padding: 12px 14px 24px;
+        gap: 16px;
+      }
+      .origin-card {
         padding: 18px 16px;
+      }
+    }
+    @media (max-width: 960px) and (max-aspect-ratio: 3/4) {
+      .origin-bg-video {
+        top: 0;
+        left: 0;
+        transform: none;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 18%;
+        -webkit-mask-image: none;
+        mask-image: none;
       }
     }
   </style>
@@ -590,38 +732,61 @@
     </section>
 
     <!-- INICIO_BLOCO_ORIGEM_EVENTO (Remova este <section> se quiser voltar para a versão genérica) -->
-    <section class="slide origin-slide" data-title="Daquela Conversa à Evolução">
-      <div class="slide-inner origin-content">
-        <div class="origin-video-stage" onclick="openLightboxVideo('apresentacao-assets/origem-conversa.mp4', 'Registro da conversa inicial no evento — onde tudo começou')">
-          <video class="origin-video-main" autoplay muted loop playsinline webkit-playsinline preload="auto">
-            <source src="apresentacao-assets/origem-conversa.mp4" type="video/mp4" />
-          </video>
-          <span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg> Ver com som / Ampliar</span>
-        </div>
+    <section class="slide origin-slide" id="originSlide" data-title="Daquela Conversa à Evolução">
+      <div class="origin-sticky-bg">
+        <video class="origin-bg-video" autoplay muted loop playsinline webkit-playsinline preload="auto">
+          <source src="apresentacao-assets/origem-conversa.mp4" type="video/mp4" />
+        </video>
+        <div class="origin-bg-scrim"></div>
+        <div class="origin-bg-scrim-deep" id="originScrimDeep"></div>
+      </div>
 
-        <div class="origin-glass">
-          <div class="section-tag"><span class="section-tag-line"></span> 02 • O Ponto de Partida</div>
-          <h2>Daquela conversa no evento à plataforma completa</h2>
-          <p class="lead">Quando apresentei a primeira versão para você, sua atenção e sua visão sobre o que adaptar mudaram o rumo do projeto.</p>
-
-          <div class="editorial-points">
-            <div class="ed-point">
-              <h4>01 • A escuta e o direcionamento</h4>
-              <p>Naquele dia você parou para ouvir com atenção, chamou para conversarmos de perto e mostrou com clareza o que precisava ser adaptado.</p>
-            </div>
-            <div class="ed-point">
-              <h4>02 • Meses entendendo a operação por dentro</h4>
-              <p>Tirei esses últimos meses para estudar como cada área realmente funciona no dia a dia — da abordagem do consultor até eventos, indicadores e diretoria.</p>
-            </div>
-            <div class="ed-point">
-              <h4>03 • Muito além do que foi pedido</h4>
-              <p>Cada processo foi sendo conectado e transformado. Em vez de um ajuste pontual, hoje entrego muito mais do que conversamos naquele dia.</p>
+      <div class="origin-scroll-layer">
+        <div class="origin-hero-stage" id="originHeroStage">
+          <div class="origin-hero-box">
+            <div class="section-tag" style="margin-bottom:6px;"><span class="section-tag-line"></span> 02 • O Ponto de Partida</div>
+            <h2 style="margin-bottom:6px;">Daquela conversa no evento à plataforma completa</h2>
+            <p class="lead" style="font-size:0.9rem;">Quando te apresentei o início do projeto, você parou para ouvir e apontou o que adaptar. Role para ver o que construí desde aquele dia.</p>
+            <div class="origin-hero-actions">
+              <button type="button" class="origin-action-pill" onclick="scrollOriginToCards()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                <span>Role para ver a história</span>
+              </button>
+              <button type="button" class="origin-action-pill subtle" onclick="openLightboxVideo('apresentacao-assets/origem-conversa.mp4', 'Registro da conversa inicial no evento')">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span>Assistir com som</span>
+              </button>
             </div>
           </div>
+        </div>
 
-          <div class="benefit-strip" style="margin-top:14px;">
-            <div class="benefit-strip-label">Nos Próximos Slides</div>
-            <p>Você vai reconhecer exatamente o que sugeriu — e ver tudo o que construímos ao redor para sustentar a operação inteira.</p>
+        <div class="origin-cards-flow" id="originCardsFlow">
+          <div class="origin-card">
+            <div class="origin-card-num">01 • O Encontro no Evento</div>
+            <h3>Você deu atenção quando ainda era só o começo</h3>
+            <p>Na conversa deste vídeo, parei para te mostrar a ideia inicial. Você ouviu com atenção, nos chamou para um canto separado e mostrou com clareza o que eu poderia adaptar para rodar forte em uma associação real.</p>
+          </div>
+
+          <div class="origin-card">
+            <div class="origin-card-num">02 • Imersão na Operação</div>
+            <h3>Meses entendendo como cada engrenagem funciona</h3>
+            <p>Em vez de fazer apenas um ajuste rápido, tirei esses últimos meses para estudar a rotina de ponta a ponta — da abordagem do consultor na rua ao controle de sinistros, financeiro e diretoria.</p>
+          </div>
+
+          <div class="origin-card">
+            <div class="origin-card-num">03 • Muito Além do Pedido</div>
+            <h3>Uma adaptação pontual virou um ecossistema inteiro</h3>
+            <p>Fui adaptando cada peça e transformando o sistema até cobrir toda a jornada. Nos próximos slides você vai reconhecer o que sugeriu — e ver tudo o que entrego a mais hoje.</p>
+          </div>
+
+          <div class="origin-card" style="border-color: rgba(96, 165, 250, 0.5); text-align:center;">
+            <div class="origin-card-num" style="justify-content:center; display:flex;">Pronto para explorar?</div>
+            <h3>Veja agora cada módulo na prática</h3>
+            <p style="margin-bottom:16px;">Continue pelos slides para testar a IA gerencial ao vivo ou abrir depois o ambiente de teste completo.</p>
+            <button type="button" class="cta-btn" style="margin:0 auto;" onclick="goToSlide(2)">
+              <span>Continuar Apresentação</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
           </div>
         </div>
       </div>
@@ -1416,12 +1581,58 @@
       lightboxModal.classList.remove('open');
     }
 
+    const originSlideEl = document.getElementById('originSlide');
+    const originScrimDeepEl = document.getElementById('originScrimDeep');
+    const originHeroStageEl = document.getElementById('originHeroStage');
+    const originCardsList = Array.from(document.querySelectorAll('.origin-card'));
+
+    function updateOriginScrollTransition() {
+      if (!originSlideEl || !originSlideEl.classList.contains('active')) return;
+      const scrollY = window.innerWidth <= 960 ? window.scrollY : originSlideEl.scrollTop;
+      const threshold = Math.max(window.innerHeight * 0.55, 260);
+      const p = Math.min(Math.max(scrollY / threshold, 0), 1);
+
+      if (originScrimDeepEl) {
+        originScrimDeepEl.style.opacity = (p * 0.42).toFixed(3);
+      }
+      if (originHeroStageEl) {
+        const heroOpacity = Math.max(1 - p * 1.45, 0);
+        originHeroStageEl.style.opacity = heroOpacity.toFixed(3);
+        originHeroStageEl.style.transform = 'translateY(' + (-p * 26).toFixed(1) + 'px)';
+        originHeroStageEl.style.pointerEvents = heroOpacity < 0.08 ? 'none' : 'auto';
+      }
+
+      const viewH = window.innerHeight || 760;
+      originCardsList.forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        if (rect.top < viewH * 0.88) {
+          card.classList.add('in-view');
+        }
+      });
+    }
+
+    function scrollOriginToCards() {
+      const flow = document.getElementById('originCardsFlow');
+      if (!flow) return;
+      if (window.innerWidth <= 960) {
+        const top = flow.getBoundingClientRect().top + window.scrollY - 70;
+        window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
+      } else if (originSlideEl) {
+        originSlideEl.scrollTo({ top: Math.round(window.innerHeight * 0.72), behavior: 'smooth' });
+      }
+    }
+
+    if (originSlideEl) {
+      originSlideEl.addEventListener('scroll', updateOriginScrollTransition, { passive: true });
+    }
+    window.addEventListener('scroll', updateOriginScrollTransition, { passive: true });
+
     function goToSlide(idx) {
       if (idx < 0 || idx >= slides.length) return;
       current = idx;
       slides.forEach((s, i) => {
         s.classList.toggle('active', i === current);
-        const bgVid = s.querySelector('video.origin-video-main');
+        const bgVid = s.querySelector('video.origin-bg-video');
         if (bgVid) {
           if (i === current) {
             bgVid.muted = true;
@@ -1441,6 +1652,10 @@
         window.scrollTo({ top: 0, behavior: "auto" });
       } else {
         slides[current].scrollTop = 0;
+      }
+      if (originSlideEl && slides[current] === originSlideEl) {
+        originCardsList.forEach((c) => c.classList.remove('in-view'));
+        requestAnimationFrame(updateOriginScrollTransition);
       }
     }
 
