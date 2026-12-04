@@ -1661,17 +1661,6 @@
       }
     });
 
-    let touchStartX = 0;
-    document.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
-    document.addEventListener('touchend', (e) => {
-      const diff = e.changedTouches[0].screenX - touchStartX;
-      const isZoomed = window.visualViewport && window.visualViewport.scale > 1.05;
-      if (!isZoomed && Math.abs(diff) > 65 && !lightboxModal.classList.contains('open')) {
-        if (diff < 0) goToSlide(current + 1);
-        else goToSlide(current - 1);
-      }
-    }, { passive: true });
-
     goToSlide(0);
   </script>
 </body>
