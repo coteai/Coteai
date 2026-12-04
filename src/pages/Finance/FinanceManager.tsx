@@ -116,20 +116,56 @@ const FinanceManager: React.FC = () => {
     .filter((l) => l.tipo === 'saida' && l.status === 'pendente')
     .reduce((acc, l) => acc + (Number(l.valor) || 0), 0);
 
+  const totalEntradasPendentes = lancamentos
+    .filter((l) => l.tipo === 'entrada' && l.status === 'pendente')
+    .reduce((acc, l) => acc + (Number(l.valor) || 0), 0);
+
+  const totalMensalidadesPagasCarteira = mensalidades
+    .filter((m) => m.situacao === 'paga')
+    .reduce((acc, m) => acc + (Number(m.valor) || 0), 0);
+
   const totalReceberAberto = mensalidades
     .filter((m) => m.situacao === 'aberta' || m.situacao === 'atrasada')
+    .reduce((acc, m) => acc + (Number(m.valor) || 0), 0);
+
+  const totalEmAbertoNoPrazo = mensalidades
+    .filter((m) => m.situacao === 'aberta')
     .reduce((acc, m) => acc + (Number(m.valor) || 0), 0);
 
   const totalAtrasado = mensalidades
     .filter((m) => m.situacao === 'atrasada')
     .reduce((acc, m) => acc + (Number(m.valor) || 0), 0);
 
+  const qtdPagas = mensalidades.filter((m) => m.situacao === 'paga').length;
+  const qtdAbertas = mensalidades.filter((m) => m.situacao === 'aberta').length;
   const qtdAtrasadas = mensalidades.filter((m) => m.situacao === 'atrasada').length;
 
   const custoEventosAprovados = eventos.reduce((acc, e) => acc + (Number(e.valor_total_aprovado) || 0), 0);
 
-  const saldoLiquido = totalEntradasPagas - (totalSaidasPagas + totalSaidasPendentes);
-  const margemPct = totalEntradasPagas > 0 ? ((saldoLiquido / totalEntradasPagas) * 100).toFixed(1) : '0.0';
+  const totalAdesoes = lancamentos
+    .filter((l) => l.tipo === 'entrada' && String(l.categoria || '').toLowerCase().includes('ades'))
+    .reduce((acc, l) => acc + (Number(l.valor) || 0), 0);
+
+  const totalMensalidadesLote = lancamentos
+    .filter((l) => l.tipo === 'entrada' && !String(l.categoria || '').toLowerCase().includes('ades'))
+    .reduce((acc, l) => acc + (Number(l.valor) || 0), 0);
+
+  const totalAssistenciaRastreador = lancamentos
+    .filter((l) => l.tipo === 'saida' && String(l.categoria || '').toLowerCase().includes('assist'))
+    .reduce((acc, l) => acc + (Number(l.valor) || 0), 0);
+
+  const totalDespesasAdm = lancamentos
+    .filter((l) => l.tipo === 'saida' && String(l.categoria || '').toLowerCase().includes('admin'))
+    .reduce((acc, l) => acc + (Number(l.valor) || 0), 0);
+
+  const totalSinistrosLancamentos = lancamentos
+    .filter((l) => l.tipo === 'saida' && String(l.categoria || '').toLowerCase().includes('sinistr'))
+    .reduce((acc, l) => acc + (Number(l.valor) || 0), 0);
+
+  const outrasSaidas = Math.max(
+    0,
+    totalSaidasPagas + totalSaidasPendentes - totalAssistenciaRastreador - totalDespesasAdm - totalSinistrosLancamentos
+  );
 
   // Dados do Gráfico de Fluxo de Caixa (6 meses)
   const cashFlowChart = snapshots.map((s) => {
@@ -167,6 +203,20 @@ const FinanceManager: React.FC = () => {
       };
     })
     .sort((a, b) => b.comissaoTotal - a.comissaoTotal);
+
+  const totalComissoesGeradas = commissionList.reduce((acc, item) => acc + item.comissaoTotal, 0);
+  const totalComissoesPagas = commissionList
+    .filter((item) => item.repasseStatus === 'pago')
+    .reduce((acc, item) => acc + item.comissaoTotal, 0);
+  const totalComissoesPendentes = totalComissoesGeradas - totalComissoesPagas;
+
+  const receitaBrutaPrevista = totalEntradasPagas + totalEntradasPendentes + totalReceberAberto;
+  const totalCustosOperacao = totalSaidasPagas + totalSaidasPendentes + totalComissoesGeradas;
+  const saldoLiquido = totalEntradasPagas - totalCustosOperacao;
+  const saldoProjetado = totalEntradasPagas + totalEntradasPendentes + totalEmAbertoNoPrazo - totalCustosOperacao;
+  const margemPct = totalEntradasPagas > 0 ? ((saldoLiquido / totalEntradasPagas) * 100).toFixed(1) : '0.0';
+  const indiceSinistralidadeCaixa = totalEntradasPagas > 0 ? ((Math.max(custoEventosAprovados, totalSinistrosLancamentos) / totalEntradasPagas) * 100).toFixed(1) : '0.0';
+  const taxaAdimplenciaCarteira = mensalidades.length > 0 ? ((qtdPagas / mensalidades.length) * 100).toFixed(1) : '0.0';
 
   // Ações Interativas
   const handleBaixaMensalidade = async (m: any) => {
@@ -344,7 +394,7 @@ const FinanceManager: React.FC = () => {
                 <ArrowDownRight size={17} className="text-rose-400" />
               </div>
               <p className="text-2xl font-black font-mono text-white">
-                {formatCurrency(totalSaidasPagas + totalSaidasPendentes)}
+                {formatCurrency(totalCustosOperacao)}
               </p>
               <p className="text-xs text-zinc-400 mt-1">
                 Eventos aprovados: {formatCurrency(custoEventosAprovados)}
@@ -365,7 +415,7 @@ const FinanceManager: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
             <div className="flex flex-wrap gap-1.5 bg-black/40 p-1 rounded-xl border border-white/10">
               {[
-                { id: 'fluxo', label: 'Fluxo de Caixa', icon: <Wallet size={14} /> },
+                { id: 'fluxo', label: 'Resumo Completo & Fluxo', icon: <Wallet size={14} /> },
                 { id: 'receber', label: `Contas a Receber (${mensalidades.length})`, icon: <CreditCard size={14} /> },
                 { id: 'pagar', label: `Lançamentos & Saídas (${lancamentos.length})`, icon: <Receipt size={14} /> },
                 { id: 'comissoes', label: 'Comissões da Equipe', icon: <Users size={14} /> },
@@ -400,70 +450,200 @@ const FinanceManager: React.FC = () => {
             )}
           </div>
 
-          {/* TAB 1: FLUXO DE CAIXA */}
+          {/* TAB 1: RESUMO COMPLETO DA OPERAÇÃO & FLUXO DE CAIXA */}
           {activeTab === 'fluxo' && (
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <div className="lg:col-span-2 glass-card p-6 border border-white/10">
-                <div className="flex items-center justify-between mb-6">
+            <div className="space-y-6">
+              {/* Bloco 1: DRE Gerencial Completa + Gráfico */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                {/* DRE Gerencial Completa (5 colunas) */}
+                <div className="lg:col-span-5 glass-card p-6 border border-white/10 flex flex-col justify-between">
                   <div>
-                    <h3 className="text-base font-extrabold text-white">Evolução de Receitas vs. Saídas</h3>
-                    <p className="text-xs text-zinc-400">Consolidado mensal de caixa e sinistralidade operacional</p>
+                    <div className="flex items-center justify-between mb-1">
+                      <h3 className="text-base font-extrabold text-white">Resumo Completo da Operação (DRE)</h3>
+                      <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/30">
+                        Consolidado
+                      </span>
+                    </div>
+                    <p className="text-xs text-zinc-400 mb-4">Demonstrativo de receitas, sinistros, comissões e resultado líquido</p>
+
+                    <div className="space-y-2 text-xs">
+                      <div className="flex justify-between items-center py-2 border-b border-white/5">
+                        <span className="text-zinc-300 font-semibold">(+) Receita Bruta Faturada / Prevista</span>
+                        <span className="font-mono font-bold text-white">{formatCurrency(receitaBrutaPrevista)}</span>
+                      </div>
+                      <div className="flex justify-between items-center py-1.5 pl-3 text-zinc-400">
+                        <span>• Mensalidades Liquidadas (Lote SGA)</span>
+                        <span className="font-mono text-emerald-400">{formatCurrency(totalMensalidadesLote)}</span>
+                      </div>
+                      <div className="flex justify-between items-center py-1.5 pl-3 text-zinc-400">
+                        <span>• Adesões Comerciais</span>
+                        <span className="font-mono text-emerald-400">{formatCurrency(totalAdesoes)}</span>
+                      </div>
+                      <div className="flex justify-between items-center py-1.5 pl-3 border-b border-white/5 text-amber-300/90">
+                        <span>(-) Em Aberto / Inadimplência da Carteira</span>
+                        <span className="font-mono">-{formatCurrency(totalReceberAberto)}</span>
+                      </div>
+
+                      <div className="flex justify-between items-center py-2 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
+                        <span className="text-emerald-300 font-bold">(=) Receita Líquida Realizada</span>
+                        <span className="font-mono font-black text-emerald-300">{formatCurrency(totalEntradasPagas)}</span>
+                      </div>
+
+                      <div className="flex justify-between items-center py-1.5 pl-3 text-zinc-300">
+                        <span>(-) Sinistros, Oficinas &amp; Peças</span>
+                        <span className="font-mono text-rose-300">-{formatCurrency(totalSinistrosLancamentos)}</span>
+                      </div>
+                      <div className="flex justify-between items-center py-1.5 pl-3 text-zinc-300">
+                        <span>(-) Assistência 24h &amp; Rastreadores</span>
+                        <span className="font-mono text-rose-300">-{formatCurrency(totalAssistenciaRastreador)}</span>
+                      </div>
+                      <div className="flex justify-between items-center py-1.5 pl-3 text-zinc-300">
+                        <span>(-) Comissões Comerciais (Equipe)</span>
+                        <span className="font-mono text-rose-300">-{formatCurrency(totalComissoesGeradas)}</span>
+                      </div>
+                      <div className="flex justify-between items-center py-1.5 pl-3 border-b border-white/5 text-zinc-300">
+                        <span>(-) Despesas Administrativas &amp; Outras</span>
+                        <span className="font-mono text-rose-300">-{formatCurrency(totalDespesasAdm + outrasSaidas)}</span>
+                      </div>
+
+                      <div className="flex justify-between items-center py-2.5 px-3 rounded-xl bg-blue-500/15 border border-blue-500/35 mt-2">
+                        <div>
+                          <span className="text-white font-extrabold block">(=) Resultado Líquido Realizado</span>
+                          <span className="text-[10px] text-blue-300">Margem operacional: {margemPct}%</span>
+                        </div>
+                        <span className="font-mono text-base font-black text-white">{formatCurrency(saldoLiquido)}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+                    <span className="text-zinc-400">Projeção após recebimentos no prazo:</span>
+                    <span className="font-mono font-bold text-blue-300">{formatCurrency(saldoProjetado)}</span>
                   </div>
                 </div>
-                <div className="h-[300px] w-full">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={cashFlowChart}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
-                      <XAxis dataKey="mes" tick={{ fill: '#94A3B8', fontSize: 11 }} axisLine={false} tickLine={false} />
-                      <YAxis
-                        tick={{ fill: '#94A3B8', fontSize: 11 }}
-                        axisLine={false}
-                        tickLine={false}
-                        tickFormatter={(v) => `R$ ${(v / 1000).toFixed(0)}k`}
-                      />
-                      <Tooltip
-                        contentStyle={{
-                          backgroundColor: '#0B1120',
-                          borderColor: 'rgba(255,255,255,0.12)',
-                          borderRadius: '12px',
-                          color: '#fff',
-                          fontSize: '12px',
-                        }}
-                        formatter={(value: any) => formatCurrency(Number(value))}
-                      />
-                      <Legend wrapperStyle={{ fontSize: '12px' }} />
-                      <Bar dataKey="Receitas" fill="#3B82F6" radius={[6, 6, 0, 0]} />
-                      <Bar dataKey="Despesas" fill="#1E293B" stroke="#64748B" radius={[6, 6, 0, 0]} />
-                    </BarChart>
-                  </ResponsiveContainer>
+
+                {/* Gráfico Comparativo Mensal (7 colunas) */}
+                <div className="lg:col-span-7 glass-card p-6 border border-white/10 flex flex-col justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+                    <div>
+                      <h3 className="text-base font-extrabold text-white">Evolução de Receitas vs. Saídas</h3>
+                      <p className="text-xs text-zinc-400">Histórico consolidado dos últimos meses e comportamento do caixa</p>
+                    </div>
+                    <div className="flex items-center gap-3 text-xs">
+                      <span className="px-2.5 py-1 rounded-lg bg-black/40 border border-white/10 text-zinc-300 font-mono">
+                        Sinistralidade Caixa: <strong className="text-blue-400">{indiceSinistralidadeCaixa}%</strong>
+                      </span>
+                      <span className="px-2.5 py-1 rounded-lg bg-black/40 border border-white/10 text-zinc-300 font-mono">
+                        Adimplência: <strong className="text-emerald-400">{taxaAdimplenciaCarteira}%</strong>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="h-[310px] w-full">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={cashFlowChart}>
+                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
+                        <XAxis dataKey="mes" tick={{ fill: '#94A3B8', fontSize: 11 }} axisLine={false} tickLine={false} />
+                        <YAxis
+                          tick={{ fill: '#94A3B8', fontSize: 11 }}
+                          axisLine={false}
+                          tickLine={false}
+                          tickFormatter={(v) => `R$ ${(v / 1000).toFixed(0)}k`}
+                        />
+                        <Tooltip
+                          contentStyle={{
+                            backgroundColor: '#0B1120',
+                            borderColor: 'rgba(255,255,255,0.12)',
+                            borderRadius: '12px',
+                            color: '#fff',
+                            fontSize: '12px',
+                          }}
+                          formatter={(value: any) => formatCurrency(Number(value))}
+                        />
+                        <Legend wrapperStyle={{ fontSize: '12px' }} />
+                        <Bar dataKey="Receitas" fill="#3B82F6" radius={[6, 6, 0, 0]} />
+                        <Bar dataKey="Despesas" fill="#1E293B" stroke="#64748B" radius={[6, 6, 0, 0]} />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
                 </div>
               </div>
 
-              <div className="glass-card p-6 border border-white/10 flex flex-col justify-between">
-                <div>
-                  <h3 className="text-base font-extrabold text-white mb-1">Resumo por Centro de Custo</h3>
-                  <p className="text-xs text-zinc-400 mb-5">Distribuição atual do mês corrente</p>
-                  <div className="space-y-3">
-                    {[
-                      { label: 'Mensalidades (Lote SGA)', val: totalEntradasPagas - 14950, tipo: 'entrada' },
-                      { label: 'Adesões Comerciais', val: 14950, tipo: 'entrada' },
-                      { label: 'Sinistros & Oficinas (Eventos)', val: custoEventosAprovados, tipo: 'saida' },
-                      { label: 'Assistência 24h & Rastreadores', val: 28400, tipo: 'saida' },
-                      { label: 'Estrutura & Administrativo', val: 22900, tipo: 'saida' },
-                    ].map((row, i) => (
-                      <div key={i} className="flex items-center justify-between p-3 rounded-xl bg-black/30 border border-white/5">
-                        <span className="text-xs font-medium text-zinc-300">{row.label}</span>
-                        <span className={`font-mono text-xs font-bold ${row.tipo === 'entrada' ? 'text-emerald-400' : 'text-zinc-200'}`}>
-                          {row.tipo === 'entrada' ? '+' : '-'} {formatCurrency(row.val)}
-                        </span>
-                      </div>
-                    ))}
+              {/* Bloco 2: Resumo Executivo por Frente Operacional (3 Cards Clicáveis) */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {/* 1. Carteira de Cobranças */}
+                <div
+                  onClick={() => setActiveTab('receber')}
+                  className="glass-card p-5 border border-white/10 hover:border-blue-500/40 cursor-pointer transition-all"
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="premium-label text-blue-400">Carteira de Mensalidades</span>
+                    <span className="text-[11px] font-bold text-blue-400">Abrir aba →</span>
+                  </div>
+                  <div className="space-y-2 text-xs">
+                    <div className="flex justify-between">
+                      <span className="text-zinc-400">Pagas ({qtdPagas})</span>
+                      <span className="font-mono font-bold text-emerald-400">{formatCurrency(totalMensalidadesPagasCarteira)}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-zinc-400">Em Aberto no Prazo ({qtdAbertas})</span>
+                      <span className="font-mono font-bold text-amber-300">{formatCurrency(totalEmAbertoNoPrazo)}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-zinc-400">Em Atraso ({qtdAtrasadas})</span>
+                      <span className="font-mono font-bold text-rose-400">{formatCurrency(totalAtrasado)}</span>
+                    </div>
                   </div>
                 </div>
-                <div className="mt-5 p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/25">
-                  <p className="text-[11px] text-blue-200 leading-relaxed">
-                    Os custos de oficinas aprovados no módulo <strong>Eventos</strong> alimentam automaticamente este fluxo financeiro.
-                  </p>
+
+                {/* 2. Compromissos & Pagamentos */}
+                <div
+                  onClick={() => setActiveTab('pagar')}
+                  className="glass-card p-5 border border-white/10 hover:border-blue-500/40 cursor-pointer transition-all"
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="premium-label text-zinc-300">Contas a Pagar &amp; Eventos</span>
+                    <span className="text-[11px] font-bold text-blue-400">Abrir aba →</span>
+                  </div>
+                  <div className="space-y-2 text-xs">
+                    <div className="flex justify-between">
+                      <span className="text-zinc-400">Saídas Liquidadas</span>
+                      <span className="font-mono font-bold text-white">{formatCurrency(totalSaidasPagas)}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-zinc-400">Saídas Pendentes</span>
+                      <span className="font-mono font-bold text-amber-300">{formatCurrency(totalSaidasPendentes)}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-zinc-400">Eventos Aprovados ({eventos.length})</span>
+                      <span className="font-mono font-bold text-blue-300">{formatCurrency(custoEventosAprovados)}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 3. Comissões da Força de Vendas */}
+                <div
+                  onClick={() => setActiveTab('comissoes')}
+                  className="glass-card p-5 border border-white/10 hover:border-blue-500/40 cursor-pointer transition-all"
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="premium-label text-emerald-400">Comissões da Equipe</span>
+                    <span className="text-[11px] font-bold text-blue-400">Abrir aba →</span>
+                  </div>
+                  <div className="space-y-2 text-xs">
+                    <div className="flex justify-between">
+                      <span className="text-zinc-400">Total Gerado em Vendas</span>
+                      <span className="font-mono font-bold text-white">{formatCurrency(totalComissoesGeradas)}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-zinc-400">Repasses Já Pagos</span>
+                      <span className="font-mono font-bold text-emerald-400">{formatCurrency(totalComissoesPagas)}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-zinc-400">Aguardando Liberação</span>
+                      <span className="font-mono font-bold text-amber-300">{formatCurrency(totalComissoesPendentes)}</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

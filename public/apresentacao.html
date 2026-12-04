@@ -892,7 +892,7 @@
 
         <div>
           <div class="tab-bar" data-tabbar="s12fin">
-            <button class="tab-btn active" onclick="switchTab('s12fin', 0, this)">Fluxo de Caixa</button>
+            <button class="tab-btn active" onclick="switchTab('s12fin', 0, this)">Resumo Completo (DRE)</button>
             <button class="tab-btn" onclick="switchTab('s12fin', 1, this)">Contas a Receber</button>
             <button class="tab-btn" onclick="switchTab('s12fin', 2, this)">Comissões</button>
           </div>
@@ -900,7 +900,7 @@
           <div data-pane-group="s12fin">
             <div class="tab-pane active" data-idx="0">
               <div class="surface-block accent">
-                <div class="surface-head"><span style="color:var(--blue-soft)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg> Controladoria Mensal</span><span style="color:var(--blue-soft)">Tempo Real</span></div>
+                <div class="surface-head"><span style="color:var(--blue-soft)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg> DRE &amp; Resumo da Operação</span><span style="color:var(--blue-soft)">Consolidado</span></div>
                 <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:14px;">
                   <div style="padding:12px; border-radius:10px; background:rgba(2,6,23,0.75); border:1px solid rgba(255,255,255,0.06);">
                     <div style="font-size:10px; color:var(--muted-light); text-transform:uppercase; font-weight:700;">Receita Realizada</div>
@@ -911,8 +911,8 @@
                     <div style="font-family:'JetBrains Mono',monospace; font-size:1.25rem; font-weight:700; color:var(--blue-soft); margin-top:4px;">R$ 133.170</div>
                   </div>
                 </div>
-                <div class="compare-row"><strong>Mensalidades &amp; Adesões</strong>Liquidações bancárias consolidadas por competência.</div>
-                <div class="compare-row"><strong>Sinistros &amp; Oficinas (Automático)</strong>Orçamentos aprovados em Eventos já entram como previsão de saída.</div>
+                <div class="compare-row"><strong>(+) Receita Bruta vs. Inadimplência</strong>Consolida mensalidades liquidadas, adesões e carteira em atraso.</div>
+                <div class="compare-row"><strong>(-) Sinistros, Assistência 24h &amp; Comissões</strong>Integra eventos aprovados e repasses da equipe com projeção de fechamento.</div>
               </div>
             </div>
 
