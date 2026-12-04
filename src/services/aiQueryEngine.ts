@@ -1,4 +1,5 @@
 import { supabase } from '../lib/supabase';
+import { isDemoMode } from '../lib/demoMode';
 import type { AiContext, PeriodType } from './aiAssistantService';
 import {
   getPeriodDates,
@@ -269,8 +270,21 @@ export async function runDeterministicQuery(
     };
   }
 
-  // 0.2 MÊS PASSADO OU SETEMBRO (Follow-up direto, ex: "E no mês de setembro?", "E mês passado?")
-  if (p.includes('setembro') || p.includes('mes passado') || p.includes('mês passado')) {
+  // 0.2 MÊS PASSADO OU SETEMBRO (dinâmico em Modo Espelho)
+  if (isDemoMode() && (p.includes('mes passado') || p.includes('mês passado'))) {
+    const quotesLast = await get_quote_metrics(ctx, 'mes_passado');
+    let ans = `No mês passado, registramos **${quotesLast.total} cotações geradas** (${quotesLast.convertida} convertidas).`;
+    if (ctx.role === 'manager') {
+      const perfLast = await get_consultant_performance(ctx, undefined, 'mes_passado');
+      const topLast = perfLast.topConsultoresCotacoes?.slice(0, 3) || [];
+      if (topLast.length > 0) {
+        ans += ` Destaques: ${topLast.map((c: any) => `**${c.nome}** (${c.cotacoes})`).join(', ')}.`;
+      }
+    }
+    return { answer: ans, sourceFunction: 'get_quote_metrics', data: quotesLast };
+  }
+
+  if (!isDemoMode() && (p.includes('setembro') || p.includes('mes passado') || p.includes('mês passado'))) {
     const quotesLast = await get_quote_metrics(ctx, 'mes_passado');
     let ans = `No mês passado (**setembro de 2026**), a plataforma registrou o seu recorde histórico com um total de **${quotesLast.total} cotações geradas**!`;
 
@@ -335,7 +349,20 @@ export async function runDeterministicQuery(
     };
   }
 
-  if (p.includes('outubro') || p.includes('este mes') || p.includes('este mês') || p.includes('mes atual') || p.includes('mês atual')) {
+  if (isDemoMode() && (p.includes('este mes') || p.includes('este mês') || p.includes('mes atual') || p.includes('mês atual'))) {
+    const quotesThis = await get_quote_metrics(ctx, 'este_mes');
+    let ans = `Neste mês atual, registramos **${quotesThis.total} cotações** até o momento (${quotesThis.convertida} convertidas).`;
+    if (ctx.role === 'manager') {
+      const perfThis = await get_consultant_performance(ctx, undefined, 'este_mes');
+      const topThis = perfThis.topConsultoresCotacoes?.slice(0, 4) || [];
+      if (topThis.length > 0) {
+        ans += ` Distribuição na equipe: ${topThis.map((c: any) => `**${c.nome}** (${c.cotacoes})`).join(', ')}.`;
+      }
+    }
+    return { answer: ans, sourceFunction: 'get_quote_metrics', data: quotesThis };
+  }
+
+  if (!isDemoMode() && (p.includes('outubro') || p.includes('este mes') || p.includes('este mês') || p.includes('mes atual') || p.includes('mês atual'))) {
     const quotesThis = await get_quote_metrics(ctx, 'este_mes');
     let ans = `No mês atual (**outubro de 2026**), que iniciou hoje dia 01, registramos um total de **${quotesThis.total} cotações** até o momento.`;
     if (ctx.role === 'manager') {
@@ -350,7 +377,7 @@ export async function runDeterministicQuery(
   }
 
   // 0.4 CONSULTOR ESPECÍFICO (Follow-up direto, ex: "E a Emily?", "E o Alex?", "E a Julia?")
-  if (ctx.role === 'manager') {
+  if (ctx.role === 'manager' && !isDemoMode()) {
     const knownConsultants = [
       { key: 'alex', full: 'Alex Manoel da Silva' },
       { key: 'emily', full: 'Emily Tatiane' },

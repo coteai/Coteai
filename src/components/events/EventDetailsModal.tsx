@@ -1,6 +1,7 @@
 ﻿import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Copy, Check, ShieldAlert, FileText, Clock, Wrench, DollarSign, Image as ImageIcon } from 'lucide-react';
+import { isDemoMode } from '../../lib/demoMode';
 import type {
   Evento,
   EventoEtapaConfig,
@@ -79,7 +80,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
 
   if (!isOpen || !evento) return null;
 
-  const publicUrl = `${window.location.origin}/acompanhar/${evento.token_acompanhamento}`;
+  const publicUrl = `${window.location.origin}/acompanhar/${evento.token_acompanhamento}${isDemoMode() ? '?demo=1' : ''}`;
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(publicUrl);

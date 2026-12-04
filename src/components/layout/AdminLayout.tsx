@@ -11,6 +11,7 @@ import { useAssociation } from '../../contexts/AssociationContext';
 import { useAdminAuth } from '../../contexts/AdminAuthContext';
 import { useNavigate } from 'react-router-dom';
 import { CoteAiAssistantModal } from '../assistant/CoteAiAssistantModal';
+import { DemoBanner } from './DemoBanner';
 
 const AdminLayout = () => {
   const location = useLocation();
@@ -80,7 +81,9 @@ const AdminLayout = () => {
   }, []);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[var(--color-background)]">
+    <div className="flex flex-col h-screen overflow-hidden bg-[var(--color-background)]">
+      <DemoBanner />
+      <div className="flex flex-1 min-h-0 overflow-hidden">
       {/* ── Sidebar (Desktop) ─────────────────────────────────── */}
       <aside className="w-64 m-4 flex-col justify-between hidden md:flex relative z-20 glass-panel rounded-3xl overflow-hidden shrink-0">
         <div
@@ -171,7 +174,7 @@ const AdminLayout = () => {
       </aside>
 
       {/* ── Main View Area ───────────────────────────────────── */}
-      <main className="flex-1 flex flex-col h-screen overflow-hidden relative">
+      <main className="flex-1 flex flex-col h-full min-h-0 overflow-hidden relative">
         {/* Top Header */}
         <header className="h-20 px-4 md:px-8 flex items-center justify-between border-b border-white/5 bg-[#0a0f1d]/50 backdrop-blur-xl shrink-0 z-10 relative">
           <div
@@ -355,6 +358,7 @@ const AdminLayout = () => {
         }}
         accentHex={accentHex}
       />
+      </div>
     </div>
   );
 };

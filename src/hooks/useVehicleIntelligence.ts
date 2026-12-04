@@ -46,6 +46,7 @@ export interface FetchIntelligenceParams {
   ano: string | number;
   uf: string;
   fipe_code: string;
+  fipe?: number;
 }
 
 export type IntelligenceStatus = 'idle' | 'loading' | 'success' | 'error';

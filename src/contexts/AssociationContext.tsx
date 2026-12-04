@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { supabase } from '../lib/supabase';
+import { isDemoMode, DEMO_ASSOCIATION_SLUG, getAuthStorage, getAdminSessionKey, getConsultorSessionKey } from '../lib/demoMode';
 import { THEMES, getThemeConfig, type ThemeConfig } from '../utils/themePresets';
 
 interface AssociationData {
@@ -29,11 +30,12 @@ export const AssociationProvider = ({ children }: { children: ReactNode }) => {
       let loggedInAssocId = overrideId;
       if (!loggedInAssocId) {
         try {
-          const adminSession = localStorage.getItem('admin_session');
+          const storage = getAuthStorage();
+          const adminSession = storage?.getItem(getAdminSessionKey());
           if (adminSession) {
             loggedInAssocId = JSON.parse(adminSession).id;
           } else {
-            const consultorSession = localStorage.getItem('consultor_session');
+            const consultorSession = storage?.getItem(getConsultorSessionKey());
             if (consultorSession) {
               loggedInAssocId = JSON.parse(consultorSession).association_id;
             }
@@ -45,7 +47,7 @@ export const AssociationProvider = ({ children }: { children: ReactNode }) => {
       if (loggedInAssocId) {
         query = query.eq('id', loggedInAssocId);
       } else {
-        const defaultSlug = import.meta.env.VITE_DEFAULT_ASSOCIATION_SLUG || 'protemax';
+        const defaultSlug = isDemoMode() ? DEMO_ASSOCIATION_SLUG : (import.meta.env.VITE_DEFAULT_ASSOCIATION_SLUG || 'protemax');
         query = query.eq('slug', defaultSlug);
       }
 

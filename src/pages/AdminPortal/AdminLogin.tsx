@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { Shield, Mail, Lock, Eye, EyeOff, AlertCircle, Loader2 } from 'lucide-react';
 import { useAdminAuth } from '../../contexts/AdminAuthContext';
+import { isDemoMode, DEMO_ADMIN_EMAIL, DEMO_ADMIN_PASS } from '../../lib/demoMode';
 import { useAssociation } from '../../contexts/AssociationContext';
 import Logo from '../../components/common/Logo';
 import InstallAppButton from '../../components/common/InstallAppButton';
@@ -199,6 +200,32 @@ const AdminLogin = () => {
                 Acesso Dev
               </button>
             </div>
+
+            {isDemoMode() && (
+              <div className="mt-4 p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/30 text-left space-y-2">
+                <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-blue-300">
+                  Acesso Espelho (Demonstração)
+                </p>
+                <p className="text-xs text-slate-300 font-mono">
+                  E-mail: {DEMO_ADMIN_EMAIL}<br />
+                  Senha: {DEMO_ADMIN_PASS}
+                </p>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    setEmail(DEMO_ADMIN_EMAIL);
+                    setSenha(DEMO_ADMIN_PASS);
+                    setLoading(true);
+                    const res = await login(DEMO_ADMIN_EMAIL, DEMO_ADMIN_PASS);
+                    if (!res.error) window.location.href = '/';
+                    else setLoading(false);
+                  }}
+                  className="w-full py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold uppercase tracking-wider transition-all"
+                >
+                  Entrar Automaticamente no Demo
+                </button>
+              </div>
+            )}
           </form>
         </div>
       </motion.div>

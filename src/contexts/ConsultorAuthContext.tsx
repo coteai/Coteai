@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { supabase } from '../lib/supabase';
+import { getAuthStorage, getConsultorSessionKey } from '../lib/demoMode';
 import { useAssociation } from './AssociationContext';
 
 export interface ConsultorSession {
@@ -31,12 +32,12 @@ export const ConsultorAuthProvider = ({ children }: { children: ReactNode }) => 
   // Restore session from localStorage on mount
   useEffect(() => {
     try {
-      const stored = localStorage.getItem(SESSION_KEY);
+      const stored = getAuthStorage()?.getItem(getConsultorSessionKey());
       if (stored) {
         setConsultor(JSON.parse(stored));
       }
     } catch {
-      localStorage.removeItem(SESSION_KEY);
+      getAuthStorage()?.removeItem(getConsultorSessionKey());
     } finally {
       setLoading(false);
     }
@@ -74,14 +75,14 @@ export const ConsultorAuthProvider = ({ children }: { children: ReactNode }) => 
       association_id: data.association_id,
     };
 
-    localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    getAuthStorage()?.setItem(getConsultorSessionKey(), JSON.stringify(session));
     setConsultor(session);
     await refreshAssociation(data.association_id);
     return {};
   };
 
   const logout = () => {
-    localStorage.removeItem(SESSION_KEY);
+    getAuthStorage()?.removeItem(getConsultorSessionKey());
     setConsultor(null);
   };
 
@@ -91,7 +92,7 @@ export const ConsultorAuthProvider = ({ children }: { children: ReactNode }) => 
     // Update local state and localStorage immediately
     const updatedSession = { ...consultor, tema_cor: themeId };
     setConsultor(updatedSession);
-    localStorage.setItem(SESSION_KEY, JSON.stringify(updatedSession));
+    getAuthStorage()?.setItem(getConsultorSessionKey(), JSON.stringify(updatedSession));
     
     // Persist to Supabase
     await supabase

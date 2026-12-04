@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { Zap, Mail, Lock, Eye, EyeOff, AlertCircle, Loader2 } from 'lucide-react';
 import { useConsultorAuth } from '../../contexts/ConsultorAuthContext';
+import { isDemoMode, DEMO_CONSULTOR_EMAIL, DEMO_CONSULTOR_PASS } from '../../lib/demoMode';
 import { useAssociation } from '../../contexts/AssociationContext';
 import Logo from '../../components/common/Logo';
 import InstallAppButton from '../../components/common/InstallAppButton';
@@ -187,6 +188,32 @@ const ConsultorLogin = () => {
             <p className="text-center text-xs text-zinc-700 pt-2">
               Problemas de acesso? Fale com o administrador.
             </p>
+
+            {isDemoMode() && (
+              <div className="mt-4 p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/30 text-left space-y-2">
+                <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-blue-300">
+                  Consultor Espelho (Demonstração)
+                </p>
+                <p className="text-xs text-slate-300 font-mono">
+                  E-mail: {DEMO_CONSULTOR_EMAIL}<br />
+                  Senha: {DEMO_CONSULTOR_PASS}
+                </p>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    setEmail(DEMO_CONSULTOR_EMAIL);
+                    setSenha(DEMO_CONSULTOR_PASS);
+                    setLoading(true);
+                    const res = await login(DEMO_CONSULTOR_EMAIL, DEMO_CONSULTOR_PASS);
+                    if (!res.error) navigate('/consultor');
+                    else setLoading(false);
+                  }}
+                  className="w-full py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold uppercase tracking-wider transition-all"
+                >
+                  Entrar como Consultor Demo
+                </button>
+              </div>
+            )}
           </form>
         </div>
       </motion.div>

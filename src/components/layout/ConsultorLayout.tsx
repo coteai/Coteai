@@ -10,6 +10,7 @@ import { useAssociation } from '../../contexts/AssociationContext';
 import { useConsultorAuth } from '../../contexts/ConsultorAuthContext';
 import { useNavigate } from 'react-router-dom';
 import { CoteAiAssistantModal } from '../assistant/CoteAiAssistantModal';
+import { DemoBanner } from './DemoBanner';
 
 const ConsultorLayout = () => {
   const location = useLocation();
@@ -59,7 +60,9 @@ const ConsultorLayout = () => {
   }, []);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[var(--color-background)]">
+    <div className="flex flex-col h-screen overflow-hidden bg-[var(--color-background)]">
+      <DemoBanner />
+      <div className="flex flex-1 min-h-0 overflow-hidden">
       {/* ── Sidebar (Desktop) ────────────────────────────────── */}
       <aside className="w-64 m-4 flex-col justify-between hidden md:flex relative z-20 glass-panel rounded-3xl overflow-hidden shrink-0">
         <div
@@ -319,6 +322,7 @@ const ConsultorLayout = () => {
         }}
         accentHex={accentHex}
       />
+      </div>
     </div>
   );
 };

@@ -1,5 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { supabase } from '../lib/supabase';
+import { isDemoMode, getAuthStorage, getAdminSessionKey, DEMO_ASSOCIATION_ID, DEMO_ASSOCIATION_SLUG, DEMO_ADMIN_EMAIL } from '../lib/demoMode';
+import { getDemoDb } from '../lib/demoStore';
 import { useAssociation } from './AssociationContext';
 
 export interface AdminSession {
@@ -26,13 +28,26 @@ export const AdminAuthProvider = ({ children }: { children: ReactNode }) => {
   const { associationData, refreshAssociation } = useAssociation(); // We need this to ensure they are logging into the right association, or we can just log them in globally based on association_id
 
   useEffect(() => {
+    const storage = getAuthStorage();
+    const key = getAdminSessionKey();
     try {
-      const stored = localStorage.getItem(SESSION_KEY);
+      const stored = storage?.getItem(key);
       if (stored) {
         setAdmin(JSON.parse(stored));
+      } else if (import.meta.env.VITE_DEMO_MODE === 'true' && isDemoMode()) {
+        const db = getDemoDb();
+        const assoc = db.associations[0];
+        const autoSession: AdminSession = {
+          id: assoc?.id || DEMO_ASSOCIATION_ID,
+          nome: assoc?.nome || 'Cote AI Proteção Veicular',
+          admin_email: assoc?.admin_email || DEMO_ADMIN_EMAIL,
+          slug: assoc?.slug || DEMO_ASSOCIATION_SLUG,
+        };
+        storage?.setItem(key, JSON.stringify(autoSession));
+        setAdmin(autoSession);
       }
     } catch {
-      localStorage.removeItem(SESSION_KEY);
+      storage?.removeItem(key);
     } finally {
       setLoading(false);
     }
@@ -64,13 +79,13 @@ export const AdminAuthProvider = ({ children }: { children: ReactNode }) => {
 
     const session: AdminSession = { id: data.id, nome: data.nome, admin_email: data.admin_email, slug: data.slug };
     setAdmin(session);
-    localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    getAuthStorage()?.setItem(getAdminSessionKey(), JSON.stringify(session));
     return {};
   };
 
   const logout = () => {
     setAdmin(null);
-    localStorage.removeItem(SESSION_KEY);
+    getAuthStorage()?.removeItem(getAdminSessionKey());
   };
 
   return (

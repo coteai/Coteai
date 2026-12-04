@@ -34,6 +34,7 @@ import DevDashboard from './pages/DevPanel/DevDashboard';
 import DevAssociations from './pages/DevPanel/DevAssociations';
 
 import PublicTracking from './pages/Public/PublicTracking';
+import DemoEntry from './pages/Demo/DemoEntry';
 
 function App() {
   return (
@@ -45,6 +46,10 @@ function App() {
               <Routes>
                 {/* Rota Pública de Acompanhamento (sem login) */}
                 <Route path="/acompanhar/:token" element={<PublicTracking />} />
+
+                {/* Ambiente Espelho de Demonstração */}
+                <Route path="/demo" element={<DemoEntry />} />
+                <Route path="/demo/*" element={<DemoEntry />} />
 
                 {/* Admin Portal */}
                 <Route path="/admin/login" element={<AdminLogin />} />

@@ -5,6 +5,7 @@ import * as htmlToImage from 'html-to-image';
 import { jsPDF } from 'jspdf';
 import { User, CheckCircle2, ArrowRight, Smartphone, Loader2, AlertCircle, Bike, Truck, Zap, Car, FileText, ListTree, Share2, Download, Copy, Pencil, Plus, X, RotateCcw, FlaskConical, DollarSign, Sliders } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
+import { isDemoMode } from '../../lib/demoMode';
 import { useAssociation } from '../../contexts/AssociationContext';
 import { useConsultorAuth } from '../../contexts/ConsultorAuthContext';
 import { getThemeConfig } from '../../utils/themePresets';
@@ -270,7 +271,7 @@ const QuoteGenerator = () => {
     const v = variant || selectedVariant;
     if (!v) return;
 
-    const { data: categories } = await supabase
+    let { data: categories } = await supabase
       .from('vehicle_categories')
       .select('*')
       .eq('association_id', associationId)
@@ -278,6 +279,30 @@ const QuoteGenerator = () => {
       .lte('fipe_min', v.fipe)
       .gte('fipe_max', v.fipe)
       .single();
+
+    // No Espelho Demo: não há limite máximo de cotação (cobre R$ 1.000.000+ ou qualquer valor)
+    if (!categories && isDemoMode()) {
+      const { data: allCats } = await supabase
+        .from('vehicle_categories')
+        .select('*')
+        .eq('association_id', associationId)
+        .eq('group_id', groupId)
+        .order('fipe_max', { ascending: false });
+
+      if (allCats && allCats.length > 0) {
+        categories = allCats[0];
+      } else {
+        categories = {
+          id: `demo-unlimited-${groupId}`,
+          association_id: associationId,
+          group_id: groupId,
+          tipo_veiculo: formData.tipo_veiculo,
+          nome: `Sem Limite (${formatCurrency(v.fipe)})`,
+          fipe_min: 0,
+          fipe_max: Math.max(v.fipe, 100000000),
+        };
+      }
+    }
 
     if (!categories) {
       const groupName = vehicleGroups.find(g => g.id === groupId)?.nome || 'grupo selecionado';
@@ -318,11 +343,53 @@ const QuoteGenerator = () => {
     }
 
     // Modo "plans": Busca os planos disponíveis na tabela de preços
-    const { data: prices } = await supabase
+    let { data: prices } = await supabase
       .from('pricing_table')
       .select('*, plans(id, nome, descricao, coberturas)')
       .eq('category_id', categories.id)
       .eq('ativo', true);
+
+    // No Espelho Demo, se o veículo tiver valor altíssimo (ex: R$ 1M+) ou nenhuma faixa exata, calcula proporcionalmente
+    if (isDemoMode() && v.fipe > 1000000 && prices && prices.length > 0) {
+      prices = prices.map((p: any) => {
+        const isVip = String(p.plans?.nome || '').toLowerCase().includes('vip');
+        const rate = formData.tipo_veiculo === 'caminhao' ? (isVip ? 0.0031 : 0.0024) : (isVip ? 0.0028 : 0.0023);
+        const calcMensalidade = Math.max(Number(p.mensalidade) || 0, Math.round(v.fipe * rate));
+        return {
+          ...p,
+          mensalidade: calcMensalidade,
+          cobertura_maxima: Math.max(Number(p.cobertura_maxima) || 0, v.fipe),
+        };
+      });
+    } else if (isDemoMode() && (!prices || prices.length === 0)) {
+      const { data: groupPlans } = await supabase
+        .from('plans')
+        .select('*')
+        .eq('association_id', associationId)
+        .eq('group_id', groupId)
+        .eq('ativo', true);
+
+      if (groupPlans && groupPlans.length > 0) {
+        prices = groupPlans.map((pl: any, idx: number) => {
+          const isVip = String(pl.nome || '').toLowerCase().includes('vip') || idx > 0;
+          const baseRate = isVip ? 0.0028 : 0.0023;
+          const mensalidade = Math.max(135, Math.round(v.fipe * baseRate));
+          return {
+            id: `demo-dyn-${pl.id}`,
+            mensalidade,
+            franquia_percentual: pl.franquia_percentual || 5,
+            cobertura_maxima: v.fipe,
+            ativo: true,
+            plans: {
+              id: pl.id,
+              nome: pl.nome,
+              descricao: pl.descricao,
+              coberturas: pl.coberturas || [],
+            },
+          };
+        });
+      }
+    }
 
     if (!prices || prices.length === 0) {
       setError('Nenhum plano ativo para essa faixa FIPE neste grupo.');
@@ -399,12 +466,13 @@ const QuoteGenerator = () => {
         ano: String(ano),
         uf: formData.uf,
         fipe_code: selectedVariant.codigo_fipe || 'MANUAL',
+        fipe: formData.fipe,
       });
     }
   };
 
   const getShareText = () => {
-    let assocName = associationData?.nome ? associationData.nome.toUpperCase() : 'VIPCAR BRASIL';
+    let assocName = associationData?.nome ? associationData.nome.toUpperCase() : (isDemoMode() ? 'COTE AI PROTEÇÃO VEICULAR' : 'VIPCAR BRASIL');
     
     let anoMatch = formData.modelo.match(/\(([^)]+)\)/);
     let ano = anoMatch ? anoMatch[1] : 'N/A';
@@ -833,7 +901,7 @@ const QuoteGenerator = () => {
                         <input
                           type="number"
                           min={1000}
-                          max={1000000}
+                          max={isDemoMode() ? 100000000 : 1000000}
                           step={1000}
                           value={manualFipe}
                           onChange={(e) => setManualFipe(e.target.value)}
@@ -1543,11 +1611,21 @@ const QuoteGenerator = () => {
 
                           {/* Logo Oficial da Associação */}
                           <div style={{ zIndex: 2 }}>
-                            <img
-                              src={VIPCAR_LOGO_LIGHT}
-                              alt="Vipcar Brasil"
-                              style={{ height: '62px', width: 'auto', display: 'block', objectFit: 'contain' }}
-                            />
+                            {isDemoMode() ? (
+                              <div style={{ backgroundColor: '#0B1120', padding: '10px 18px', borderRadius: '10px', display: 'inline-block' }}>
+                                <img
+                                  src="/cote-ai-logo-transparente.png"
+                                  alt="Cote AI"
+                                  style={{ height: '38px', width: 'auto', display: 'block', objectFit: 'contain' }}
+                                />
+                              </div>
+                            ) : (
+                              <img
+                                src={VIPCAR_LOGO_LIGHT}
+                                alt="Vipcar Brasil"
+                                style={{ height: '62px', width: 'auto', display: 'block', objectFit: 'contain' }}
+                              />
+                            )}
                           </div>
 
                           {/* Slogan */}
@@ -1665,11 +1743,19 @@ const QuoteGenerator = () => {
                           </div>
                           {/* Logo Oficial no Rodapé */}
                           <div>
-                            <img
-                              src={VIPCAR_LOGO_DARK}
-                              alt="Vipcar Brasil"
-                              style={{ height: '46px', width: 'auto', display: 'block', objectFit: 'contain' }}
-                            />
+                            {isDemoMode() ? (
+                              <img
+                                src="/cote-ai-logo-transparente.png"
+                                alt="Cote AI"
+                                style={{ height: '40px', width: 'auto', display: 'block', objectFit: 'contain' }}
+                              />
+                            ) : (
+                              <img
+                                src={VIPCAR_LOGO_DARK}
+                                alt="Vipcar Brasil"
+                                style={{ height: '46px', width: 'auto', display: 'block', objectFit: 'contain' }}
+                              />
+                            )}
                           </div>
                         </div>
 
@@ -1682,7 +1768,7 @@ const QuoteGenerator = () => {
                       <div className="bg-[#080F1E] text-[#E2E8F0] w-[800px] min-h-[1131px] p-8 font-sans relative overflow-hidden flex flex-col pt-12 shrink-0">
                         <div className="absolute top-[20%] right-0 w-[500px] h-[500px] bg-white/5 rounded-full blur-[100px] translate-x-1/3"></div>
                         <div className="flex justify-between items-center border-b border-white/10 pb-4 mb-6 shrink-0 relative z-10 w-full">
-                          <h2 className="premium-title text-xl uppercase tracking-tighter text-zinc-300">{associationData?.nome ? associationData.nome : 'VIPCAR BRASIL'}</h2>
+                          <h2 className="premium-title text-xl uppercase tracking-tighter text-zinc-300">{associationData?.nome ? associationData.nome : (isDemoMode() ? 'COTE AI PROTEÇÃO VEICULAR' : 'VIPCAR BRASIL')}</h2>
                           <p className={`text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full border flex items-center ${theme.colors.primary}`} style={{ backgroundColor: `${theme.colors.glowHex}1A`, borderColor: `${theme.colors.glowHex}33` }}>
                             <Zap className="w-3 h-3 mr-1.5 inline" /> Comparativo de Planos
                           </p>

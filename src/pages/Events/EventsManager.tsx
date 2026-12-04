@@ -6,6 +6,7 @@ import {
   RefreshCw, Loader2, Calendar, FileText
 } from 'lucide-react';
 import { useAssociation } from '../../contexts/AssociationContext';
+import { isDemoMode } from '../../lib/demoMode';
 import type { Evento, EventoEtapaConfig } from '../../types/events';
 import { fetchEventos, fetchEtapasConfig } from '../../services/eventsService';
 import { EventDetailsModal } from '../../components/events/EventDetailsModal';
@@ -57,7 +58,7 @@ const EventsManager: React.FC = () => {
 
   const handleCopyLink = (token: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    const url = `${window.location.origin}/acompanhar/${token}`;
+    const url = `${window.location.origin}/acompanhar/${token}${isDemoMode() ? '?demo=1' : ''}`;
     navigator.clipboard.writeText(url);
     setCopiedToken(token);
     setTimeout(() => setCopiedToken(null), 2500);
