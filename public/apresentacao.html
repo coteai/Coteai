@@ -40,7 +40,7 @@
     }
 
     .progress-track { position: fixed; top: 0; left: 0; right: 0; height: 2px; background: rgba(255,255,255,0.05); z-index: 50; }
-    .progress-fill { height: 100%; width: 7.69%; background: linear-gradient(90deg, #2563EB, #60A5FA); transition: width 0.4s cubic-bezier(0.22,1,0.36,1); }
+    .progress-fill { height: 100%; width: 7.14%; background: linear-gradient(90deg, #2563EB, #60A5FA); transition: width 0.4s cubic-bezier(0.22,1,0.36,1); }
 
     .topbar {
       position: fixed; top: 0; left: 0; right: 0; height: 64px; padding: 0 36px;
@@ -375,7 +375,7 @@
       <span class="topbar-pill">Apresentação Executiva</span>
     </div>
     <div class="topbar-right">
-      <span class="slide-counter" id="slideCounter">01 / 13</span>
+      <span class="slide-counter" id="slideCounter">01 / 14</span>
       <button class="icon-btn" id="openIndexBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> <span>Índice</span></button>
       <button class="icon-btn" id="fullscreenBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> <span>Tela Cheia</span></button>
     </div>
@@ -411,8 +411,8 @@
           </div>
           <div class="top-line-card">
             <div class="top-line-num"><span>04</span> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg></div>
-            <h4>Indicadores &amp; SGA</h4>
-            <p>Sinistralidade, churn, rentabilidade e assistente executivo IA.</p>
+            <h4>Financeiro &amp; SGA</h4>
+            <p>Fluxo de caixa, inadimplência, comissões, sinistralidade e IA.</p>
           </div>
         </div>
 
@@ -863,6 +863,81 @@
       </div>
     </section>
 
+    <!-- 12. MÓDULO FINANCEIRO (Controladoria, Fluxo de Caixa & Comissões) -->
+    <section class="slide" data-title="Gestão Financeira & Fluxo de Caixa">
+      <div class="slide-inner split-left-text">
+        <div>
+          <div class="section-tag"><span class="section-tag-line"></span> 12 • Controladoria Financeira</div>
+          <h2>Financeiro integrado às vendas e aos sinistros</h2>
+          <p class="lead">Unifique receitas de mensalidades, cobrança de inadimplentes, pagamentos de oficinas e repasses de comissões da equipe em um único fluxo de caixa.</p>
+          <div class="editorial-points">
+            <div class="ed-point">
+              <h4>Fluxo de Caixa &amp; Centro de Custo</h4>
+              <p>Acompanha mensalidades liquidadas, adesões, assistência 24h e custos de eventos aprovados com cálculo automático de margem.</p>
+            </div>
+            <div class="ed-point">
+              <h4>Contas a Receber &amp; Baixa Ágil</h4>
+              <p>Filtra cobranças pagas, em aberto e atrasadas por associado ou placa, com envio de lembrete e registro de baixa em 1 clique.</p>
+            </div>
+            <div class="ed-point">
+              <h4>Comissões Automáticas da Equipe</h4>
+              <p>Calcula os repasses de cada consultor diretamente sobre as vendas convertidas no CRM, sem planilhas paralelas.</p>
+            </div>
+          </div>
+          <div class="benefit-strip">
+            <div class="benefit-strip-label">Benefício Principal</div>
+            <p>Conecta o setor comercial e a área de eventos diretamente ao caixa da associação, evitando furos de repasse e atrasos operacionais.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="tab-bar" data-tabbar="s12fin">
+            <button class="tab-btn active" onclick="switchTab('s12fin', 0, this)">Fluxo de Caixa</button>
+            <button class="tab-btn" onclick="switchTab('s12fin', 1, this)">Contas a Receber</button>
+            <button class="tab-btn" onclick="switchTab('s12fin', 2, this)">Comissões</button>
+          </div>
+
+          <div data-pane-group="s12fin">
+            <div class="tab-pane active" data-idx="0">
+              <div class="surface-block accent">
+                <div class="surface-head"><span style="color:var(--blue-soft)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg> Controladoria Mensal</span><span style="color:var(--blue-soft)">Tempo Real</span></div>
+                <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:14px;">
+                  <div style="padding:12px; border-radius:10px; background:rgba(2,6,23,0.75); border:1px solid rgba(255,255,255,0.06);">
+                    <div style="font-size:10px; color:var(--muted-light); text-transform:uppercase; font-weight:700;">Receita Realizada</div>
+                    <div style="font-family:'JetBrains Mono',monospace; font-size:1.25rem; font-weight:700; color:#FFF; margin-top:4px;">R$ 192.200</div>
+                  </div>
+                  <div style="padding:12px; border-radius:10px; background:rgba(2,6,23,0.75); border:1px solid rgba(59,130,246,0.3);">
+                    <div style="font-size:10px; color:var(--blue-soft); text-transform:uppercase; font-weight:700;">Saldo Líquido</div>
+                    <div style="font-family:'JetBrains Mono',monospace; font-size:1.25rem; font-weight:700; color:var(--blue-soft); margin-top:4px;">R$ 133.170</div>
+                  </div>
+                </div>
+                <div class="compare-row"><strong>Mensalidades &amp; Adesões</strong>Liquidações bancárias consolidadas por competência.</div>
+                <div class="compare-row"><strong>Sinistros &amp; Oficinas (Automático)</strong>Orçamentos aprovados em Eventos já entram como previsão de saída.</div>
+              </div>
+            </div>
+
+            <div class="tab-pane" data-idx="1" style="text-align:left;">
+              <div class="surface-block">
+                <div class="surface-head"><span>Cobranças &amp; Inadimplência</span><span>Por Associado</span></div>
+                <div class="compare-row"><strong>COB-10402 • Felipe Santos (QNF-1C34)</strong>R$ 210,00 • Em atraso — Botão direto de cobrança e baixa rápida.</div>
+                <div class="compare-row"><strong>COB-10403 • Beatriz Lima (RTY-7A90)</strong>R$ 389,00 • Em aberto (PIX/Boleto) — Vencimento programado.</div>
+                <div class="compare-row"><strong>COB-10400 • Carlos Silveira (RKO-4E12)</strong>R$ 237,00 • Liquidada via PIX com data de quitação registrada.</div>
+              </div>
+            </div>
+
+            <div class="tab-pane" data-idx="2" style="text-align:left;">
+              <div class="surface-block">
+                <div class="surface-head"><span>Repasses da Equipe</span><span>Integrado ao CRM</span></div>
+                <div class="compare-row"><strong>Ana Paula Ferreira — 14 vendas convertidas</strong>Comissão calculada automaticamente sobre adesões confirmadas • Liberar repasse em 1 clique.</div>
+                <div class="compare-row"><strong>Carlos Eduardo Mendes — 9 vendas convertidas</strong>Auditoria transparente entre cotações fechadas e valor a receber.</div>
+                <div class="compare-row"><strong>Rafael Costa Silva — 6 vendas convertidas</strong>Histórico completo de repasses pagos com data de liquidação.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 12. COTE AI MANAGER (Chat Interativo ao Vivo à Esquerda + Explicação à Direita) -->
     <section class="slide" data-title="Cote AI Manager (Assistente IA)">
       <div class="slide-inner split-left-visual">
@@ -894,7 +969,7 @@
         </div>
 
         <div>
-          <div class="section-tag"><span class="section-tag-line"></span> 12 • Assistente de Gestão</div>
+          <div class="section-tag"><span class="section-tag-line"></span> 13 • Assistente de Gestão</div>
           <h2>Teste agora: pergunte aos dados em linguagem natural</h2>
           <p class="lead">Clique nas sugestões ou digite uma pergunta no chat ao lado para experimentar como a diretoria consulta a operação em segundos.</p>
 
@@ -924,7 +999,7 @@
     <!-- 13. SEGURANÇA & IMPLANTAÇÃO (Timeline Horizontal de 3 Fases) -->
     <section class="slide" data-title="Segurança & Próximos Passos">
       <div class="slide-inner">
-        <div class="section-tag"><span class="section-tag-line"></span> 13 • Governança &amp; Implantação</div>
+        <div class="section-tag"><span class="section-tag-line"></span> 14 • Governança &amp; Implantação</div>
         <h2>Segurança Multi-Associação e entrada rápida em operação</h2>
         <p class="lead" style="max-width:740px; margin-bottom:30px;">Infraestrutura isolada por associação, controle rigoroso de acessos e aplicativo PWA instalável com atualização automática.</p>
 

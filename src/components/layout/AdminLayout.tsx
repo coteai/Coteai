@@ -3,7 +3,7 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, Settings, LogOut, Bell, Briefcase, Zap,
   Users, ListTree, Calculator, MoreHorizontal, X, Sparkles,
-  ShieldAlert, TrendingUp
+  ShieldAlert, TrendingUp, Wallet
 } from 'lucide-react';
 import Logo from '../common/Logo';
 import InstallAppButton from '../common/InstallAppButton';
@@ -12,6 +12,7 @@ import { useAdminAuth } from '../../contexts/AdminAuthContext';
 import { useNavigate } from 'react-router-dom';
 import { CoteAiAssistantModal } from '../assistant/CoteAiAssistantModal';
 import { DemoBanner } from './DemoBanner';
+import { isDemoMode } from '../../lib/demoMode';
 
 const AdminLayout = () => {
   const location = useLocation();
@@ -36,6 +37,7 @@ const AdminLayout = () => {
     { name: 'CRM & Vendas', icon: <Briefcase size={20} />, path: '/sales' },
     { name: 'Eventos', icon: <ShieldAlert size={20} />, path: '/events' },
     { name: 'Indicadores', icon: <TrendingUp size={20} />, path: '/indicators' },
+    ...(isDemoMode() ? [{ name: 'Financeiro', icon: <Wallet size={20} />, path: '/financeiro' }] : []),
     { name: 'Equipe', icon: <Users size={20} />, path: '/consultants' },
     { name: 'Planos', icon: <ListTree size={20} />, path: '/plans' },
     { name: 'Precificação', icon: <Calculator size={20} />, path: '/pricing' },
@@ -57,6 +59,7 @@ const AdminLayout = () => {
   const moreItems = [
     { name: 'Eventos', icon: <ShieldAlert size={18} />, path: '/events' },
     { name: 'Indicadores', icon: <TrendingUp size={18} />, path: '/indicators' },
+    ...(isDemoMode() ? [{ name: 'Financeiro', icon: <Wallet size={18} />, path: '/financeiro' }] : []),
     { name: 'Planos', icon: <ListTree size={18} />, path: '/plans' },
     { name: 'Precificação', icon: <Calculator size={18} />, path: '/pricing' },
     { name: 'Configurações', icon: <Settings size={18} />, path: '/config' },

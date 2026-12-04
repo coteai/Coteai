@@ -1,5 +1,5 @@
 ﻿import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import AdminLayout from './components/layout/AdminLayout';
 import Dashboard from './pages/Dashboard/Dashboard';
 import ConsultantsManager from './pages/Consultants/ConsultantsManager';
@@ -10,6 +10,8 @@ import QuotesManager from './pages/Quotes/QuotesManager';
 import QuoteGenerator from './pages/Quotes/QuoteGenerator';
 import EventsManager from './pages/Events/EventsManager';
 import IndicatorsDashboard from './pages/Indicators/IndicatorsDashboard';
+import FinanceManager from './pages/Finance/FinanceManager';
+import { isDemoMode } from './lib/demoMode';
 
 import { AssociationProvider } from './contexts/AssociationContext';
 import { ConsultorAuthProvider } from './contexts/ConsultorAuthContext';
@@ -58,6 +60,7 @@ function App() {
                     <Route index element={<Dashboard />} />
                     <Route path="events" element={<EventsManager />} />
                     <Route path="indicators" element={<IndicatorsDashboard />} />
+                    <Route path="financeiro" element={isDemoMode() ? <FinanceManager /> : <Navigate to="/" replace />} />
                     <Route path="quote/new" element={<QuoteGenerator />} />
                     <Route path="sales" element={<QuotesManager />} />
                     <Route path="consultants" element={<ConsultantsManager />} />

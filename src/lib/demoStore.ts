@@ -39,6 +39,9 @@ export interface DemoDatabase {
   evento_arquivos: any[];
   snapshots_mensais: any[];
   indicadores_parametros: any[];
+  sga_mensalidades: any[];
+  financeiro_lancamentos: any[];
+  financeiro_repasses: any[];
 }
 
 function daysAgoIso(days: number, hourOffset = 10): string {
@@ -477,6 +480,11 @@ export function createInitialDemoDb(): DemoDatabase {
     },
   ];
 
+
+  const sga_mensalidades = createInitialMensalidades(assocId, sga_associados, sga_veiculos);
+  const financeiro_lancamentos = createInitialFinanceiroLancamentos(assocId);
+  const financeiro_repasses = createInitialRepasses(assocId, consultants);
+
   return {
     associations,
     consultants,
@@ -495,6 +503,9 @@ export function createInitialDemoDb(): DemoDatabase {
     evento_arquivos,
     snapshots_mensais,
     indicadores_parametros,
+    sga_mensalidades,
+    financeiro_lancamentos,
+    financeiro_repasses,
   };
 }
 
@@ -505,6 +516,20 @@ export function getDemoDb(): DemoDatabase {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && Array.isArray(parsed.associations) && parsed.associations.length > 0) {
+        let changed = false;
+        if (!Array.isArray(parsed.sga_mensalidades)) {
+          parsed.sga_mensalidades = createInitialMensalidades(parsed.associations[0].id, parsed.sga_associados || [], parsed.sga_veiculos || []);
+          changed = true;
+        }
+        if (!Array.isArray(parsed.financeiro_lancamentos)) {
+          parsed.financeiro_lancamentos = createInitialFinanceiroLancamentos(parsed.associations[0].id);
+          changed = true;
+        }
+        if (!Array.isArray(parsed.financeiro_repasses)) {
+          parsed.financeiro_repasses = createInitialRepasses(parsed.associations[0].id, parsed.consultants || []);
+          changed = true;
+        }
+        if (changed) saveDemoDb(parsed);
         return parsed;
       }
     }
@@ -583,4 +608,169 @@ export function generateDemoVehicleIntelligence(params: {
       justificativa: `Modelo com boa aceitação na Tabela FIPE, preservando valor de revenda quando mantido com proteção ativa e histórico de manutenção.`,
     },
   };
+}
+
+
+function createInitialMensalidades(assocId: string, associados: any[], veiculos: any[]) {
+  const now = new Date();
+  const comp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-01`;
+  const mkDue = (day: number) => {
+    const d = new Date(now.getFullYear(), now.getMonth(), day);
+    return d.toISOString().slice(0, 10);
+  };
+  const baseRows = [
+    { idx: 0, valor: 237.0, venc: mkDue(5), sit: 'paga', pag: mkDue(4), forma: 'PIX' },
+    { idx: 1, valor: 389.0, venc: mkDue(10), sit: 'paga', pag: mkDue(9), forma: 'Boleto' },
+    { idx: 2, valor: 210.0, venc: mkDue(10), sit: 'atrasada', pag: null, forma: 'Boleto' },
+    { idx: 3, valor: 389.0, venc: mkDue(15), sit: 'aberta', pag: null, forma: 'PIX' },
+    { idx: 4, valor: 295.0, venc: mkDue(5), sit: 'atrasada', pag: null, forma: 'Cartão' },
+  ];
+  const extraRows = [
+    { nome: 'Roberto Carlos Menezes', placa: 'HJK-4D19', modelo: 'VW Polo Highline 2023', valor: 237.0, venc: mkDue(8), sit: 'paga', pag: mkDue(8), forma: 'PIX' },
+    { nome: 'Juliana Freitas Lima', placa: 'MNO-2A88', modelo: 'Hyundai Creta Platinum 2024', valor: 330.0, venc: mkDue(12), sit: 'paga', pag: mkDue(11), forma: 'Boleto' },
+    { nome: 'Eduardo Martins Costa', placa: 'FGH-9E31', modelo: 'Fiat Toro Ranch 2023', valor: 480.0, venc: mkDue(6), sit: 'atrasada', pag: null, forma: 'Boleto' },
+    { nome: 'Camila Vasconcelos', placa: 'JKL-7B12', modelo: 'Toyota Yaris XLS 2023', valor: 255.0, venc: mkDue(18), sit: 'aberta', pag: null, forma: 'PIX' },
+    { nome: 'Marcelo Nogueira', placa: 'QWE-5C44', modelo: 'Honda Civic Touring 2024', valor: 389.0, venc: mkDue(20), sit: 'aberta', pag: null, forma: 'Boleto' },
+  ];
+
+  const mappedBase = baseRows.map((r, i) => {
+    const a = associados[r.idx] || {};
+    const v = veiculos[r.idx] || {};
+    return {
+      id: `demo-mens-${i + 1}`,
+      associacao_id: assocId,
+      id_externo: `COB-${10400 + i}`,
+      associado_id: a.id || `assoc-${i + 1}`,
+      associado_nome: a.nome || 'Associado Modelo',
+      associado_telefone: a.telefone || '(31) 99999-0000',
+      veiculo_id: v.id || `veic-${i + 1}`,
+      veiculo_placa: v.placa || 'DEMO-000',
+      veiculo_modelo: v.modelo || 'Veículo Protegido',
+      competencia: comp,
+      valor: r.valor,
+      data_vencimento: r.venc,
+      data_pagamento: r.pag,
+      forma_pagamento: r.forma,
+      situacao: r.sit,
+    };
+  });
+
+  const mappedExtra = extraRows.map((r, i) => ({
+    id: `demo-mens-${baseRows.length + i + 1}`,
+    associacao_id: assocId,
+    id_externo: `COB-${10450 + i}`,
+    associado_id: `assoc-extra-${i + 1}`,
+    associado_nome: r.nome,
+    associado_telefone: `(31) 998${10 + i}-44${20 + i}`,
+    veiculo_id: `veic-extra-${i + 1}`,
+    veiculo_placa: r.placa,
+    veiculo_modelo: r.modelo,
+    competencia: comp,
+    valor: r.valor,
+    data_vencimento: r.venc,
+    data_pagamento: r.pag,
+    forma_pagamento: r.forma,
+    situacao: r.sit,
+  }));
+
+  return [...mappedBase, ...mappedExtra];
+}
+
+function createInitialFinanceiroLancamentos(assocId: string) {
+  return [
+    {
+      id: 'demo-fin-1',
+      associacao_id: assocId,
+      tipo: 'entrada',
+      categoria: 'Mensalidades (Lote SGA)',
+      descricao: 'Liquidação bancária — Lote de boletos e PIX (1ª quinzena)',
+      centro_custo: 'Receita Recorrente',
+      valor: 112450.0,
+      vencimento: daysAgoIso(12).slice(0, 10),
+      status: 'pago',
+      referencia: 'COMP-ATUAL',
+    },
+    {
+      id: 'demo-fin-2',
+      associacao_id: assocId,
+      tipo: 'entrada',
+      categoria: 'Mensalidades (Lote SGA)',
+      descricao: 'Liquidação bancária — Lote de boletos e PIX (2ª quinzena)',
+      centro_custo: 'Receita Recorrente',
+      valor: 64800.0,
+      vencimento: daysAgoIso(3).slice(0, 10),
+      status: 'pago',
+      referencia: 'COMP-ATUAL',
+    },
+    {
+      id: 'demo-fin-3',
+      associacao_id: assocId,
+      tipo: 'entrada',
+      categoria: 'Adesões Comerciais',
+      descricao: 'Taxas de adesão e vistorias de novas ativações no mês',
+      centro_custo: 'Comercial',
+      valor: 14950.0,
+      vencimento: daysAgoIso(2).slice(0, 10),
+      status: 'pago',
+      referencia: 'ADESOES',
+    },
+    {
+      id: 'demo-fin-4',
+      associacao_id: assocId,
+      tipo: 'saida',
+      categoria: 'Sinistros & Oficinas',
+      descricao: 'Oficina AutoPrime — Orçamento aprovado EVT-2026-0041 (Corolla Cross)',
+      centro_custo: 'Eventos',
+      valor: 6450.0,
+      vencimento: daysAgoIso(1).slice(0, 10),
+      status: 'pendente',
+      referencia: 'EVT-2026-0041',
+    },
+    {
+      id: 'demo-fin-5',
+      associacao_id: assocId,
+      tipo: 'saida',
+      categoria: 'Sinistros & Peças',
+      descricao: 'Fornecedor Vidros Brasil — Troca para-brisa EVT-2026-0042 (Compass)',
+      centro_custo: 'Eventos',
+      valor: 1280.0,
+      vencimento: daysAgoIso(4).slice(0, 10),
+      status: 'pago',
+      referencia: 'EVT-2026-0042',
+    },
+    {
+      id: 'demo-fin-6',
+      associacao_id: assocId,
+      tipo: 'saida',
+      categoria: 'Assistência 24h & Rastreadores',
+      descricao: 'Fatura mensal central de guincho 24h, chaveiro e telemetria',
+      centro_custo: 'Operacional',
+      valor: 28400.0,
+      vencimento: daysAgoIso(5).slice(0, 10),
+      status: 'pago',
+      referencia: 'OP-ASSIST',
+    },
+    {
+      id: 'demo-fin-7',
+      associacao_id: assocId,
+      tipo: 'saida',
+      categoria: 'Despesas Administrativas',
+      descricao: 'Estrutura administrativa, sistemas, cobrança e jurídico',
+      centro_custo: 'Administrativo',
+      valor: 22900.0,
+      vencimento: daysAgoIso(-3).slice(0, 10),
+      status: 'pendente',
+      referencia: 'ADM-FIXO',
+    },
+  ];
+}
+
+function createInitialRepasses(assocId: string, consultants: any[]) {
+  return (consultants || []).slice(0, 3).map((cons, i) => ({
+    id: `demo-rep-${i + 1}`,
+    associacao_id: assocId,
+    consultant_id: cons.id,
+    status: i === 2 ? 'pago' : 'pendente',
+    pago_em: i === 2 ? daysAgoIso(2) : null,
+  }));
 }

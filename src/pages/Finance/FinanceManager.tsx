@@ -1,0 +1,841 @@
+import React, { useState, useEffect, useCallback } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  Wallet, ArrowUpRight, ArrowDownRight, TrendingUp, Search, Plus,
+  CheckCircle2, Clock, Users,
+  Loader2, X, Save, Receipt, CreditCard, RefreshCw, MessageSquare
+} from 'lucide-react';
+import {
+  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend
+} from 'recharts';
+import { supabase } from '@/lib/supabase';
+import { useAssociation } from '../../contexts/AssociationContext';
+import { normalizeCommercialStatus } from '../../utils/crmStatus';
+import { fetchAllRows } from '@/lib/supabasePagination';
+
+const formatCurrency = (val: number) =>
+  new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val || 0);
+
+type FinanceTab = 'fluxo' | 'receber' | 'pagar' | 'comissoes';
+
+const FinanceManager: React.FC = () => {
+  const { associationData } = useAssociation();
+  const associationId = associationData?.id || '';
+
+  const [activeTab, setActiveTab] = useState<FinanceTab>('fluxo');
+  const [loading, setLoading] = useState(true);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [receberFilter, setReceberFilter] = useState<'all' | 'paga' | 'aberta' | 'atrasada'>('all');
+  const [toastMsg, setToastMsg] = useState<string | null>(null);
+
+  // Dados carregados
+  const [mensalidades, setMensalidades] = useState<any[]>([]);
+  const [lancamentos, setLancamentos] = useState<any[]>([]);
+  const [snapshots, setSnapshots] = useState<any[]>([]);
+  const [eventos, setEventos] = useState<any[]>([]);
+  const [consultants, setConsultants] = useState<any[]>([]);
+  const [quotes, setQuotes] = useState<any[]>([]);
+  const [repasses, setRepasses] = useState<any[]>([]);
+
+  // Modal Novo Lançamento
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [savingLancamento, setSavingLancamento] = useState(false);
+  const [novoLancamento, setNovoLancamento] = useState({
+    tipo: 'saida' as 'entrada' | 'saida',
+    categoria: 'Sinistros & Oficinas',
+    descricao: '',
+    centro_custo: 'Operacional',
+    valor: '',
+    vencimento: new Date().toISOString().slice(0, 10),
+    status: 'pendente' as 'pago' | 'pendente',
+  });
+
+  const showToast = (msg: string) => {
+    setToastMsg(msg);
+    setTimeout(() => setToastMsg(null), 3200);
+  };
+
+  const loadFinanceData = useCallback(async () => {
+    if (!associationId) return;
+    setLoading(true);
+    try {
+      const [
+        { data: mensData },
+        { data: lancData },
+        { data: snapData },
+        { data: evtData },
+        { data: consData },
+        { data: quotesData },
+        { data: repData },
+      ] = await Promise.all([
+        supabase.from('sga_mensalidades').select('*').eq('associacao_id', associationId).order('data_vencimento', { ascending: true }),
+        supabase.from('financeiro_lancamentos').select('*').eq('associacao_id', associationId).order('vencimento', { ascending: false }),
+        supabase.from('snapshots_mensais').select('*').eq('associacao_id', associationId).order('competencia', { ascending: true }),
+        supabase.from('eventos').select('*').eq('associacao_id', associationId),
+        supabase.from('consultants').select('*').eq('association_id', associationId),
+        fetchAllRows<any>((from, to) =>
+          supabase
+            .from('quotes')
+            .select('id, consultant_id, status, mensalidade, created_at')
+            .eq('association_id', associationId)
+            .order('created_at', { ascending: false })
+            .order('id', { ascending: false })
+            .range(from, to)
+        ),
+        supabase.from('financeiro_repasses').select('*').eq('associacao_id', associationId),
+      ]);
+
+      setMensalidades(mensData || []);
+      setLancamentos(lancData || []);
+      setSnapshots(snapData || []);
+      setEventos(evtData || []);
+      setConsultants(consData || []);
+      setQuotes(quotesData || []);
+      setRepasses(repData || []);
+    } catch (err) {
+      console.error('Erro ao carregar dados financeiros:', err);
+    } finally {
+      setLoading(false);
+    }
+  }, [associationId]);
+
+  useEffect(() => {
+    loadFinanceData();
+  }, [loadFinanceData]);
+
+  // Cálculos Executivos
+  const totalEntradasPagas = lancamentos
+    .filter((l) => l.tipo === 'entrada' && l.status === 'pago')
+    .reduce((acc, l) => acc + (Number(l.valor) || 0), 0);
+
+  const totalSaidasPagas = lancamentos
+    .filter((l) => l.tipo === 'saida' && l.status === 'pago')
+    .reduce((acc, l) => acc + (Number(l.valor) || 0), 0);
+
+  const totalSaidasPendentes = lancamentos
+    .filter((l) => l.tipo === 'saida' && l.status === 'pendente')
+    .reduce((acc, l) => acc + (Number(l.valor) || 0), 0);
+
+  const totalReceberAberto = mensalidades
+    .filter((m) => m.situacao === 'aberta' || m.situacao === 'atrasada')
+    .reduce((acc, m) => acc + (Number(m.valor) || 0), 0);
+
+  const totalAtrasado = mensalidades
+    .filter((m) => m.situacao === 'atrasada')
+    .reduce((acc, m) => acc + (Number(m.valor) || 0), 0);
+
+  const qtdAtrasadas = mensalidades.filter((m) => m.situacao === 'atrasada').length;
+
+  const custoEventosAprovados = eventos.reduce((acc, e) => acc + (Number(e.valor_total_aprovado) || 0), 0);
+
+  const saldoLiquido = totalEntradasPagas - (totalSaidasPagas + totalSaidasPendentes);
+  const margemPct = totalEntradasPagas > 0 ? ((saldoLiquido / totalEntradasPagas) * 100).toFixed(1) : '0.0';
+
+  // Dados do Gráfico de Fluxo de Caixa (6 meses)
+  const cashFlowChart = snapshots.map((s) => {
+    const [, m] = String(s.competencia || '').split('-');
+    const monthNames: Record<string, string> = {
+      '05': 'Mai', '06': 'Jun', '07': 'Jul', '08': 'Ago', '09': 'Set', '10': 'Out', '11': 'Nov', '12': 'Dez',
+    };
+    const entradas = Number(s.receita_recebida) || 0;
+    const custos = (Number(s.custo_eventos) || 0) + 46000;
+    return {
+      mes: monthNames[m] || m || 'Mês',
+      Receitas: entradas,
+      Despesas: custos,
+      Saldo: Math.max(0, entradas - custos),
+    };
+  });
+
+  // Comissões por Consultor (calculadas direto das vendas convertidas)
+  const commissionList = consultants
+    .map((cons) => {
+      const consQuotes = quotes.filter((q) => q.consultant_id === cons.id);
+      const sales = consQuotes.filter((q) => normalizeCommercialStatus(q.status) === 'convertida');
+      const valorMensalidades = sales.reduce((acc, s) => acc + (Number(s.mensalidade) || 0), 0);
+      // Regra padrão: 100% da adesão/1ª mensalidade + bônus por volume
+      const comissaoTotal = valorMensalidades;
+      const rep = repasses.find((r) => r.consultant_id === cons.id);
+      return {
+        ...cons,
+        totalCotacoes: consQuotes.length,
+        vendasCount: sales.length,
+        valorMensalidades,
+        comissaoTotal,
+        repasseStatus: rep?.status || 'pendente',
+        pagoEm: rep?.pago_em || null,
+      };
+    })
+    .sort((a, b) => b.comissaoTotal - a.comissaoTotal);
+
+  // Ações Interativas
+  const handleBaixaMensalidade = async (m: any) => {
+    const hoje = new Date().toISOString().slice(0, 10);
+    await supabase
+      .from('sga_mensalidades')
+      .update({ situacao: 'paga', data_pagamento: hoje })
+      .eq('id', m.id);
+    showToast(`Baixa registrada para ${m.associado_nome} (${formatCurrency(m.valor)}).`);
+    await loadFinanceData();
+  };
+
+  const handleToggleLancamentoPago = async (l: any) => {
+    const nextStatus = l.status === 'pago' ? 'pendente' : 'pago';
+    await supabase
+      .from('financeiro_lancamentos')
+      .update({ status: nextStatus })
+      .eq('id', l.id);
+    showToast(`Lançamento marcado como ${nextStatus === 'pago' ? 'Pago' : 'Pendente'}.`);
+    await loadFinanceData();
+  };
+
+  const handleSaveLancamento = async () => {
+    const val = parseFloat(String(novoLancamento.valor).replace(/\./g, '').replace(',', '.'));
+    if (!novoLancamento.descricao.trim() || isNaN(val) || val <= 0) return;
+
+    setSavingLancamento(true);
+    await supabase.from('financeiro_lancamentos').insert([
+      {
+        associacao_id: associationId,
+        tipo: novoLancamento.tipo,
+        categoria: novoLancamento.categoria,
+        descricao: novoLancamento.descricao.trim(),
+        centro_custo: novoLancamento.centro_custo,
+        valor: val,
+        vencimento: novoLancamento.vencimento,
+        status: novoLancamento.status,
+        referencia: 'MANUAL',
+      },
+    ]);
+    setSavingLancamento(false);
+    setIsModalOpen(false);
+    setNovoLancamento({
+      tipo: 'saida',
+      categoria: 'Sinistros & Oficinas',
+      descricao: '',
+      centro_custo: 'Operacional',
+      valor: '',
+      vencimento: new Date().toISOString().slice(0, 10),
+      status: 'pendente',
+    });
+    showToast('Lançamento financeiro registrado com sucesso.');
+    await loadFinanceData();
+  };
+
+  const handleLiberarRepasse = async (consId: string, nome: string) => {
+    const existing = repasses.find((r) => r.consultant_id === consId);
+    const nowIso = new Date().toISOString();
+    if (existing) {
+      await supabase
+        .from('financeiro_repasses')
+        .update({ status: 'pago', pago_em: nowIso })
+        .eq('id', existing.id);
+    } else {
+      await supabase.from('financeiro_repasses').insert([
+        {
+          associacao_id: associationId,
+          consultant_id: consId,
+          status: 'pago',
+          pago_em: nowIso,
+        },
+      ]);
+    }
+    showToast(`Repasse de comissão liberado para ${nome}.`);
+    await loadFinanceData();
+  };
+
+  const filteredMensalidades = mensalidades.filter((m) => {
+    const matchesStatus = receberFilter === 'all' || m.situacao === receberFilter;
+    const term = searchTerm.toLowerCase().trim();
+    const matchesSearch =
+      !term ||
+      String(m.associado_nome || '').toLowerCase().includes(term) ||
+      String(m.veiculo_placa || '').toLowerCase().includes(term) ||
+      String(m.id_externo || '').toLowerCase().includes(term);
+    return matchesStatus && matchesSearch;
+  });
+
+  const filteredLancamentos = lancamentos.filter((l) => {
+    const term = searchTerm.toLowerCase().trim();
+    return (
+      !term ||
+      String(l.descricao || '').toLowerCase().includes(term) ||
+      String(l.categoria || '').toLowerCase().includes(term)
+    );
+  });
+
+  return (
+    <div className="space-y-6 max-w-7xl mx-auto">
+      {/* Toast Feedback */}
+      <AnimatePresence>
+        {toastMsg && (
+          <motion.div
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            className="fixed top-16 right-6 z-50 px-4 py-3 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold shadow-2xl backdrop-blur-xl flex items-center gap-2"
+          >
+            <CheckCircle2 size={15} />
+            <span>{toastMsg}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p className="premium-label mb-1 text-slate-400">Controladoria &amp; Caixa da Associação</p>
+          <h1 className="premium-title text-2xl md:text-4xl uppercase tracking-tighter text-white">
+            Gestão Financeira
+          </h1>
+        </div>
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={loadFinanceData}
+            disabled={loading}
+            className="px-4 py-2.5 rounded-xl glass-card border border-white/10 text-xs font-bold text-zinc-300 hover:text-white flex items-center gap-2"
+          >
+            <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
+            <span>Atualizar</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setIsModalOpen(true)}
+            className="premium-button text-xs flex items-center gap-2 py-2.5 px-5"
+          >
+            <Plus size={16} />
+            <span>Novo Lançamento</span>
+          </button>
+        </div>
+      </div>
+
+      {loading ? (
+        <div className="flex items-center justify-center h-64">
+          <Loader2 size={36} className="animate-spin text-blue-500" />
+        </div>
+      ) : (
+        <>
+          {/* 4 KPI Cards Principais */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="glass-card p-5 border border-emerald-500/20 bg-emerald-500/[0.04]">
+              <div className="flex items-center justify-between mb-3">
+                <span className="premium-label text-emerald-400">Receita Realizada</span>
+                <ArrowUpRight size={17} className="text-emerald-400" />
+              </div>
+              <p className="text-2xl font-black font-mono text-white">{formatCurrency(totalEntradasPagas)}</p>
+              <p className="text-xs text-zinc-400 mt-1">Mensalidades + adesões liquidadas</p>
+            </div>
+
+            <div className="glass-card p-5 border border-amber-500/20 bg-amber-500/[0.04]">
+              <div className="flex items-center justify-between mb-3">
+                <span className="premium-label text-amber-400">A Receber / Atrasado</span>
+                <Clock size={17} className="text-amber-400" />
+              </div>
+              <p className="text-2xl font-black font-mono text-white">{formatCurrency(totalReceberAberto)}</p>
+              <p className="text-xs text-rose-400 mt-1 font-semibold">
+                {qtdAtrasadas} em atraso ({formatCurrency(totalAtrasado)})
+              </p>
+            </div>
+
+            <div className="glass-card p-5 border border-rose-500/20 bg-rose-500/[0.04]">
+              <div className="flex items-center justify-between mb-3">
+                <span className="premium-label text-rose-400">Saídas &amp; Sinistros</span>
+                <ArrowDownRight size={17} className="text-rose-400" />
+              </div>
+              <p className="text-2xl font-black font-mono text-white">
+                {formatCurrency(totalSaidasPagas + totalSaidasPendentes)}
+              </p>
+              <p className="text-xs text-zinc-400 mt-1">
+                Eventos aprovados: {formatCurrency(custoEventosAprovados)}
+              </p>
+            </div>
+
+            <div className="glass-card p-5 border border-blue-500/30 bg-blue-500/[0.06]">
+              <div className="flex items-center justify-between mb-3">
+                <span className="premium-label text-blue-400">Saldo Líquido Operacional</span>
+                <TrendingUp size={17} className="text-blue-400" />
+              </div>
+              <p className="text-2xl font-black font-mono text-white">{formatCurrency(saldoLiquido)}</p>
+              <p className="text-xs text-emerald-400 mt-1 font-bold">Margem líquida: {margemPct}%</p>
+            </div>
+          </div>
+
+          {/* Sub-abas */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+            <div className="flex flex-wrap gap-1.5 bg-black/40 p-1 rounded-xl border border-white/10">
+              {[
+                { id: 'fluxo', label: 'Fluxo de Caixa', icon: <Wallet size={14} /> },
+                { id: 'receber', label: `Contas a Receber (${mensalidades.length})`, icon: <CreditCard size={14} /> },
+                { id: 'pagar', label: `Lançamentos & Saídas (${lancamentos.length})`, icon: <Receipt size={14} /> },
+                { id: 'comissoes', label: 'Comissões da Equipe', icon: <Users size={14} /> },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id as FinanceTab)}
+                  className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
+                    activeTab === tab.id
+                      ? 'bg-blue-600 text-white shadow-md'
+                      : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  {tab.icon}
+                  <span>{tab.label}</span>
+                </button>
+              ))}
+            </div>
+
+            {(activeTab === 'receber' || activeTab === 'pagar') && (
+              <div className="relative w-full sm:w-64">
+                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" />
+                <input
+                  type="text"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  placeholder="Buscar por nome, placa ou descrição..."
+                  className="w-full bg-black/40 border border-white/10 rounded-xl pl-8 pr-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500/50"
+                />
+              </div>
+            )}
+          </div>
+
+          {/* TAB 1: FLUXO DE CAIXA */}
+          {activeTab === 'fluxo' && (
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="lg:col-span-2 glass-card p-6 border border-white/10">
+                <div className="flex items-center justify-between mb-6">
+                  <div>
+                    <h3 className="text-base font-extrabold text-white">Evolução de Receitas vs. Saídas</h3>
+                    <p className="text-xs text-zinc-400">Consolidado mensal de caixa e sinistralidade operacional</p>
+                  </div>
+                </div>
+                <div className="h-[300px] w-full">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={cashFlowChart}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
+                      <XAxis dataKey="mes" tick={{ fill: '#94A3B8', fontSize: 11 }} axisLine={false} tickLine={false} />
+                      <YAxis
+                        tick={{ fill: '#94A3B8', fontSize: 11 }}
+                        axisLine={false}
+                        tickLine={false}
+                        tickFormatter={(v) => `R$ ${(v / 1000).toFixed(0)}k`}
+                      />
+                      <Tooltip
+                        contentStyle={{
+                          backgroundColor: '#0B1120',
+                          borderColor: 'rgba(255,255,255,0.12)',
+                          borderRadius: '12px',
+                          color: '#fff',
+                          fontSize: '12px',
+                        }}
+                        formatter={(value: any) => formatCurrency(Number(value))}
+                      />
+                      <Legend wrapperStyle={{ fontSize: '12px' }} />
+                      <Bar dataKey="Receitas" fill="#3B82F6" radius={[6, 6, 0, 0]} />
+                      <Bar dataKey="Despesas" fill="#1E293B" stroke="#64748B" radius={[6, 6, 0, 0]} />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+
+              <div className="glass-card p-6 border border-white/10 flex flex-col justify-between">
+                <div>
+                  <h3 className="text-base font-extrabold text-white mb-1">Resumo por Centro de Custo</h3>
+                  <p className="text-xs text-zinc-400 mb-5">Distribuição atual do mês corrente</p>
+                  <div className="space-y-3">
+                    {[
+                      { label: 'Mensalidades (Lote SGA)', val: totalEntradasPagas - 14950, tipo: 'entrada' },
+                      { label: 'Adesões Comerciais', val: 14950, tipo: 'entrada' },
+                      { label: 'Sinistros & Oficinas (Eventos)', val: custoEventosAprovados, tipo: 'saida' },
+                      { label: 'Assistência 24h & Rastreadores', val: 28400, tipo: 'saida' },
+                      { label: 'Estrutura & Administrativo', val: 22900, tipo: 'saida' },
+                    ].map((row, i) => (
+                      <div key={i} className="flex items-center justify-between p-3 rounded-xl bg-black/30 border border-white/5">
+                        <span className="text-xs font-medium text-zinc-300">{row.label}</span>
+                        <span className={`font-mono text-xs font-bold ${row.tipo === 'entrada' ? 'text-emerald-400' : 'text-zinc-200'}`}>
+                          {row.tipo === 'entrada' ? '+' : '-'} {formatCurrency(row.val)}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="mt-5 p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/25">
+                  <p className="text-[11px] text-blue-200 leading-relaxed">
+                    Os custos de oficinas aprovados no módulo <strong>Eventos</strong> alimentam automaticamente este fluxo financeiro.
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* TAB 2: CONTAS A RECEBER */}
+          {activeTab === 'receber' && (
+            <div className="space-y-4">
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { id: 'all', label: 'Todas' },
+                  { id: 'atrasada', label: 'Atrasadas' },
+                  { id: 'aberta', label: 'Em Aberto' },
+                  { id: 'paga', label: 'Pagas' },
+                ].map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => setReceberFilter(f.id as any)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all ${
+                      receberFilter === f.id
+                        ? 'bg-blue-600/20 border-blue-500 text-blue-300'
+                        : 'bg-black/30 border-white/10 text-zinc-400 hover:text-white'
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="glass-panel rounded-2xl overflow-hidden">
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse min-w-[700px]">
+                    <thead>
+                      <tr>
+                        <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400">Cobrança</th>
+                        <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400">Associado / Veículo</th>
+                        <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400">Vencimento</th>
+                        <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400">Valor</th>
+                        <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400">Situação</th>
+                        <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400 text-right">Ações</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {filteredMensalidades.map((m) => (
+                        <tr key={m.id} className="border-b border-white/5 hover:bg-white/[0.02]">
+                          <td className="p-3.5 font-mono text-xs text-zinc-400">
+                            {m.id_externo}
+                            <div className="text-[10px] text-zinc-500">{m.forma_pagamento || 'PIX/Boleto'}</div>
+                          </td>
+                          <td className="p-3.5">
+                            <p className="text-sm font-bold text-white">{m.associado_nome}</p>
+                            <p className="text-xs text-zinc-400">{m.veiculo_placa} • {m.veiculo_modelo}</p>
+                          </td>
+                          <td className="p-3.5 font-mono text-xs text-zinc-300">
+                            {new Date(m.data_vencimento + 'T12:00:00').toLocaleDateString('pt-BR')}
+                          </td>
+                          <td className="p-3.5 font-mono text-sm font-bold text-white">{formatCurrency(m.valor)}</td>
+                          <td className="p-3.5">
+                            {m.situacao === 'paga' ? (
+                              <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                                Paga
+                              </span>
+                            ) : m.situacao === 'atrasada' ? (
+                              <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30">
+                                Atrasada
+                              </span>
+                            ) : (
+                              <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                                Em Aberto
+                              </span>
+                            )}
+                          </td>
+                          <td className="p-3.5 text-right">
+                            {m.situacao !== 'paga' ? (
+                              <div className="inline-flex items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() => showToast(`Lembrete de pagamento enviado no WhatsApp para ${m.associado_nome}.`)}
+                                  className="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-zinc-300 inline-flex items-center gap-1"
+                                >
+                                  <MessageSquare size={12} />
+                                  <span>Cobrar</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleBaixaMensalidade(m)}
+                                  className="px-2.5 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-xs font-bold text-emerald-300"
+                                >
+                                  Dar Baixa
+                                </button>
+                              </div>
+                            ) : (
+                              <span className="text-[11px] text-zinc-500 font-mono">
+                                Pago em {m.data_pagamento ? new Date(m.data_pagamento + 'T12:00:00').toLocaleDateString('pt-BR') : '—'}
+                              </span>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* TAB 3: CONTAS A PAGAR & LANÇAMENTOS */}
+          {activeTab === 'pagar' && (
+            <div className="glass-panel rounded-2xl overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse min-w-[700px]">
+                  <thead>
+                    <tr>
+                      <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400">Tipo / Categoria</th>
+                      <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400">Descrição</th>
+                      <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400">Data</th>
+                      <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400">Valor</th>
+                      <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400">Status</th>
+                      <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400 text-right">Ação</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredLancamentos.map((l) => (
+                      <tr key={l.id} className="border-b border-white/5 hover:bg-white/[0.02]">
+                        <td className="p-3.5">
+                          <span className={`text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-md border ${
+                            l.tipo === 'entrada'
+                              ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
+                              : 'bg-rose-500/10 text-rose-400 border-rose-500/30'
+                          }`}>
+                            {l.tipo === 'entrada' ? 'Entrada' : 'Saída'}
+                          </span>
+                          <p className="text-xs text-zinc-300 font-semibold mt-1">{l.categoria}</p>
+                        </td>
+                        <td className="p-3.5">
+                          <p className="text-sm font-semibold text-white">{l.descricao}</p>
+                          <p className="text-[11px] text-zinc-500">{l.centro_custo}</p>
+                        </td>
+                        <td className="p-3.5 font-mono text-xs text-zinc-300">
+                          {new Date(l.vencimento + 'T12:00:00').toLocaleDateString('pt-BR')}
+                        </td>
+                        <td className={`p-3.5 font-mono text-sm font-bold ${l.tipo === 'entrada' ? 'text-emerald-400' : 'text-white'}`}>
+                          {l.tipo === 'entrada' ? '+' : '-'} {formatCurrency(l.valor)}
+                        </td>
+                        <td className="p-3.5">
+                          {l.status === 'pago' ? (
+                            <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                              Liquidado
+                            </span>
+                          ) : (
+                            <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                              Pendente
+                            </span>
+                          )}
+                        </td>
+                        <td className="p-3.5 text-right">
+                          <button
+                            type="button"
+                            onClick={() => handleToggleLancamentoPago(l)}
+                            className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-zinc-200"
+                          >
+                            {l.status === 'pago' ? 'Reabrir' : 'Marcar Pago'}
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {/* TAB 4: COMISSÕES DA EQUIPE */}
+          {activeTab === 'comissoes' && (
+            <div className="glass-panel rounded-2xl overflow-hidden">
+              <div className="p-4 border-b border-white/10 bg-blue-500/5 flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs text-slate-300">
+                  Cálculo automático baseado nas <strong>vendas convertidas</strong> no CRM (regra demonstração: 100% da 1ª mensalidade por adesão confirmada).
+                </p>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse min-w-[650px]">
+                  <thead>
+                    <tr>
+                      <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400">Consultor</th>
+                      <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400 text-center">Cotações</th>
+                      <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400 text-center">Vendas Convertidas</th>
+                      <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400">Comissão Gerada</th>
+                      <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400">Status Repasse</th>
+                      <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400 text-right">Ação</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {commissionList.map((c) => (
+                      <tr key={c.id} className="border-b border-white/5 hover:bg-white/[0.02]">
+                        <td className="p-3.5">
+                          <p className="text-sm font-bold text-white">{c.nome}</p>
+                          <p className="text-xs text-zinc-500">{c.whatsapp}</p>
+                        </td>
+                        <td className="p-3.5 text-center font-mono text-sm text-zinc-300">{c.totalCotacoes}</td>
+                        <td className="p-3.5 text-center font-mono text-sm font-bold text-emerald-400">{c.vendasCount}</td>
+                        <td className="p-3.5 font-mono text-sm font-black text-white">{formatCurrency(c.comissaoTotal)}</td>
+                        <td className="p-3.5">
+                          {c.repasseStatus === 'pago' ? (
+                            <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                              Repasse Pago
+                            </span>
+                          ) : (
+                            <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                              Aguardando Liberação
+                            </span>
+                          )}
+                        </td>
+                        <td className="p-3.5 text-right">
+                          {c.repasseStatus !== 'pago' && c.comissaoTotal > 0 ? (
+                            <button
+                              type="button"
+                              onClick={() => handleLiberarRepasse(c.id, c.nome)}
+                              className="px-3 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-xs font-bold text-blue-300"
+                            >
+                              Liberar Repasse
+                            </button>
+                          ) : (
+                            <span className="text-xs text-zinc-500 font-mono">
+                              {c.pagoEm ? new Date(c.pagoEm).toLocaleDateString('pt-BR') : '—'}
+                            </span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+        </>
+      )}
+
+      {/* Modal Novo Lançamento */}
+      <AnimatePresence>
+        {isModalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ scale: 0.95, y: 16 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.95, y: 16 }}
+              className="bg-zinc-950 border border-white/10 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl"
+            >
+              <div className="p-5 border-b border-white/10 flex items-center justify-between">
+                <h3 className="text-lg font-black text-white">Novo Lançamento Financeiro</h3>
+                <button
+                  type="button"
+                  onClick={() => setIsModalOpen(false)}
+                  className="p-1.5 rounded-full bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+              <div className="p-5 space-y-4">
+                <div className="grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setNovoLancamento({ ...novoLancamento, tipo: 'entrada', categoria: 'Mensalidades (Avulso)' })}
+                    className={`py-2.5 rounded-xl text-xs font-bold border transition-all ${
+                      novoLancamento.tipo === 'entrada'
+                        ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300'
+                        : 'bg-black/40 border-white/10 text-zinc-400'
+                    }`}
+                  >
+                    + Entrada / Receita
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setNovoLancamento({ ...novoLancamento, tipo: 'saida', categoria: 'Sinistros & Oficinas' })}
+                    className={`py-2.5 rounded-xl text-xs font-bold border transition-all ${
+                      novoLancamento.tipo === 'saida'
+                        ? 'bg-rose-500/20 border-rose-500 text-rose-300'
+                        : 'bg-black/40 border-white/10 text-zinc-400'
+                    }`}
+                  >
+                    - Saída / Despesa
+                  </button>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Descrição *</label>
+                  <input
+                    type="text"
+                    value={novoLancamento.descricao}
+                    onChange={(e) => setNovoLancamento({ ...novoLancamento, descricao: e.target.value })}
+                    placeholder="Ex: Pagamento Oficina Credenciada ou Adesão Avulsa"
+                    className="w-full bg-black/50 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500"
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Categoria</label>
+                    <input
+                      type="text"
+                      value={novoLancamento.categoria}
+                      onChange={(e) => setNovoLancamento({ ...novoLancamento, categoria: e.target.value })}
+                      className="w-full bg-black/50 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Valor (R$) *</label>
+                    <input
+                      type="number"
+                      min={1}
+                      step="0.01"
+                      value={novoLancamento.valor}
+                      onChange={(e) => setNovoLancamento({ ...novoLancamento, valor: e.target.value })}
+                      placeholder="Ex: 1500.00"
+                      className="w-full bg-black/50 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-blue-500"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Vencimento</label>
+                    <input
+                      type="date"
+                      value={novoLancamento.vencimento}
+                      onChange={(e) => setNovoLancamento({ ...novoLancamento, vencimento: e.target.value })}
+                      className="w-full bg-black/50 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Status</label>
+                    <select
+                      value={novoLancamento.status}
+                      onChange={(e) => setNovoLancamento({ ...novoLancamento, status: e.target.value as any })}
+                      className="w-full bg-black/50 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500"
+                    >
+                      <option value="pendente">Pendente</option>
+                      <option value="pago">Liquidado / Pago</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div className="p-5 border-t border-white/10 bg-black/30 flex justify-end gap-3">
+                <button
+                  type="button"
+                  onClick={() => setIsModalOpen(false)}
+                  className="px-4 py-2 text-xs font-bold text-zinc-400 hover:text-white"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="button"
+                  onClick={handleSaveLancamento}
+                  disabled={savingLancamento || !novoLancamento.descricao.trim() || !novoLancamento.valor}
+                  className="premium-button text-xs py-2.5 px-5 flex items-center gap-2 disabled:opacity-50"
+                >
+                  {savingLancamento ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
+                  <span>Registrar Lançamento</span>
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
+
+export default FinanceManager;
