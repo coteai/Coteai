@@ -71,13 +71,15 @@
     .deck { position: relative; width: 100%; height: 100%; z-index: 10; }
     .slide {
       position: absolute; inset: 0; padding: 82px 48px 82px;
-      display: flex; align-items: center; justify-content: center;
+      display: flex; flex-direction: column;
       opacity: 0; pointer-events: none; transform: translateY(12px);
-      transition: opacity 0.38s cubic-bezier(0.22,1,0.36,1), transform 0.38s cubic-bezier(0.22,1,0.36,1);
+      transition: opacity 0.34s cubic-bezier(0.22,1,0.36,1), transform 0.34s cubic-bezier(0.22,1,0.36,1);
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
     }
-    .slide.active { opacity: 1; pointer-events: auto; transform: translateY(0); }
-    .slide-inner { width: 100%; max-width: 1220px; margin: auto; }
+    .slide.active { opacity: 1; pointer-events: auto; transform: none; }
+    .slide-inner { width: 100%; max-width: 1220px; margin: auto; flex-shrink: 0; }
 
     /* Typography */
     .section-tag {
@@ -369,15 +371,18 @@
     .slide.origin-slide {
       display: block;
       padding: 0;
-      overflow-x: clip;
+      overflow-x: hidden;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      transform: none;
+      transition: opacity 0.28s ease;
       --origin-p: 0;
     }
     .origin-sticky-bg {
       position: sticky;
       top: 0;
       height: 100vh;
-      height: 100dvh;
+      height: 100svh;
       width: 100%;
       overflow: hidden;
       z-index: 1;
@@ -413,12 +418,12 @@
       position: relative;
       z-index: 2;
       margin-top: -100vh;
-      margin-top: -100dvh;
+      margin-top: -100svh;
       padding-bottom: 130px;
     }
     .origin-hero-stage {
       min-height: 100vh;
-      min-height: 100dvh;
+      min-height: 100svh;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -531,13 +536,17 @@
     }
 
     @media (max-width: 960px) {
-      html, body {
+      html {
         height: auto;
-        min-height: 100dvh;
+        min-height: 100%;
         overflow-x: clip;
-        overflow-y: auto;
+        overflow-y: visible;
       }
       body {
+        height: auto;
+        min-height: 100svh;
+        overflow-x: clip;
+        overflow-y: visible;
         display: flex;
         flex-direction: column;
       }
@@ -556,6 +565,7 @@
       .deck {
         flex: 1 0 auto;
         height: auto;
+        touch-action: pan-y pinch-zoom;
       }
       .slide {
         position: relative;
@@ -564,7 +574,10 @@
         padding: 20px 16px 28px;
         align-items: flex-start;
         overflow: visible;
-        transform: none;
+        overscroll-behavior-y: auto;
+        transform: none !important;
+        transition: none !important;
+        touch-action: pan-y pinch-zoom;
       }
       .slide.active { display: block; }
       .slide-inner { margin: 0 auto; }
@@ -616,7 +629,7 @@
         font-size: 11px;
         padding: 6px 9px;
       }
-      .ai-chat-shell { height: 410px; }
+      .ai-chat-shell { height: 375px; }
       .cover-pillars {
         grid-template-columns: 1fr;
         margin: 24px 0;
@@ -624,21 +637,25 @@
       .slide.origin-slide {
         display: none;
         padding: 0 !important;
-        overflow: visible;
+        overflow: visible !important;
+        height: auto;
       }
       .slide.origin-slide.active {
         display: block;
       }
       .origin-sticky-bg {
         top: 56px;
-        height: calc(100dvh - 114px);
+        height: calc(100vh - 114px);
+        height: calc(100svh - 114px);
       }
       .origin-scroll-layer {
-        margin-top: calc(-100dvh + 114px);
+        margin-top: calc(-100vh + 114px);
+        margin-top: calc(-100svh + 114px);
         padding-bottom: 40px;
       }
       .origin-hero-stage {
-        min-height: calc(100dvh - 114px);
+        min-height: calc(100vh - 114px);
+        min-height: calc(100svh - 114px);
         padding: 20px 14px 20px;
       }
       .origin-hero-box {
@@ -1575,10 +1592,10 @@
         originHeroStageEl.style.pointerEvents = heroOpacity < 0.08 ? 'none' : 'auto';
       }
 
-      const viewH = window.innerHeight || 760;
+      const viewH = window.innerHeight || document.documentElement.clientHeight || 760;
       originCardsList.forEach((card) => {
         const rect = card.getBoundingClientRect();
-        if (rect.top < viewH * 0.88) {
+        if (rect.top < viewH * 0.98) {
           card.classList.add('in-view');
         }
       });
@@ -1599,6 +1616,7 @@
       originSlideEl.addEventListener('scroll', updateOriginScrollTransition, { passive: true });
     }
     window.addEventListener('scroll', updateOriginScrollTransition, { passive: true });
+    window.addEventListener('resize', updateOriginScrollTransition, { passive: true });
 
     function goToSlide(idx) {
       if (idx < 0 || idx >= slides.length) return;
@@ -1621,15 +1639,23 @@
       slideCounter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
       prevBtn.disabled = current === 0;
       nextBtn.disabled = current === slides.length - 1;
-      if (window.innerWidth <= 960) {
-        window.scrollTo({ top: 0, behavior: "auto" });
-      } else {
-        slides[current].scrollTop = 0;
-      }
-      if (originSlideEl && slides[current] === originSlideEl) {
-        originCardsList.forEach((c) => c.classList.remove('in-view'));
-        requestAnimationFrame(updateOriginScrollTransition);
-      }
+      const resetTop = () => {
+        if (window.innerWidth <= 960) {
+          window.scrollTo(0, 0);
+          document.documentElement.scrollTop = 0;
+          document.body.scrollTop = 0;
+        } else {
+          slides[current].scrollTop = 0;
+        }
+      };
+      resetTop();
+      requestAnimationFrame(() => {
+        resetTop();
+        if (originSlideEl && slides[current] === originSlideEl) {
+          originCardsList.forEach((c) => c.classList.remove('in-view'));
+          updateOriginScrollTransition();
+        }
+      });
     }
 
     prevBtn.onclick = () => goToSlide(current - 1);
