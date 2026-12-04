@@ -282,6 +282,82 @@
       box-shadow: 0 30px 80px rgba(0,0,0,0.85); object-fit: contain; background: #020617;
     }
 
+
+    /* Live Interactive Cote AI Manager Chat */
+    .ai-chat-shell {
+      background: #060C1A;
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 455px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+    }
+    .ai-chat-head {
+      padding: 13px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(11, 17, 32, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ai-chat-brand { display: flex; align-items: center; gap: 10px; }
+    .ai-chat-avatar {
+      width: 30px; height: 30px; border-radius: 9px;
+      background: rgba(59, 130, 246, 0.16); border: 1px solid rgba(59, 130, 246, 0.4);
+      color: var(--blue-soft); display: flex; align-items: center; justify-content: center;
+    }
+    .ai-chat-messages {
+      flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .ai-msg-row { display: flex; gap: 9px; align-items: flex-start; }
+    .ai-msg-row.user { justify-content: flex-end; }
+    .ai-msg-icon {
+      width: 24px; height: 24px; border-radius: 7px;
+      background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.28);
+      color: var(--blue-soft); display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 2px;
+    }
+    .ai-bubble {
+      max-width: 84%; padding: 11px 14px; border-radius: 12px; font-size: 12.5px; line-height: 1.5;
+      color: #E2E8F0; background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .ai-msg-row.user .ai-bubble {
+      background: #2563EB; border-color: rgba(96, 165, 250, 0.4); color: #FFFFFF;
+    }
+    .ai-bubble-time {
+      font-family: 'JetBrains Mono', monospace; font-size: 9.5px;
+      color: rgba(255, 255, 255, 0.4); margin-top: 5px; text-align: right;
+    }
+    .ai-chat-chips {
+      padding: 8px 14px; border-top: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+    }
+    .ai-chat-chips::-webkit-scrollbar { display: none; }
+    .ai-chip {
+      white-space: nowrap; font-size: 11px; font-weight: 500; color: #93C5FD;
+      background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.3);
+      padding: 5px 10px; border-radius: 999px; cursor: pointer;
+      animation: blueBtnPulse 2.1s ease-in-out infinite;
+    }
+    .ai-chip:hover { background: rgba(59, 130, 246, 0.25); color: #FFF; }
+    .ai-chat-input-bar {
+      padding: 10px 14px 12px; border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex; gap: 8px; align-items: center; background: rgba(7, 12, 26, 0.95);
+    }
+    .ai-chat-input {
+      flex: 1; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px; padding: 9px 13px; color: #FFF; font-size: 12.5px; outline: none;
+      font-family: 'Inter', sans-serif;
+    }
+    .ai-chat-input:focus { border-color: var(--blue); }
+    .ai-send-btn {
+      width: 36px; height: 36px; border-radius: 10px; background: var(--blue); border: none;
+      color: #FFF; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+    }
+    .ai-send-btn:hover { background: #2563EB; }
+
     @media (max-width: 960px) {
       .slide { padding: 78px 18px 78px; align-items: flex-start; }
       .split-left-text, .split-left-visual, .split-50, .cols-3, .cols-4 { grid-template-columns: 1fr; gap: 18px; }
@@ -787,37 +863,59 @@
       </div>
     </section>
 
-    <!-- 12. COTE AI MANAGER (Print Vertical à Esquerda + Demo Interativa à Direita) -->
+    <!-- 12. COTE AI MANAGER (Chat Interativo ao Vivo à Esquerda + Explicação à Direita) -->
     <section class="slide" data-title="Cote AI Manager (Assistente IA)">
       <div class="slide-inner split-left-visual">
-        <div>
-          <div class="media-center"><div class="media-frame" onclick="openLightbox('./apresentacao-assets/ai_manager.jpg', 'Cote AI Manager — Assistente Inteligente Conectado aos Dados Reais')">
-            <img src="./apresentacao-assets/ai_manager.jpg" alt="Cote AI Manager" style="max-height:460px;" />
-            <span class="media-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Clique para ampliar</span>
-          </div></div>
+        <div class="ai-chat-shell">
+          <div class="ai-chat-head">
+            <div class="ai-chat-brand">
+              <div class="ai-chat-avatar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+              <div>
+                <div style="font-family:'Outfit',sans-serif; font-size:13px; font-weight:700; color:#FFF; letter-spacing:0.03em;">COTE AI MANAGER</div>
+                <div style="font-size:10.5px; color:var(--muted-light);">Inteligência Comercial da Operação</div>
+              </div>
+            </div>
+            <button class="icon-btn" style="padding:4px 9px; font-size:10.5px;" onclick="resetAiChat()">Reiniciar</button>
+          </div>
+
+          <div class="ai-chat-messages" id="aiChatMessages"></div>
+
+          <div class="ai-chat-chips">
+            <button class="ai-chip" onclick="sendAiChat('Resumo da operação de hoje')">Resumo da operação de hoje</button>
+            <button class="ai-chip" onclick="sendAiChat('Compare este mês com o mês passado')">Compare este mês com o mês passado</button>
+            <button class="ai-chip" onclick="sendAiChat('Quem vendeu mais na equipe?')">Quem vendeu mais na equipe?</button>
+            <button class="ai-chip" onclick="sendAiChat('Quais cotações estão pendentes?')">Quais cotações estão pendentes?</button>
+          </div>
+
+          <form class="ai-chat-input-bar" onsubmit="event.preventDefault(); submitAiInput();">
+            <input type="text" id="aiChatInput" class="ai-chat-input" placeholder="Faça uma pergunta sobre a operação..." autocomplete="off" />
+            <button type="submit" class="ai-send-btn" title="Enviar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          </form>
         </div>
 
         <div>
           <div class="section-tag"><span class="section-tag-line"></span> 12 • Assistente de Gestão</div>
-          <h2>Pergunte aos seus dados por texto ou voz</h2>
-          <p class="lead">Sem filtros complexos ou planilhas: o Cote AI Manager consulta a base real em tempo real e responde em segundos.</p>
+          <h2>Teste agora: pergunte aos dados em linguagem natural</h2>
+          <p class="lead">Clique nas sugestões ou digite uma pergunta no chat ao lado para experimentar como a diretoria consulta a operação em segundos.</p>
 
-          <div style="margin:18px 0;">
-            
-            <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:12px;">
-              <button class="demo-btn selected" onclick="selectAiPrompt(0, this)">Compare este mês com o mês passado</button>
-              <button class="demo-btn" onclick="selectAiPrompt(1, this)">Quem tem melhor taxa de conversão na equipe?</button>
-              <button class="demo-btn" onclick="selectAiPrompt(2, this)">Quais cotações estão pendentes de contato?</button>
+          <div class="editorial-points">
+            <div class="ed-point">
+              <h4>Respostas sobre Dados Reais</h4>
+              <p>Consulta cotações, faturamento, conversão individual da equipe e pendências em tempo real.</p>
             </div>
-            <div id="aiDemoReply" class="surface-block accent" style="padding:14px 16px;">
-              <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--blue-soft); margin-bottom:4px;">RESPOSTA DO COTE AI MANAGER</div>
-              <p style="font-size:0.84rem; line-height:1.5; color:#E2E8F0;">Consolida o total de cotações geradas no período, destaca os consultores líderes em volume e aponta oportunidades diretas sem consultor vinculado.</p>
+            <div class="ed-point">
+              <h4>Texto ou Comando de Voz</h4>
+              <p>Pensado para diretores consultarem o fechamento do dia direto pelo celular, entre reuniões.</p>
+            </div>
+            <div class="ed-point">
+              <h4>Segurança por Perfil</h4>
+              <p>O administrador acessa toda a associação; cada consultor visualiza apenas os próprios números.</p>
             </div>
           </div>
 
           <div class="benefit-strip">
-            <div class="benefit-strip-label">Segurança por Perfil</div>
-            <p>Diretoria consulta toda a associação; cada consultor visualiza apenas os próprios resultados.</p>
+            <div class="benefit-strip-label">Benefício Principal</div>
+            <p>Elimina a dependência de planilhas e relatórios manuais para tomar decisões comerciais rápidas.</p>
           </div>
         </div>
       </div>
@@ -944,18 +1042,68 @@
       document.getElementById('crmDemoCard').innerHTML = '<strong>' + d.title + '</strong>' + d.desc;
     }
 
-    const aiReplies = [
-      'Consolida o total de cotações geradas no período, destaca os consultores líderes em volume e aponta oportunidades diretas sem consultor vinculado.',
-      'Ordena a equipe pela taxa de conversão individual (vendas / cotações), revelando quem fecha mais contratos com menos desperdício de leads.',
-      'Lista imediatamente as cotações em aberto por ordem de urgência para a equipe comercial atuar no follow-up.',
-    ];
-    function selectAiPrompt(i, el) {
-      el.parentElement.querySelectorAll('.demo-btn').forEach(b => b.classList.remove('selected'));
-      el.classList.add('selected');
-      document.getElementById('aiDemoReply').innerHTML =
-        '<div style="font-family:JetBrains Mono,monospace; font-size:10px; color:var(--blue-soft); margin-bottom:4px;">RESPOSTA DO COTE AI MANAGER</div>' +
-        '<p style="font-size:0.84rem; line-height:1.5; color:#E2E8F0;">' + aiReplies[i] + '</p>';
+    const aiChatBox = document.getElementById('aiChatMessages');
+    const aiInputEl = document.getElementById('aiChatInput');
+
+    function nowTime() {
+      const d = new Date();
+      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
     }
+
+    function appendChatMsg(role, htmlText) {
+      const row = document.createElement('div');
+      row.className = 'ai-msg-row ' + role;
+      if (role === 'assistant') {
+        row.innerHTML = '<div class="ai-msg-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="ai-bubble">' + htmlText + '<div class="ai-bubble-time">' + nowTime() + '</div></div>';
+      } else {
+        row.innerHTML = '<div class="ai-bubble">' + htmlText + '<div class="ai-bubble-time">' + nowTime() + '</div></div>';
+      }
+      aiChatBox.appendChild(row);
+      aiChatBox.scrollTop = aiChatBox.scrollHeight;
+    }
+
+    function getSimulatedAiReply(q) {
+      const text = q.toLowerCase();
+      if (text.includes('hoje') || text.includes('resumo')) {
+        return 'Hoje registramos <strong>24 cotações</strong> na associação, com <strong>4 vendas convertidas</strong> (R$ 892,00 em novas mensalidades) e <strong>9 propostas enviadas</strong> aguardando retorno.';
+      }
+      if (text.includes('compare') || text.includes('passado') || text.includes('mês')) {
+        return 'No comparativo mensal, este mês soma <strong>312 cotações</strong> e <strong>18 vendas</strong> (5.8% de conversão), superando o mês anterior em <strong>+14,2% de volume</strong>. Destaques: <strong>Carlos Mendes</strong> (78 cotações) e <strong>Ana Paula</strong> (26.4% de conversão).';
+      }
+      if (text.includes('vendeu') || text.includes('equipe') || text.includes('ranking') || text.includes('convers')) {
+        return 'Liderança da equipe no período:<br>• <strong>1º Ana Paula:</strong> 19 vendas (26.4% de conversão)<br>• <strong>2º Carlos Mendes:</strong> 14 vendas (17.9% de conversão)<br>• <strong>3º Rafael Costa:</strong> 8 vendas (12.5% de conversão)';
+      }
+      if (text.includes('pendente') || text.includes('parada') || text.includes('aberto')) {
+        return 'Existem <strong>14 cotações em aberto</strong> com mais de 48h sem atualização: <strong>9 em Negociação</strong> e <strong>5 com Proposta Enviada</strong> (potencial estimado de <strong>R$ 3.180/mês</strong> em mensalidades).';
+      }
+      if (text.includes('sinistro') || text.includes('evento') || text.includes('sinistralidade')) {
+        return 'A sinistralidade atual está em <strong>42.6%</strong> (abaixo da meta de 55%). Temos <strong>6 eventos em andamento</strong>, sendo 4 em reparo na oficina e 2 aguardando entrega de peças.';
+      }
+      return 'Com base nos dados simulados da associação: total de <strong>1.175 cotações</strong> no histórico, <strong>50 vendas confirmadas</strong> (4.3% de conversão global) e <strong>34 oportunidades ativas</strong> no funil comercial.';
+    }
+
+    function sendAiChat(question) {
+      const q = question.trim();
+      if (!q) return;
+      appendChatMsg('user', q.replace(/</g, '&lt;'));
+      setTimeout(() => {
+        appendChatMsg('assistant', getSimulatedAiReply(q));
+      }, 320);
+    }
+
+    function submitAiInput() {
+      const val = aiInputEl.value;
+      if (!val.trim()) return;
+      aiInputEl.value = '';
+      sendAiChat(val);
+    }
+
+    function resetAiChat() {
+      aiChatBox.innerHTML = '';
+      appendChatMsg('assistant', 'Olá! Sou o <strong>Cote AI Manager</strong>, seu assistente de inteligência comercial. Tenho acesso aos dados da operação em tempo real.<br><br>Clique em uma sugestão abaixo ou digite sua pergunta para testar.');
+    }
+
+    resetAiChat();
 
     function openLightbox(src, caption) {
       document.getElementById('lightboxImg').src = src;
@@ -989,7 +1137,7 @@
     };
 
     document.addEventListener('keydown', (e) => {
-      const modalOpen = indexModal.classList.contains('open') || lightboxModal.classList.contains('open');
+      const modalOpen = indexModal.classList.contains('open') || lightboxModal.classList.contains('open') || (document.activeElement && document.activeElement.tagName === 'INPUT');
       if ((e.key === 'ArrowRight' || e.key === ' ') && !modalOpen) {
         e.preventDefault();
         goToSlide(current + 1);
