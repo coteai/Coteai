@@ -1,10 +1,10 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { Suspense, useState, useEffect, useCallback, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useSearchParams } from 'react-router-dom';
 import {
   Search, CheckCircle2, XCircle, Clock, FileText, User, Loader2, RefreshCw,
   Sparkles, Send, TrendingUp, LayoutGrid, ListFilter, Filter, ChevronRight,
-  Calendar, Share2
+  Calendar, Share2, ClipboardCheck
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { fetchAllRows } from '@/lib/supabasePagination';
@@ -20,6 +20,12 @@ import {
 import { CrmPipeline } from '../../components/crm/CrmPipeline';
 import { QuoteObservationsModal } from '../../components/crm/QuoteObservationsModal';
 import { ProposalShareModal } from '../../components/quotes/ProposalShareModal';
+import { fetchInspectionsMapByAssociation } from '../../services/inspectionService';
+
+const InspectionDossierModal = React.lazy(() =>
+  import('../../components/inspections/InspectionDossierModal').then((m) => ({ default: m.InspectionDossierModal }))
+);
+import { INSPECTION_STATUS_CONFIG, normalizeInspectionStatus, type InspectionRecord } from '../../types/inspection';
 import {
   PERIOD_OPTIONS,
   getDateRangeForPreset,
@@ -43,6 +49,8 @@ const QuotesManager = () => {
   const [viewMode, setViewMode] = useState<'table' | 'pipeline'>(initialMode);
   const [selectedQuote, setSelectedQuote] = useState<any | null>(null);
   const [shareQuote, setShareQuote] = useState<any | null>(null);
+  const [inspectionQuote, setInspectionQuote] = useState<any | null>(null);
+  const [inspectionsMap, setInspectionsMap] = useState<Record<string, InspectionRecord>>({});
   const [visibleCount, setVisibleCount] = useState<number>(25);
   const [periodPreset, setPeriodPreset] = useState<PeriodPreset>('tudo');
   const [customStart, setCustomStart] = useState<string>(() => {
@@ -103,6 +111,9 @@ const QuotesManager = () => {
       if (cData) {
         setConsultants(cData);
       }
+
+      const inspMap = await fetchInspectionsMapByAssociation(assocId);
+      setInspectionsMap(inspMap);
     } catch (err) {
       console.error('Erro ao carregar vendas da associação:', err);
     } finally {
@@ -480,6 +491,17 @@ const QuotesManager = () => {
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
+                              setInspectionQuote(quote);
+                            }}
+                            className="p-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded-lg transition-colors shrink-0"
+                            title="Vistoria Prévia & Ficha de Cadastro"
+                          >
+                            <ClipboardCheck size={14} />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
                               setShareQuote(quote);
                             }}
                             className="p-1.5 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-600 border border-slate-200 rounded-lg transition-colors shrink-0"
@@ -587,7 +609,28 @@ const QuotesManager = () => {
 
                           <td className="p-3.5 text-right">
                             <div className="flex items-center justify-end gap-2">
+                              {inspectionsMap[quote.id] && (() => {
+                                const ist = normalizeInspectionStatus(inspectionsMap[quote.id].status);
+                                const icfg = INSPECTION_STATUS_CONFIG[ist];
+                                return (
+                                  <span className={`inline-flex items-center text-[10px] font-bold px-2 py-0.5 rounded-md border ${icfg.badgeBg} ${icfg.badgeText} ${icfg.borderColor}`}>
+                                    {icfg.shortLabel}
+                                  </span>
+                                );
+                              })()}
                               {getStatusBadge(quote.status)}
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setInspectionQuote(quote);
+                                }}
+                                title="Vistoria Prévia & Arquivo Completo de Cadastro"
+                                className="px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold uppercase text-[10px] tracking-wider border border-blue-200 rounded-lg transition-all active:scale-95 flex items-center gap-1"
+                              >
+                                <ClipboardCheck size={11} />
+                                <span>Vistoria</span>
+                              </button>
                               <button
                                 type="button"
                                 onClick={(e) => {
@@ -667,6 +710,23 @@ const QuotesManager = () => {
           }}
           accentHex={accentHex}
         />
+      )}
+
+      {/* Modal de Vistoria Prévia & Ficha de Cadastro */}
+      {inspectionQuote && (
+        <Suspense fallback={null}>
+          <InspectionDossierModal
+            quote={inspectionQuote}
+            isOpen={!!inspectionQuote}
+            onClose={() => setInspectionQuote(null)}
+            actorRole="admin"
+            onInspectionChanged={(insp) =>
+              setInspectionsMap((prev) => ({ ...prev, [insp.quote_id]: insp }))
+            }
+            onQuoteUpdated={handleQuoteUpdated}
+            accentHex={accentHex}
+          />
+        </Suspense>
       )}
     </div>
   );

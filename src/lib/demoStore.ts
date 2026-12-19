@@ -42,6 +42,7 @@ export interface DemoDatabase {
   sga_mensalidades: any[];
   financeiro_lancamentos: any[];
   financeiro_repasses: any[];
+  vistorias: any[];
 }
 
 function daysAgoIso(days: number, hourOffset = 10): string {
@@ -506,6 +507,7 @@ export function createInitialDemoDb(): DemoDatabase {
     sga_mensalidades,
     financeiro_lancamentos,
     financeiro_repasses,
+    vistorias: [],
   };
 }
 
@@ -527,6 +529,10 @@ export function getDemoDb(): DemoDatabase {
         }
         if (!Array.isArray(parsed.financeiro_repasses)) {
           parsed.financeiro_repasses = createInitialRepasses(parsed.associations[0].id, parsed.consultants || []);
+          changed = true;
+        }
+        if (!Array.isArray(parsed.vistorias)) {
+          parsed.vistorias = [];
           changed = true;
         }
         if (changed) saveDemoDb(parsed);

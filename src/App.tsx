@@ -38,6 +38,7 @@ import DevDashboard from './pages/DevPanel/DevDashboard';
 import DevAssociations from './pages/DevPanel/DevAssociations';
 
 import PublicTracking from './pages/Public/PublicTracking';
+const PublicInspection = React.lazy(() => import('./pages/Public/PublicInspection'));
 import DemoEntry from './pages/Demo/DemoEntry';
 
 function App() {
@@ -50,6 +51,14 @@ function App() {
               <Routes>
                 {/* Rota Pública de Acompanhamento (sem login) */}
                 <Route path="/acompanhar/:token" element={<PublicTracking />} />
+                <Route
+                  path="/vistoria/:token"
+                  element={
+                    <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">Carregando Vistoria...</div>}>
+                      <PublicInspection />
+                    </Suspense>
+                  }
+                />
 
                 {/* Ambiente Espelho de Demonstração */}
                 <Route path="/demo" element={<DemoEntry />} />

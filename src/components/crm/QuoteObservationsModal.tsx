@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { X, Save, FileText, CheckCircle2, Clock, Send, XCircle, Sparkles, Phone, User, Calendar, Share2 } from 'lucide-react';
+import React, { Suspense, useEffect, useState } from 'react';
+import { X, Save, FileText, CheckCircle2, Clock, Send, XCircle, Sparkles, Phone, User, Calendar, Share2, ClipboardCheck } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import type { CommercialStatus } from '../../utils/crmStatus';
 import {
@@ -8,6 +8,10 @@ import {
   updateQuoteCommercialStatus,
 } from '../../utils/crmStatus';
 import { ProposalShareModal } from '../quotes/ProposalShareModal';
+
+const InspectionDossierModal = React.lazy(() =>
+  import('../inspections/InspectionDossierModal').then((m) => ({ default: m.InspectionDossierModal }))
+);
 
 interface QuoteObservationsModalProps {
   quote: any;
@@ -25,6 +29,7 @@ export const QuoteObservationsModal: React.FC<QuoteObservationsModalProps> = ({
   accentHex = '#10b981',
 }) => {
   const [showProposalModal, setShowProposalModal] = useState(false);
+  const [showInspectionModal, setShowInspectionModal] = useState(false);
   const currentStatus = normalizeCommercialStatus(quote?.status);
   const [status, setStatus] = useState<CommercialStatus>(currentStatus);
   const [observacoes, setObservacoes] = useState<string>(quote?.observacoes || '');
@@ -55,6 +60,21 @@ export const QuoteObservationsModal: React.FC<QuoteObservationsModalProps> = ({
         onOpenCrmEdit={() => setShowProposalModal(false)}
         accentHex={accentHex}
       />
+    );
+  }
+
+  if (showInspectionModal) {
+    return (
+      <Suspense fallback={null}>
+        <InspectionDossierModal
+          quote={quote}
+          isOpen={true}
+          onClose={() => setShowInspectionModal(false)}
+          actorRole="consultor"
+          onQuoteUpdated={onUpdated}
+          accentHex={accentHex}
+        />
+      </Suspense>
     );
   }
 
@@ -94,7 +114,7 @@ export const QuoteObservationsModal: React.FC<QuoteObservationsModalProps> = ({
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-white backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-xs animate-in fade-in duration-200">
       <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50/80">
@@ -143,19 +163,29 @@ export const QuoteObservationsModal: React.FC<QuoteObservationsModalProps> = ({
                 <p className="text-slate-500 text-[10px]">{quote.plano_selecionado || 'Plano Cotado'}</p>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => setShowProposalModal(true)}
-              className="w-full py-2.5 px-3 rounded-xl border text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 transition-all hover:brightness-110 active:scale-[0.99]"
-              style={{
-                backgroundColor: `${accentHex}15`,
-                borderColor: `${accentHex}40`,
-                color: accentHex,
-              }}
-            >
-              <Share2 size={14} />
-              <span>Visualizar &amp; Recompartilhar Proposta (WhatsApp / PDF)</span>
-            </button>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => setShowProposalModal(true)}
+                className="w-full py-2.5 px-3 rounded-xl border text-xs font-black uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all hover:brightness-110 active:scale-[0.99]"
+                style={{
+                  backgroundColor: `${accentHex}15`,
+                  borderColor: `${accentHex}40`,
+                  color: accentHex,
+                }}
+              >
+                <Share2 size={14} />
+                <span>Proposta (WhatsApp / PDF)</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowInspectionModal(true)}
+                className="w-full py-2.5 px-3 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-black uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all active:scale-[0.99]"
+              >
+                <ClipboardCheck size={14} />
+                <span>Vistoria &amp; Cadastro</span>
+              </button>
+            </div>
           </div>
 
           {/* Alteração do Status Comercial */}

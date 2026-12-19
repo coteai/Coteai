@@ -1,9 +1,9 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { Suspense, useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import * as htmlToImage from 'html-to-image';
 import { jsPDF } from 'jspdf';
-import { User, CheckCircle2, ArrowRight, Smartphone, Loader2, AlertCircle, Bike, Truck, Zap, Car, FileText, ListTree, Share2, Download, Copy, Pencil, Plus, X, RotateCcw, FlaskConical, DollarSign, Sliders } from 'lucide-react';
+import { User, CheckCircle2, ArrowRight, Smartphone, Loader2, AlertCircle, Bike, Truck, Zap, Car, FileText, ListTree, Share2, Download, Copy, Pencil, Plus, X, RotateCcw, FlaskConical, DollarSign, Sliders, ClipboardCheck } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { isDemoMode } from '../../lib/demoMode';
 import { useAssociation } from '../../contexts/AssociationContext';
@@ -13,6 +13,10 @@ import { useVehicleIntelligence } from '../../hooks/useVehicleIntelligence';
 import { VehicleIntelligenceSection, VehicleIntelligencePdfPage } from '../../components/VehicleIntelligenceSection';
 import { openWhatsAppProposal } from '../../utils/proposalShare';
 import { updateQuoteCommercialStatus } from '../../utils/crmStatus';
+
+const InspectionDossierModal = React.lazy(() =>
+  import('../../components/inspections/InspectionDossierModal').then((m) => ({ default: m.InspectionDossierModal }))
+);
 
 const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(val || 0);
 
@@ -53,6 +57,8 @@ const QuoteGenerator = () => {
   const [availablePlans, setAvailablePlans] = useState<any[]>([]);
   const [selectedPlan, setSelectedPlan] = useState<any>(null);
   const [savedQuoteId, setSavedQuoteId] = useState<string | null>(null);
+  const [savedQuoteRecord, setSavedQuoteRecord] = useState<any | null>(null);
+  const [showInspectionModal, setShowInspectionModal] = useState(false);
 
   // Vehicle Intelligence
   const intelligence = useVehicleIntelligence();
@@ -448,6 +454,7 @@ const QuoteGenerator = () => {
 
     if (!quoteError && quote) {
       setSavedQuoteId(quote.id);
+      setSavedQuoteRecord(quote);
     } else if (quoteError) {
       console.error('Falha ao salvar cotacao no Supabase:', quoteError);
     }
@@ -1977,7 +1984,32 @@ const QuoteGenerator = () => {
                     <Copy size={14} />
                     <span>Copiar Texto da Proposta</span>
                   </button>
+
+                  {savedQuoteRecord && (
+                    <button
+                      type="button"
+                      onClick={() => setShowInspectionModal(true)}
+                      className="w-full py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
+                    >
+                      <ClipboardCheck size={15} />
+                      <span>Iniciar Vistoria &amp; Cadastro</span>
+                    </button>
+                  )}
                 </div>
+
+                {/* Modal de Vistoria & Cadastro pós-cotação */}
+                {savedQuoteRecord && (
+                  <Suspense fallback={null}>
+                    <InspectionDossierModal
+                      quote={savedQuoteRecord}
+                      isOpen={showInspectionModal}
+                      onClose={() => setShowInspectionModal(false)}
+                      actorRole={consultor ? 'consultor' : 'admin'}
+                      onQuoteUpdated={(upd) => setSavedQuoteRecord(upd)}
+                      accentHex={theme.colors.glowHex}
+                    />
+                  </Suspense>
+                )}
 
                 {/* COLUNA DIREITA: Inteligência Veicular (IA) & Detalhes */}
                 <div className="lg:col-span-7 flex flex-col gap-3 min-h-0 w-full">
