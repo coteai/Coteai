@@ -14,6 +14,7 @@ import FinanceManager from './pages/Finance/FinanceManager';
 import { isDemoMode } from './lib/demoMode';
 
 const CommercialRanking = React.lazy(() => import('./pages/Ranking/CommercialRanking'));
+const InspectionsManager = React.lazy(() => import('./pages/Inspections/InspectionsManager'));
 
 import { AssociationProvider } from './contexts/AssociationContext';
 import { ConsultorAuthProvider } from './contexts/ConsultorAuthContext';
@@ -75,6 +76,14 @@ function App() {
                     <Route path="quote/new" element={<QuoteGenerator />} />
                     <Route path="sales" element={<QuotesManager />} />
                     <Route
+                      path="vistorias"
+                      element={
+                        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">Carregando Vistorias...</div>}>
+                          <InspectionsManager mode="admin" />
+                        </Suspense>
+                      }
+                    />
+                    <Route
                       path="ranking"
                       element={
                         <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">Carregando Ranking Comercial...</div>}>
@@ -95,6 +104,14 @@ function App() {
                   <Route element={<ConsultorLayout />}>
                     <Route index element={<ConsultorDashboard />} />
                     <Route path="vendas" element={<ConsultorVendas />} />
+                    <Route
+                      path="vistorias"
+                      element={
+                        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">Carregando Vistorias...</div>}>
+                          <InspectionsManager mode="consultor" />
+                        </Suspense>
+                      }
+                    />
                     <Route path="eventos" element={<ConsultorEventos />} />
                     <Route path="cotacao" element={<QuoteGenerator />} />
                     <Route path="config" element={<ConsultorConfig />} />

@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, Settings, LogOut, Bell, Briefcase, Zap,
-  MoreHorizontal, X, Sparkles, ShieldAlert
+  MoreHorizontal, X, Sparkles, ShieldAlert, ClipboardCheck
 } from 'lucide-react';
 import Logo from '../common/Logo';
 import InstallAppButton from '../common/InstallAppButton';
@@ -30,6 +30,7 @@ const ConsultorLayout = () => {
   const mainNavItems = [
     { name: 'Painel', icon: <LayoutDashboard size={20} />, path: '/consultor', end: true },
     { name: 'Minhas Vendas', icon: <Briefcase size={20} />, path: '/consultor/vendas' },
+    { name: 'Vistorias', icon: <ClipboardCheck size={20} />, path: '/consultor/vistorias' },
     { name: 'Meus Eventos', icon: <ShieldAlert size={20} />, path: '/consultor/eventos' },
     { name: 'Configurações', icon: <Settings size={20} />, path: '/consultor/config' },
   ];
@@ -45,6 +46,7 @@ const ConsultorLayout = () => {
   ];
 
   const moreItems = [
+    { name: 'Vistorias', icon: <ClipboardCheck size={18} />, path: '/consultor/vistorias' },
     { name: 'Meus Eventos', icon: <ShieldAlert size={18} />, path: '/consultor/eventos' },
     { name: 'Configurações', icon: <Settings size={18} />, path: '/consultor/config' },
   ];

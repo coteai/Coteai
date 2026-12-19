@@ -3,7 +3,7 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, Settings, LogOut, Bell, Briefcase, Zap,
   Users, ListTree, Calculator, MoreHorizontal, X, Sparkles,
-  ShieldAlert, TrendingUp, Wallet, Trophy
+  ShieldAlert, TrendingUp, Wallet, Trophy, ClipboardCheck
 } from 'lucide-react';
 import Logo from '../common/Logo';
 import InstallAppButton from '../common/InstallAppButton';
@@ -35,6 +35,7 @@ const AdminLayout = () => {
   const mainNavItems = [
     { name: 'Dashboard', icon: <LayoutDashboard size={20} />, path: '/', end: true },
     { name: 'CRM & Vendas', icon: <Briefcase size={20} />, path: '/sales' },
+    { name: 'Vistorias', icon: <ClipboardCheck size={20} />, path: '/vistorias' },
     { name: 'Ranking Comercial', icon: <Trophy size={20} />, path: '/ranking' },
     { name: 'Eventos', icon: <ShieldAlert size={20} />, path: '/events' },
     { name: 'Indicadores', icon: <TrendingUp size={20} />, path: '/indicators' },
@@ -58,6 +59,7 @@ const AdminLayout = () => {
 
   // Inside "..." menu
   const moreItems = [
+    { name: 'Vistorias', icon: <ClipboardCheck size={18} />, path: '/vistorias' },
     { name: 'Ranking Comercial', icon: <Trophy size={18} />, path: '/ranking' },
     { name: 'Eventos', icon: <ShieldAlert size={18} />, path: '/events' },
     { name: 'Indicadores', icon: <TrendingUp size={18} />, path: '/indicators' },
