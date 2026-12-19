@@ -86,9 +86,12 @@ const AdminLayout = () => {
   }, []);
 
   return (
-    <div className="flex flex-col h-screen overflow-hidden bg-[var(--color-background)]">
+    <div
+      className="flex flex-col h-[100dvh] overflow-hidden bg-white md:bg-[var(--color-background)]"
+      style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
+    >
       <DemoBanner />
-      <div className="flex flex-1 min-h-0 overflow-hidden">
+      <div className="flex flex-1 min-h-0 overflow-hidden bg-[var(--color-background)]">
       {/* ── Sidebar (Desktop) ─────────────────────────────────── */}
       <aside className="w-64 m-4 flex-col justify-between hidden md:flex relative z-20 glass-panel rounded-3xl overflow-hidden shrink-0">
         <div
@@ -180,23 +183,23 @@ const AdminLayout = () => {
       {/* ── Main View Area ───────────────────────────────────── */}
       <main className="flex-1 flex flex-col h-full min-h-0 overflow-hidden relative">
         {/* Top Header */}
-        <header className="h-20 px-4 md:px-8 flex items-center justify-between border-b border-slate-200/90 bg-white/90 backdrop-blur-xl shrink-0 z-10 relative">
+        <header className="h-14 sm:h-16 md:h-20 px-3 sm:px-4 md:px-8 flex items-center justify-between gap-2 border-b border-slate-200/90 bg-white/95 backdrop-blur-xl shrink-0 z-10 relative">
           <div
             className="absolute top-0 left-0 right-0 h-px"
             style={{ background: `linear-gradient(to right, transparent, ${accentHex}40, transparent)` }}
           />
-          <div className="flex items-center space-x-3 relative z-10">
-            <Logo className="md:hidden" size="md" />
+          <div className="flex items-center space-x-2 sm:space-x-3 relative z-10 shrink-0">
+            <Logo className="md:hidden" size="sm" />
             <div className="hidden md:flex items-center space-x-4">
               <h2 className="text-xl premium-title uppercase">{associationData?.nome || 'Cote AI'}</h2>
             </div>
           </div>
-          <div className="flex items-center space-x-2.5 relative z-10">
+          <div className="flex items-center space-x-1.5 sm:space-x-2.5 relative z-10 min-w-0">
             {/* Widget Superior do Assistente */}
             <button
               type="button"
               onClick={() => setAssistantOpen(true)}
-              className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl border font-bold text-xs uppercase tracking-wider transition-all hover:scale-105 active:scale-95 shadow-xs"
+              className="flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border font-bold text-xs uppercase tracking-wider transition-all hover:scale-105 active:scale-95 shadow-xs whitespace-nowrap shrink-0"
               style={{
                 backgroundColor: `${accentHex}12`,
                 borderColor: `${accentHex}35`,
@@ -204,25 +207,26 @@ const AdminLayout = () => {
               }}
               title="Abrir Cote AI Manager"
             >
-              <Sparkles size={14} className="animate-pulse" />
-              <span className="font-extrabold text-[11px] sm:text-xs">Cote AI Manager</span>
-              <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-emerald-50 text-emerald-700 font-bold border border-emerald-200">
+              <Sparkles size={13} className="animate-pulse shrink-0" />
+              <span className="font-extrabold text-[11px] sm:text-xs sm:hidden">Cote AI</span>
+              <span className="font-extrabold text-[11px] sm:text-xs hidden sm:inline">Cote AI Manager</span>
+              <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-emerald-50 text-emerald-700 font-bold border border-emerald-200 shrink-0">
                 IA
               </span>
             </button>
 
             <InstallAppButton accentColor={accentHex} />
-            <button className="relative p-2 text-slate-500 hover:text-slate-900 transition-colors">
-              <Bell size={20} />
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full border-2 border-white" style={{ backgroundColor: accentHex }} />
+            <button className="relative p-1.5 sm:p-2 text-slate-500 hover:text-slate-900 transition-colors shrink-0">
+              <Bell size={18} className="sm:w-5 sm:h-5" />
+              <span className="absolute top-1 right-1 sm:top-1.5 sm:right-1.5 w-2 h-2 rounded-full border-2 border-white" style={{ backgroundColor: accentHex }} />
             </button>
-            <div className="flex items-center space-x-3 pl-3 border-l border-slate-200">
+            <div className="flex items-center space-x-2 sm:space-x-3 pl-2 sm:pl-3 border-l border-slate-200 shrink-0">
               <div className="text-right hidden sm:block">
                 <p className="text-sm font-bold text-slate-900">{admin?.nome || 'Admin'}</p>
                 <p className="text-xs text-slate-500 truncate max-w-[130px]">{admin?.admin_email}</p>
               </div>
               <div
-                className="w-8 h-8 rounded-full flex items-center justify-center font-black text-sm border shrink-0"
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center font-black text-xs sm:text-sm border shrink-0"
                 style={{ backgroundColor: `${accentHex}15`, borderColor: `${accentHex}35`, color: accentHex }}
               >
                 {admin?.nome?.charAt(0) || 'A'}
@@ -236,8 +240,8 @@ const AdminLayout = () => {
 
         {/* Page Content */}
         <div
-          className="flex-1 rounded-2xl overflow-y-auto overflow-x-hidden p-4 md:p-8 bg-transparent styled-scrollbar"
-          style={{ paddingBottom: 'max(calc(env(safe-area-inset-bottom) + 90px), 100px)' }}
+          className="flex-1 rounded-2xl overflow-y-auto overflow-x-hidden p-3.5 sm:p-4 md:p-8 bg-transparent styled-scrollbar"
+          style={{ paddingBottom: 'max(calc(env(safe-area-inset-bottom) + 84px), 92px)' }}
         >
           <Outlet />
         </div>
@@ -306,17 +310,17 @@ const AdminLayout = () => {
           ))}
 
           {/* CENTER: FAB */}
-          <div className="flex flex-col items-center justify-end pb-1 flex-1" style={{ marginTop: '-18px' }}>
+          <div className="flex flex-col items-center justify-end pb-1 flex-1" style={{ marginTop: '-14px' }}>
             <NavLink
               to="/quote/new"
-              className="flex items-center justify-center w-16 h-16 rounded-full text-white border-4 transition-transform active:scale-90"
+              className="flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full text-white border-4 transition-transform active:scale-90"
               style={{
                 backgroundColor: accentHex,
                 borderColor: '#ffffff',
                 boxShadow: `0 6px 20px ${accentShadow}, 0 0 0 1px ${accentHex}30`,
               }}
             >
-              <Zap size={26} className="fill-white" />
+              <Zap size={22} className="fill-white sm:w-[26px] sm:h-[26px]" />
             </NavLink>
             <span className="text-[9px] font-bold mt-1.5 uppercase tracking-wider" style={{ color: accentHex }}>
               Cotação

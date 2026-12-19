@@ -578,7 +578,7 @@ const CommercialRanking: React.FC = () => {
                   onClick={() => setVehicleFilter(id as any)}
                   className={`flex-1 py-1.5 px-2 rounded-lg text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-1 transition-all ${
                     vehicleFilter === id
-                      ? 'bg-slate-100 text-slate-900'
+                      ? 'bg-white text-slate-900 shadow-2xs border border-slate-200'
                       : 'text-slate-500 hover:text-slate-900'
                   }`}
                 >

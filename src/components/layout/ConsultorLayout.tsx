@@ -60,9 +60,12 @@ const ConsultorLayout = () => {
   }, []);
 
   return (
-    <div className="flex flex-col h-screen overflow-hidden bg-[var(--color-background)]">
+    <div
+      className="flex flex-col h-[100dvh] overflow-hidden bg-white md:bg-[var(--color-background)]"
+      style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
+    >
       <DemoBanner />
-      <div className="flex flex-1 min-h-0 overflow-hidden">
+      <div className="flex flex-1 min-h-0 overflow-hidden bg-[var(--color-background)]">
       {/* ── Sidebar (Desktop) ────────────────────────────────── */}
       <aside className="w-64 m-4 flex-col justify-between hidden md:flex relative z-20 glass-panel rounded-3xl overflow-hidden shrink-0">
         <div
@@ -145,17 +148,14 @@ const ConsultorLayout = () => {
       </aside>
 
       {/* ── Main Content ─────────────────────────────────────── */}
-      <main
-        className="flex-1 flex flex-col h-full overflow-hidden relative z-10 px-4 pb-4 md:p-4 md:pl-0"
-        style={{ paddingTop: 'max(env(safe-area-inset-top, 20px), 20px)' }}
-      >
-        <header className="h-14 md:h-16 mb-4 flex items-center justify-between px-4 md:px-8 glass-panel rounded-2xl relative overflow-hidden shrink-0">
+      <main className="flex-1 flex flex-col h-full overflow-hidden relative z-10 pt-2.5 px-3 pb-3 md:p-4 md:pl-0">
+        <header className="h-14 md:h-16 mb-3 md:mb-4 flex items-center justify-between gap-2 px-3 sm:px-4 md:px-8 glass-panel rounded-2xl relative overflow-hidden shrink-0">
           <div
             className="absolute top-0 left-0 w-full h-full pointer-events-none"
             style={{ background: `linear-gradient(to right, ${accentHex}08, transparent, ${accentHex}08)` }}
           />
-          <div className="flex items-center space-x-3 relative z-10">
-            <Logo className="md:hidden" size="md" />
+          <div className="flex items-center space-x-2 sm:space-x-3 relative z-10 shrink-0">
+            <Logo className="md:hidden" size="sm" />
             <div className="hidden md:flex items-center space-x-4">
               <h2 className="text-xl premium-title uppercase">{associationData?.nome || 'Cote AI'}</h2>
               <span
@@ -166,12 +166,12 @@ const ConsultorLayout = () => {
               </span>
             </div>
           </div>
-          <div className="flex items-center space-x-2.5 relative z-10">
+          <div className="flex items-center space-x-1.5 sm:space-x-2.5 relative z-10 min-w-0">
             {/* Widget Superior do Assistente */}
             <button
               type="button"
               onClick={() => setAssistantOpen(true)}
-              className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl border font-bold text-xs uppercase tracking-wider transition-all hover:scale-105 active:scale-95 shadow-xs"
+              className="flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border font-bold text-xs uppercase tracking-wider transition-all hover:scale-105 active:scale-95 shadow-xs whitespace-nowrap shrink-0"
               style={{
                 backgroundColor: `${accentHex}12`,
                 borderColor: `${accentHex}35`,
@@ -179,25 +179,25 @@ const ConsultorLayout = () => {
               }}
               title="Abrir Cote AI"
             >
-              <Sparkles size={14} className="animate-pulse" />
+              <Sparkles size={13} className="animate-pulse shrink-0" />
               <span className="font-extrabold text-[11px] sm:text-xs">Cote AI</span>
-              <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-emerald-50 text-emerald-700 font-bold border border-emerald-200">
+              <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-emerald-50 text-emerald-700 font-bold border border-emerald-200 shrink-0">
                 IA
               </span>
             </button>
 
             <InstallAppButton accentColor={accentHex} />
-            <button className="relative p-2 text-slate-500 hover:text-slate-900 transition-colors">
-              <Bell size={20} />
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full border-2 border-white" style={{ backgroundColor: accentHex }} />
+            <button className="relative p-1.5 sm:p-2 text-slate-500 hover:text-slate-900 transition-colors shrink-0">
+              <Bell size={18} className="sm:w-5 sm:h-5" />
+              <span className="absolute top-1 right-1 sm:top-1.5 sm:right-1.5 w-2 h-2 rounded-full border-2 border-white" style={{ backgroundColor: accentHex }} />
             </button>
-            <div className="flex items-center space-x-3 pl-3 border-l border-slate-200">
+            <div className="flex items-center space-x-2 sm:space-x-3 pl-2 sm:pl-3 border-l border-slate-200 shrink-0">
               <div className="text-right hidden sm:block">
                 <p className="text-sm font-bold text-slate-900">{consultor?.nome}</p>
                 <p className="text-xs text-slate-500">Consultor</p>
               </div>
               <div
-                className="w-8 h-8 rounded-full flex items-center justify-center font-black text-sm border shrink-0"
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center font-black text-xs sm:text-sm border shrink-0"
                 style={{ backgroundColor: `${accentHex}15`, borderColor: `${accentHex}35`, color: accentHex }}
               >
                 {consultor?.nome?.charAt(0) ?? '?'}
@@ -278,17 +278,17 @@ const ConsultorLayout = () => {
           ))}
 
           {/* CENTER: FAB */}
-          <div className="flex flex-col items-center justify-end pb-1 flex-1" style={{ marginTop: '-18px' }}>
+          <div className="flex flex-col items-center justify-end pb-1 flex-1" style={{ marginTop: '-14px' }}>
             <NavLink
               to="/consultor/cotacao"
-              className="flex items-center justify-center w-16 h-16 rounded-full text-white border-4 transition-transform active:scale-90"
+              className="flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full text-white border-4 transition-transform active:scale-90"
               style={{
                 backgroundColor: accentHex,
                 borderColor: '#ffffff',
                 boxShadow: `0 6px 20px ${accentShadow}, 0 0 0 1px ${accentHex}30`,
               }}
             >
-              <Zap size={26} className="fill-white" />
+              <Zap size={22} className="fill-white sm:w-[26px] sm:h-[26px]" />
             </NavLink>
             <span className="text-[9px] font-bold mt-1.5 uppercase tracking-wider" style={{ color: accentHex }}>
               Cotação

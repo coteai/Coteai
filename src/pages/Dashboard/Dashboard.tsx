@@ -7,7 +7,7 @@ import {
 import {
   TrendingUp, Users, FileText, CheckCircle2, Car, Bike, Truck, Loader2,
   DollarSign, Sparkles, ShieldAlert, ArrowRight, LayoutGrid, Clock, Send,
-  XCircle, Award, BarChart3, ChevronRight, Zap, Target, Calendar, Trophy
+  XCircle, Award, BarChart3, ChevronRight, Zap, Target, Calendar, Trophy, RefreshCw
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
@@ -55,7 +55,7 @@ const StatCard: React.FC<StatCardProps> = ({
     animate={{ opacity: 1, scale: 1 }}
     transition={{ delay, duration: 0.4 }}
     onClick={onClick}
-    className={`glass-card p-4 md:p-6 flex flex-col relative group overflow-hidden border transition-all duration-500 ${
+    className={`glass-card p-3.5 sm:p-4 md:p-6 flex flex-col relative group overflow-hidden border transition-all duration-500 ${
       onClick ? 'cursor-pointer hover:border-slate-300' : 'cursor-default'
     }`}
     style={{
@@ -91,12 +91,12 @@ const StatCard: React.FC<StatCardProps> = ({
       </div>
 
       <div className="flex flex-col">
-        <div className="flex items-baseline gap-2">
-          <h3 className="premium-title text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
+        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+          <h3 className="premium-title text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
             {value}
           </h3>
           {subValue && (
-            <span className="text-xs font-mono font-semibold text-emerald-600">
+            <span className="text-[11px] sm:text-xs font-mono font-semibold text-emerald-600 leading-tight">
               {subValue}
             </span>
           )}
@@ -511,14 +511,14 @@ const Dashboard = () => {
             Visão Global
           </h1>
         </div>
-        <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto relative z-10">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto relative z-10">
           {/* Seletor de Período */}
-          <div className="flex items-center gap-1.5 bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800">
-            <Calendar size={14} className="text-slate-600 shrink-0" />
+          <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl px-2.5 sm:px-3 py-2 text-xs text-slate-800 flex-1 sm:flex-initial min-w-0 shadow-2xs">
+            <Calendar size={14} className="text-slate-500 shrink-0" />
             <select
               value={periodPreset}
               onChange={(e) => setPeriodPreset(e.target.value as PeriodPreset)}
-              className="bg-transparent text-xs font-bold text-slate-900 outline-none cursor-pointer pr-1"
+              className="bg-transparent text-xs font-bold text-slate-900 outline-none cursor-pointer pr-1 w-full truncate"
             >
               {PERIOD_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value} className="bg-white text-slate-900">
@@ -530,16 +530,17 @@ const Dashboard = () => {
 
           <Link
             to="/ranking"
-            className="px-3.5 py-2.5 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-50 text-amber-600 font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-md"
+            className="px-3 sm:px-3.5 py-2 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-2xs shrink-0"
           >
             <Trophy size={14} />
+            <span className="md:hidden">Ranking</span>
             <span className="hidden md:inline">Ranking & Controle</span>
           </Link>
 
           <button
             type="button"
             onClick={() => handleOpenAiAssistant('Resumo completo da operação comercial')}
-            className="px-4 py-2.5 rounded-xl border font-bold text-xs uppercase tracking-wider transition-all hover:scale-105 active:scale-95 flex items-center gap-2 shadow-lg"
+            className="hidden sm:flex px-4 py-2 rounded-xl border font-bold text-xs uppercase tracking-wider transition-all hover:scale-105 active:scale-95 items-center gap-2 shadow-xs"
             style={{
               backgroundColor: `${accentHex}15`,
               borderColor: `${accentHex}40`,
@@ -547,16 +548,16 @@ const Dashboard = () => {
             }}
           >
             <Sparkles size={15} className="animate-pulse" />
-            <span className="hidden sm:inline">Cote AI Manager</span>
-            <span className="sm:hidden">IA</span>
+            <span>Cote AI Manager</span>
           </button>
           <button
             onClick={() => fetchDashboardData(false)}
             disabled={loading}
-            className="px-5 md:px-6 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider glass-card hover:scale-105 active:scale-95 transition-all text-slate-900 border-slate-300 disabled:opacity-50 disabled:hover:scale-100 flex items-center gap-2 shadow-md"
+            className="px-3 sm:px-4 py-2 rounded-xl font-bold text-xs uppercase tracking-wider bg-white border border-slate-200 hover:bg-slate-50 active:scale-95 transition-all text-slate-800 disabled:opacity-50 flex items-center gap-1.5 shadow-2xs shrink-0"
+            title="Atualizar dados"
           >
-            {loading && <Loader2 size={14} className="animate-spin" />}
-            Atualizar
+            <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
+            <span className="hidden sm:inline">Atualizar</span>
           </button>
         </div>
       </div>

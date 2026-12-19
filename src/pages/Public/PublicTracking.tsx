@@ -64,7 +64,10 @@ const PublicTracking: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col selection:bg-blue-600 selection:text-white">
       {/* Top Brand Bar */}
-      <header className="border-b border-slate-200 bg-white/95 backdrop-blur-xl sticky top-0 z-20 shadow-2xs">
+      <header
+        className="border-b border-slate-200 bg-white/95 backdrop-blur-xl sticky top-0 z-20 shadow-2xs"
+        style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
+      >
         <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center space-x-3">
             {data.associacao.logo_url ? (
