@@ -135,56 +135,60 @@ export async function generateInspectionDossierPdf(
     y += 2;
   }
 
-  // Seção 2: Dados do Associado
-  y = addSectionHeader(pdf, y, '2. Dados Cadastrais do Associado');
-  y = drawKeyValueGrid(pdf, y, [
+  // Seção 2: Dados do Associado (prioriza contato + extras se preenchidos)
+  y = addSectionHeader(pdf, y, '2. Dados do Associado (Demais dados nos documentos anexos)');
+  const associadoRows: Array<Array<{ label: string; value: string }>> = [
     [
-      { label: 'Nome Completo / Razão Social', value: a.nome || quote?.cliente_nome || '—' },
-      { label: 'CPF / CNPJ', value: a.cpf_cnpj || '—' },
-      { label: 'RG / Nº CNH', value: a.rg_cnh || '—' },
-    ],
-    [
-      { label: 'Data de Nascimento', value: a.data_nascimento || '—' },
+      { label: 'Nome Completo', value: a.nome || quote?.cliente_nome || '—' },
       { label: 'WhatsApp', value: a.whatsapp || quote?.cliente_whatsapp || '—' },
-      { label: 'Tel. Secundário', value: a.telefone_secundario || '—' },
+      { label: 'E-mail', value: a.email || 'Conforme CNH/Contato' },
+      { label: 'Vencimento', value: `Dia ${a.dia_vencimento || '10'}` },
     ],
-    [
-      { label: 'E-mail', value: a.email || '—' },
-      { label: 'Dia de Vencimento', value: `Dia ${a.dia_vencimento || '10'}` },
-      { label: 'CEP', value: a.cep || '—' },
-    ],
-    [
+  ];
+  if (a.cpf_cnpj || a.rg_cnh || a.data_nascimento) {
+    associadoRows.push([
+      { label: 'CPF / CNPJ', value: a.cpf_cnpj || 'Vide CNH' },
+      { label: 'RG / CNH', value: a.rg_cnh || 'Vide CNH' },
+      { label: 'Nascimento', value: a.data_nascimento || 'Vide CNH' },
+    ]);
+  }
+  if (a.logradouro || a.cidade || a.cep) {
+    associadoRows.push([
       {
         label: 'Endereço Completo',
         value: `${a.logradouro || '—'}, ${a.numero || 'S/N'}${a.complemento ? ` — ${a.complemento}` : ''} — ${a.bairro || '—'}`,
       },
-      { label: 'Cidade / UF', value: `${a.cidade || '—'} / ${a.uf || '—'}` },
-    ],
-  ]);
+      { label: 'Cidade / UF / CEP', value: `${a.cidade || '—'}/${a.uf || '—'} • ${a.cep || '—'}` },
+    ]);
+  }
+  y = drawKeyValueGrid(pdf, y, associadoRows);
   y += 2;
 
   // Seção 3: Dados Técnicos do Veículo
-  y = addSectionHeader(pdf, y, '3. Dados Técnicos do Veículo');
-  y = drawKeyValueGrid(pdf, y, [
+  y = addSectionHeader(pdf, y, '3. Dados do Veículo & Condições de Uso (Placa/Chassi/Renavam no CRLV anexo)');
+  const veicRows: Array<Array<{ label: string; value: string }>> = [
     [
-      { label: 'Placa', value: placa },
-      { label: 'Marca / Modelo', value: v.modelo || quote?.modelo || '—' },
-      { label: 'Ano Fab / Mod', value: `${v.ano_fab || '—'} / ${v.ano_mod || '—'}` },
-      { label: 'Cor', value: v.cor || '—' },
-    ],
-    [
-      { label: 'Renavam', value: v.renavam || '—' },
-      { label: 'Chassi', value: v.chassi || '—' },
-      { label: 'Combustível', value: v.combustivel || '—' },
-      { label: 'Hodômetro (KM)', value: v.km_atual ? `${v.km_atual} km` : '—' },
-    ],
-    [
+      { label: 'Modelo (Cotação)', value: v.modelo || quote?.modelo || '—' },
+      { label: 'Placa', value: placa !== 'VEICULO' ? placa : 'Vide CRLV anexo' },
       { label: 'Categoria de Uso', value: v.categoria_uso || 'Particular' },
+      { label: 'Hodômetro (KM)', value: v.km_atual ? `${v.km_atual} km` : 'Vide foto do painel' },
+    ],
+    [
       { label: 'Possui GNV?', value: v.possui_gnv ? 'Sim' : 'Não' },
       { label: 'Possui Rastreador?', value: v.possui_rastreador ? 'Sim' : 'Não' },
       { label: 'Alienado / Financiado?', value: v.financiado ? 'Sim' : 'Não' },
+      { label: 'Docs & Fotos Anexos', value: `${(inspection.arquivos || []).length} arquivo(s)` },
     ],
-  ]);
+  ];
+  if (v.renavam || v.chassi || v.cor || v.ano_fab || v.ano_mod) {
+    veicRows.push([
+      { label: 'Renavam', value: v.renavam || 'Vide CRLV' },
+      { label: 'Chassi', value: v.chassi || 'Vide CRLV/Foto' },
+      { label: 'Ano Fab / Mod', value: `${v.ano_fab || '—'} / ${v.ano_mod || '—'}` },
+      { label: 'Cor', value: v.cor || 'Vide fotos' },
+    ]);
+  }
+  y = drawKeyValueGrid(pdf, y, veicRows);
   y += 2;
 
   // Seção 4: Checklist de Avarias Pré-Existentes

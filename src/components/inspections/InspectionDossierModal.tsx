@@ -2,12 +2,13 @@ import React, { useEffect, useState } from 'react';
 import {
   X, Camera, Copy, Check, ExternalLink, MessageSquare, Download,
   Loader2, AlertTriangle, Edit3, Eye, FileText, FileCheck2,
-  XCircle, CheckCircle2, ClipboardCheck
+  XCircle, CheckCircle2, ClipboardCheck, FolderDown
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { useAssociation } from '../../contexts/AssociationContext';
 import {
   buildCadastroCopyText,
+  downloadInspectionAssetFile,
   getOrCreateInspectionForQuote,
   getPublicInspectionUrl,
   reviewInspection,
@@ -18,11 +19,13 @@ import {
 } from '../../utils/inspectionDossierPdf';
 import { updateQuoteCommercialStatus } from '../../utils/crmStatus';
 import {
-  ALL_INSPECTION_ITEMS,
+  INSPECTION_REQUIRED_DOCS,
+  INSPECTION_REQUIRED_PHOTOS,
   INSPECTION_STATUS_CONFIG,
   normalizeInspectionStatus,
   type InspectionFileItem,
   type InspectionRecord,
+  type InspectionRequirementItem,
 } from '../../types/inspection';
 import { GuidedInspectionForm } from './GuidedInspectionForm';
 
@@ -55,6 +58,7 @@ export const InspectionDossierModal: React.FC<InspectionDossierModalProps> = ({
   const [copiedLink, setCopiedLink] = useState(false);
   const [copiedCadastro, setCopiedCadastro] = useState(false);
   const [generatingPdf, setGeneratingPdf] = useState(false);
+  const [downloadingAll, setDownloadingAll] = useState(false);
   const [reviewing, setReviewing] = useState(false);
   const [reviewNote, setReviewNote] = useState('');
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -74,7 +78,6 @@ export const InspectionDossierModal: React.FC<InspectionDossierModalProps> = ({
         setInspection(res.data);
         setLocalArquivos(res.data.arquivos || []);
         setReviewNote(res.data.observacoes_analise || '');
-        // Se estiver vazia e recém-criada, abre no modo dossiê com botões claros de enviar link ou preencher presencial
         setViewMode('dossier');
       }
       setLoading(false);
@@ -88,6 +91,7 @@ export const InspectionDossierModal: React.FC<InspectionDossierModalProps> = ({
   if (!isOpen || !quote) return null;
 
   const publicUrl = inspection ? getPublicInspectionUrl(inspection.token_publico) : '';
+  const placaClean = inspection?.dados_veiculo?.placa || quote.placa || 'Veiculo';
 
   const handleCopyLink = async () => {
     if (!publicUrl) return;
@@ -103,9 +107,10 @@ export const InspectionDossierModal: React.FC<InspectionDossierModalProps> = ({
     const veiculo = inspection?.dados_veiculo?.modelo || quote.modelo || 'seu veículo';
     const msg =
       `Olá ${nome}! 👋\n\n` +
-      `Para concluir a proteção do veículo *${veiculo}* na *${assocName}*, acesse o link abaixo pelo celular para preencher os dados do cadastro, enviar os documentos e fazer as fotos da vistoria:\n\n` +
+      `Para concluir a proteção do veículo *${veiculo}* na *${assocName}*, acesse o link abaixo pelo celular.\n\n` +
+      `Não precisa digitar os dados do carro/CPF: basta enviar uma foto bem legível (ou PDF) da CNH, CRLV e Comprovante de Residência + as fotos do veículo e assinar na tela:\n\n` +
       `🔗 ${publicUrl}\n\n` +
-      `É rápido e guiado passo a passo. Qualquer dúvida estou por aqui!`;
+      `Qualquer dúvida estou por aqui!`;
 
     const cleanPhone = String(inspection?.dados_associado?.whatsapp || quote.cliente_whatsapp || '').replace(/\D/g, '');
     const waBase = cleanPhone ? `https://wa.me/55${cleanPhone}` : 'https://wa.me/';
@@ -117,11 +122,25 @@ export const InspectionDossierModal: React.FC<InspectionDossierModalProps> = ({
     setGeneratingPdf(true);
     try {
       const blob = await generateInspectionDossierPdf(inspection, quote, associationData);
-      downloadInspectionPdfBlob(blob, inspection.dados_veiculo?.placa || quote.placa);
+      downloadInspectionPdfBlob(blob, placaClean);
     } catch (err: any) {
       alert(`Erro ao gerar PDF completo: ${err?.message || err}`);
     } finally {
       setGeneratingPdf(false);
+    }
+  };
+
+  const handleDownloadAllFiles = async () => {
+    if (localArquivos.length === 0) return;
+    setDownloadingAll(true);
+    try {
+      for (const file of localArquivos) {
+        const isPdf = file.mime_type === 'application/pdf' || file.url.startsWith('data:application/pdf');
+        await downloadInspectionAssetFile(file.url, `${file.key}_${placaClean}`, isPdf);
+        await new Promise((r) => setTimeout(r, 250));
+      }
+    } finally {
+      setDownloadingAll(false);
     }
   };
 
@@ -176,6 +195,93 @@ export const InspectionDossierModal: React.FC<InspectionDossierModalProps> = ({
   const assoc = inspection?.dados_associado || {};
   const veic = inspection?.dados_veiculo || {};
 
+  const renderAssetGrid = (items: InspectionRequirementItem[]) => (
+    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+      {items.map((req) => {
+        const file = localArquivos.find((a) => a.key === req.key);
+        const isPdf = file?.mime_type === 'application/pdf' || file?.url?.startsWith('data:application/pdf');
+        const rejected = file?.status === 'recusado';
+
+        return (
+          <div
+            key={req.key}
+            className={`rounded-xl border p-2.5 flex flex-col gap-2 ${
+              rejected
+                ? 'border-orange-300 bg-orange-50/70'
+                : file
+                ? 'border-slate-200 bg-slate-50/60'
+                : 'border-dashed border-slate-200 bg-slate-50/30'
+            }`}
+          >
+            <div className="flex items-center justify-between gap-1">
+              <span className="text-[11px] font-bold text-slate-800 truncate">{req.label}</span>
+              {file ? (
+                <span
+                  className={`text-[9px] font-black uppercase px-1.5 py-0.5 rounded shrink-0 ${
+                    rejected ? 'bg-orange-100 text-orange-700' : 'bg-emerald-100 text-emerald-700'
+                  }`}
+                >
+                  {rejected ? 'Reenviar' : 'OK'}
+                </span>
+              ) : (
+                <span className="text-[9px] font-bold text-slate-400 uppercase shrink-0">Falta</span>
+              )}
+            </div>
+
+            {file ? (
+              <>
+                {isPdf ? (
+                  <button
+                    type="button"
+                    onClick={() => downloadInspectionAssetFile(file.url, `${req.key}_${placaClean}`, true)}
+                    className="h-24 w-full rounded-lg bg-blue-50 border border-blue-200 flex flex-col items-center justify-center text-blue-700 hover:bg-blue-100 transition-colors"
+                  >
+                    <FileCheck2 size={24} />
+                    <span className="text-[10px] font-bold mt-1">Baixar PDF</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setPreviewUrl(file.url)}
+                    className="h-24 rounded-lg overflow-hidden border border-slate-200 bg-white block w-full"
+                    title="Clique para ampliar e ler os dados"
+                  >
+                    <img src={file.url} alt={req.label} className="w-full h-full object-cover hover:scale-105 transition-transform" />
+                  </button>
+                )}
+
+                <div className="flex items-center justify-between gap-1 pt-0.5">
+                  <button
+                    type="button"
+                    onClick={() => downloadInspectionAssetFile(file.url, `${req.key}_${placaClean}`, isPdf)}
+                    className="text-[10px] font-bold text-blue-600 hover:underline inline-flex items-center gap-1"
+                  >
+                    <Download size={10} /> Baixar
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => toggleItemReject(req.key)}
+                    className={`text-[10px] font-bold px-2 py-0.5 rounded border transition-colors ${
+                      rejected
+                        ? 'bg-orange-600 text-white border-orange-600'
+                        : 'bg-white text-slate-600 hover:text-orange-600 border-slate-200'
+                    }`}
+                  >
+                    {rejected ? 'Marcado' : 'Reenviar'}
+                  </button>
+                </div>
+              </>
+            ) : (
+              <div className="h-24 rounded-lg bg-slate-100/70 flex items-center justify-center text-[11px] text-slate-400 text-center px-2">
+                Aguardando envio
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-900/50 backdrop-blur-xs">
       <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-4xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
@@ -191,7 +297,7 @@ export const InspectionDossierModal: React.FC<InspectionDossierModalProps> = ({
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
                 <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider">
-                  Vistoria Prévia &amp; Ficha de Cadastro
+                  Vistoria Prévia &amp; Documentos
                 </h3>
                 {inspection && (
                   <span
@@ -239,10 +345,10 @@ export const InspectionDossierModal: React.FC<InspectionDossierModalProps> = ({
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                   <div>
                     <p className="text-[11px] font-black uppercase tracking-wider text-slate-700">
-                      Coleta Híbrida (Cliente pelo WhatsApp ou Presencial pelo Consultor)
+                      Coleta por Documento &amp; Foto (Link WhatsApp ou Presencial)
                     </p>
                     <p className="text-xs text-slate-500">
-                      Envie o link ao cliente ou preencha agora mesmo nesta tela.
+                      O cliente só envia os documentos legíveis + fotos do carro e assina na tela.
                     </p>
                   </div>
 
@@ -255,7 +361,7 @@ export const InspectionDossierModal: React.FC<InspectionDossierModalProps> = ({
                       }`}
                     >
                       <Eye size={13} />
-                      <span>Dossiê &amp; Arquivo</span>
+                      <span>Dossiê &amp; Downloads</span>
                     </button>
                     <button
                       type="button"
@@ -325,30 +431,41 @@ export const InspectionDossierModal: React.FC<InspectionDossierModalProps> = ({
                 />
               ) : (
                 <div className="space-y-4">
-                  {/* Ações de Exportação para o Cadastro (Arquivo Único com Tudo!) */}
-                  <div className="bg-blue-50/80 border border-blue-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  {/* Exportação de Arquivo Completo (PDF) + Download direto das Fotos/Documentos */}
+                  <div className="bg-blue-50/80 border border-blue-200 rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                     <div>
                       <h4 className="text-xs font-black uppercase tracking-wider text-blue-900">
-                        Arquivo Completo para o Setor de Cadastro
+                        Baixar Documentos &amp; Fotos para o Cadastro
                       </h4>
                       <p className="text-xs text-blue-700 mt-0.5">
-                        Gera um único PDF organizado com todos os dados cadastrais, veículo, avarias, assinatura, documentos e fotos da vistoria.
+                        Baixe o PDF único com tudo dentro ou faça download direto das fotos/documentos individuais.
                       </p>
                     </div>
                     <div className="flex items-center gap-2 shrink-0 flex-wrap">
                       <button
                         type="button"
                         onClick={handleCopyCadastro}
-                        className="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-blue-200 text-xs font-bold text-slate-800 inline-flex items-center gap-1.5"
+                        className="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-blue-200 text-xs font-bold text-slate-800 inline-flex items-center gap-1.5"
                       >
                         {copiedCadastro ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
-                        <span>{copiedCadastro ? 'Ficha Copiada!' : 'Copiar Ficha (Texto)'}</span>
+                        <span>{copiedCadastro ? 'Copiado!' : 'Copiar Resumo'}</span>
                       </button>
+                      {localArquivos.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={handleDownloadAllFiles}
+                          disabled={downloadingAll}
+                          className="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-blue-200 text-xs font-bold text-blue-700 inline-flex items-center gap-1.5 disabled:opacity-60"
+                        >
+                          {downloadingAll ? <Loader2 size={14} className="animate-spin" /> : <FolderDown size={14} />}
+                          <span>Baixar Fotos/Docs ({localArquivos.length})</span>
+                        </button>
+                      )}
                       <button
                         type="button"
                         onClick={handleDownloadFullPdf}
                         disabled={generatingPdf}
-                        className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black uppercase tracking-wider inline-flex items-center gap-2 shadow-sm disabled:opacity-60"
+                        className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black uppercase tracking-wider inline-flex items-center gap-2 shadow-sm disabled:opacity-60"
                       >
                         {generatingPdf ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />}
                         <span>{generatingPdf ? 'Montando PDF...' : 'Baixar Arquivo Completo (PDF)'}</span>
@@ -356,160 +473,62 @@ export const InspectionDossierModal: React.FC<InspectionDossierModalProps> = ({
                     </div>
                   </div>
 
-                  {/* Resumo dos Dados Preenchidos */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-2 text-xs">
-                      <h4 className="font-black text-slate-900 uppercase tracking-wider border-b border-slate-100 pb-2">
-                        Dados do Associado
-                      </h4>
-                      <p><span className="text-slate-500">Nome:</span> <strong>{assoc.nome || '—'}</strong></p>
-                      <p><span className="text-slate-500">CPF/CNPJ:</span> <strong>{assoc.cpf_cnpj || '—'}</strong> • <span className="text-slate-500">RG/CNH:</span> <strong>{assoc.rg_cnh || '—'}</strong></p>
-                      <p><span className="text-slate-500">Nasc.:</span> <strong>{assoc.data_nascimento || '—'}</strong> • <span className="text-slate-500">Venc.:</span> <strong>Dia {assoc.dia_vencimento || '10'}</strong></p>
-                      <p><span className="text-slate-500">WhatsApp:</span> <strong>{assoc.whatsapp || '—'}</strong> • <span className="text-slate-500">E-mail:</span> <strong>{assoc.email || '—'}</strong></p>
-                      <p>
-                        <span className="text-slate-500">Endereço:</span>{' '}
-                        <strong>
-                          {assoc.logradouro ? `${assoc.logradouro}, ${assoc.numero || 'S/N'}` : '—'}
-                          {assoc.bairro ? ` — ${assoc.bairro}` : ''}
-                          {assoc.cidade ? ` (${assoc.cidade}/${assoc.uf || ''})` : ''}
-                          {assoc.cep ? ` • CEP ${assoc.cep}` : ''}
-                        </strong>
-                      </p>
+                  {/* Resumo limpo do Associado & Condições */}
+                  <div className="bg-white border border-slate-200 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div className="space-y-1">
+                      <p className="text-[10px] font-black uppercase text-slate-500">Associado &amp; Contato</p>
+                      <p className="text-slate-900 font-bold">{assoc.nome || quote.cliente_nome || '—'}</p>
+                      <p className="text-slate-600">WhatsApp: <strong>{assoc.whatsapp || quote.cliente_whatsapp || '—'}</strong> • Venc.: <strong>Dia {assoc.dia_vencimento || '10'}</strong></p>
+                      {assoc.email && <p className="text-slate-600">E-mail: <strong>{assoc.email}</strong></p>}
+                      {assoc.cpf_cnpj && <p className="text-slate-600">CPF/CNPJ: <strong>{assoc.cpf_cnpj}</strong></p>}
                     </div>
-
-                    <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-2 text-xs">
-                      <h4 className="font-black text-slate-900 uppercase tracking-wider border-b border-slate-100 pb-2">
-                        Dados do Veículo &amp; Avarias
-                      </h4>
-                      <p><span className="text-slate-500">Modelo:</span> <strong>{veic.modelo || '—'}</strong></p>
-                      <p><span className="text-slate-500">Placa:</span> <strong className="font-mono">{veic.placa || '—'}</strong> • <span className="text-slate-500">Ano:</span> <strong>{veic.ano_fab || '—'}/{veic.ano_mod || '—'}</strong> • <span className="text-slate-500">Cor:</span> <strong>{veic.cor || '—'}</strong></p>
-                      <p><span className="text-slate-500">Renavam:</span> <strong className="font-mono">{veic.renavam || '—'}</strong></p>
-                      <p><span className="text-slate-500">Chassi:</span> <strong className="font-mono">{veic.chassi || '—'}</strong></p>
-                      <p>
-                        <span className="text-slate-500">Uso:</span> <strong>{veic.categoria_uso || 'Particular'}</strong> •{' '}
-                        <span className="text-slate-500">KM:</span> <strong>{veic.km_atual || '—'}</strong> •{' '}
-                        <span className="text-slate-500">GNV:</span> <strong>{veic.possui_gnv ? 'Sim' : 'Não'}</strong> •{' '}
-                        <span className="text-slate-500">Rastreador:</span> <strong>{veic.possui_rastreador ? 'Sim' : 'Não'}</strong>
+                    <div className="space-y-1">
+                      <p className="text-[10px] font-black uppercase text-slate-500">Veículo &amp; Condições</p>
+                      <p className="text-slate-900 font-bold">{veic.modelo || quote.modelo || '—'} {veic.placa || quote.placa ? `(${veic.placa || quote.placa})` : ''}</p>
+                      <p className="text-slate-600">
+                        Uso: <strong>{veic.categoria_uso || 'Particular'}</strong> • GNV: <strong>{veic.possui_gnv ? 'Sim' : 'Não'}</strong> • Rastreador: <strong>{veic.possui_rastreador ? 'Sim' : 'Não'}</strong>
                       </p>
-                      <p>
-                        <span className="text-slate-500">Avarias apontadas:</span>{' '}
-                        <strong>
-                          {(inspection.avarias || []).length === 0
-                            ? 'Nenhuma'
-                            : inspection.avarias.map((av) => `${av.parte} (${av.tipo})`).join('; ')}
-                        </strong>
+                      <p className="text-slate-600">
+                        Avarias: <strong>{(inspection.avarias || []).length === 0 ? 'Nenhuma registrada' : inspection.avarias.map((av) => `${av.parte} (${av.tipo})`).join('; ')}</strong>
                       </p>
                     </div>
                   </div>
 
-                  {/* Galeria de Documentos & Fotos (9 itens do checklist) */}
+                  {/* Documentos enviados para leitura / download */}
+                  <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
+                    <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                      <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-2">
+                        <FileText size={14} style={{ color: accentHex }} />
+                        <span>Documentos Enviados (CNH, CRLV e Residência)</span>
+                      </h4>
+                      <span className="text-[11px] text-slate-500">Clique para ampliar ou baixe direto</span>
+                    </div>
+                    {renderAssetGrid(INSPECTION_REQUIRED_DOCS)}
+                  </div>
+
+                  {/* Fotos obrigatórias da vistoria */}
                   <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
                     <div className="flex items-center justify-between border-b border-slate-100 pb-2">
                       <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-2">
                         <Camera size={14} style={{ color: accentHex }} />
-                        <span>Documentos &amp; Fotos da Vistoria ({localArquivos.length} de {ALL_INSPECTION_ITEMS.length})</span>
+                        <span>Fotos da Vistoria do Veículo (6)</span>
                       </h4>
-                      <span className="text-[11px] text-slate-500">
-                        Clique na imagem para ampliar ou marcar para reenvio
-                      </span>
+                      <span className="text-[11px] text-slate-500">Baixe individualmente ou tudo no PDF</span>
                     </div>
-
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                      {ALL_INSPECTION_ITEMS.map((req) => {
-                        const file = localArquivos.find((a) => a.key === req.key);
-                        const isPdf = file?.mime_type === 'application/pdf' || file?.url?.startsWith('data:application/pdf');
-                        const rejected = file?.status === 'recusado';
-
-                        return (
-                          <div
-                            key={req.key}
-                            className={`rounded-xl border p-2.5 flex flex-col gap-2 ${
-                              rejected
-                                ? 'border-orange-300 bg-orange-50/70'
-                                : file
-                                ? 'border-slate-200 bg-slate-50/60'
-                                : 'border-dashed border-slate-200 bg-slate-50/30'
-                            }`}
-                          >
-                            <div className="flex items-center justify-between gap-1">
-                              <span className="text-[11px] font-bold text-slate-800 truncate">{req.label}</span>
-                              {file ? (
-                                <span
-                                  className={`text-[9px] font-black uppercase px-1.5 py-0.5 rounded ${
-                                    rejected ? 'bg-orange-100 text-orange-700' : 'bg-emerald-100 text-emerald-700'
-                                  }`}
-                                >
-                                  {rejected ? 'Reenviar' : 'OK'}
-                                </span>
-                              ) : (
-                                <span className="text-[9px] font-bold text-slate-400 uppercase">Falta</span>
-                              )}
-                            </div>
-
-                            {file ? (
-                              <>
-                                {isPdf ? (
-                                  <a
-                                    href={file.url}
-                                    download={`${req.key}.pdf`}
-                                    className="h-24 rounded-lg bg-blue-50 border border-blue-200 flex flex-col items-center justify-center text-blue-700 hover:bg-blue-100 transition-colors"
-                                  >
-                                    <FileCheck2 size={24} />
-                                    <span className="text-[10px] font-bold mt-1">Baixar PDF</span>
-                                  </a>
-                                ) : (
-                                  <button
-                                    type="button"
-                                    onClick={() => setPreviewUrl(file.url)}
-                                    className="h-24 rounded-lg overflow-hidden border border-slate-200 bg-white block w-full"
-                                  >
-                                    <img src={file.url} alt={req.label} className="w-full h-full object-cover hover:scale-105 transition-transform" />
-                                  </button>
-                                )}
-
-                                <div className="flex items-center justify-between gap-1 pt-0.5">
-                                  <a
-                                    href={file.url}
-                                    download={`${req.key}_${quote.placa || 'vistoria'}.${isPdf ? 'pdf' : 'jpg'}`}
-                                    className="text-[10px] font-bold text-blue-600 hover:underline inline-flex items-center gap-1"
-                                  >
-                                    <Download size={10} /> Baixar
-                                  </a>
-                                  <button
-                                    type="button"
-                                    onClick={() => toggleItemReject(req.key)}
-                                    className={`text-[10px] font-bold px-2 py-0.5 rounded border transition-colors ${
-                                      rejected
-                                        ? 'bg-orange-600 text-white border-orange-600'
-                                        : 'bg-white text-slate-600 hover:text-orange-600 border-slate-200'
-                                    }`}
-                                  >
-                                    {rejected ? 'Marcado p/ reenvio' : 'Solicitar reenvio'}
-                                  </button>
-                                </div>
-                              </>
-                            ) : (
-                              <div className="h-24 rounded-lg bg-slate-100/70 flex items-center justify-center text-[11px] text-slate-400 text-center px-2">
-                                Aguardando envio
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })}
-                    </div>
+                    {renderAssetGrid(INSPECTION_REQUIRED_PHOTOS)}
                   </div>
 
                   {/* Análise / Aprovação pelo Cadastro */}
                   <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
                     <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-2">
-                      <FileText size={14} style={{ color: accentHex }} />
+                      <ClipboardCheck size={14} style={{ color: accentHex }} />
                       <span>Conferência &amp; Parecer do Cadastro</span>
                     </h4>
                     <textarea
                       rows={2}
                       value={reviewNote}
                       onChange={(e) => setReviewNote(e.target.value)}
-                      placeholder="Observações da análise ou instrução para o cliente caso solicite reenvio de foto..."
+                      placeholder="Observações ou instrução para o cliente caso solicite reenvio de alguma foto/documento..."
                       className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-900 outline-none focus:bg-white focus:border-blue-500 resize-none"
                     />
                     <div className="flex flex-wrap items-center justify-end gap-2">
@@ -549,7 +568,7 @@ export const InspectionDossierModal: React.FC<InspectionDossierModalProps> = ({
         </div>
       </div>
 
-      {/* Lightbox para ampliar foto */}
+      {/* Lightbox para ampliar foto / documento + botão Baixar */}
       {previewUrl && (
         <div
           className="fixed inset-0 z-[60] bg-slate-900/80 backdrop-blur-xs flex items-center justify-center p-4"
@@ -563,7 +582,17 @@ export const InspectionDossierModal: React.FC<InspectionDossierModalProps> = ({
             >
               <X size={16} />
             </button>
-            <img src={previewUrl} alt="Visualização ampliada" className="max-h-[82vh] w-auto rounded-xl object-contain" />
+            <img src={previewUrl} alt="Visualização ampliada" className="max-h-[80vh] w-auto rounded-xl object-contain" />
+            <div className="pt-2 flex justify-end">
+              <button
+                type="button"
+                onClick={() => downloadInspectionAssetFile(previewUrl, `vistoria_${placaClean}`, false)}
+                className="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold inline-flex items-center gap-1.5"
+              >
+                <Download size={13} />
+                <span>Baixar Imagem</span>
+              </button>
+            </div>
           </div>
         </div>
       )}

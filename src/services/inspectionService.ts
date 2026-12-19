@@ -430,31 +430,32 @@ export function buildCadastroCopyText(inspection: InspectionRecord, quote?: any)
   const money = (val: number) =>
     new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val || 0);
 
-  let txt = `📋 *FICHA DE CADASTRO & VISTORIA PRÉVIA*\n\n`;
-  txt += `👤 *DADOS DO ASSOCIADO*\n`;
+  let txt = `📋 *FICHA DE VISTORIA & PRÉ-CADASTRO*\n\n`;
+  txt += `👤 *CONTATO DO ASSOCIADO*\n`;
   txt += `Nome: ${a.nome || quote?.cliente_nome || '—'}\n`;
-  txt += `CPF/CNPJ: ${a.cpf_cnpj || '—'}\n`;
-  txt += `RG/CNH: ${a.rg_cnh || '—'}\n`;
-  txt += `Nascimento: ${a.data_nascimento || '—'}\n`;
   txt += `WhatsApp: ${a.whatsapp || quote?.cliente_whatsapp || '—'}\n`;
+  if (a.cpf_cnpj) txt += `CPF/CNPJ: ${a.cpf_cnpj}\n`;
+  if (a.rg_cnh) txt += `RG/CNH: ${a.rg_cnh}\n`;
+  if (a.data_nascimento) txt += `Nascimento: ${a.data_nascimento}\n`;
   if (a.telefone_secundario) txt += `Tel. Secundário: ${a.telefone_secundario}\n`;
-  txt += `E-mail: ${a.email || '—'}\n`;
+  if (a.email) txt += `E-mail: ${a.email}\n`;
   txt += `Vencimento desejado: Dia ${a.dia_vencimento || '10'}\n`;
-  txt += `Endereço: ${a.logradouro || '—'}, ${a.numero || 'S/N'}${a.complemento ? ` (${a.complemento})` : ''}\n`;
-  txt += `Bairro: ${a.bairro || '—'} — ${a.cidade || '—'}/${a.uf || '—'} — CEP: ${a.cep || '—'}\n\n`;
+  if (a.logradouro || a.cidade || a.cep) {
+    txt += `Endereço: ${a.logradouro || '—'}, ${a.numero || 'S/N'}${a.complemento ? ` (${a.complemento})` : ''} — ${a.bairro || '—'} — ${a.cidade || '—'}/${a.uf || '—'} (${a.cep || '—'})\n`;
+  }
 
-  txt += `🚗 *DADOS DO VEÍCULO*\n`;
+  txt += `\n🚗 *VEÍCULO & USO*\n`;
   txt += `Modelo: ${v.modelo || quote?.modelo || '—'}\n`;
   txt += `Placa: ${v.placa || quote?.placa || '—'}\n`;
-  txt += `Ano Fab/Mod: ${v.ano_fab || '—'}/${v.ano_mod || '—'}\n`;
-  txt += `Cor: ${v.cor || '—'}\n`;
-  txt += `Renavam: ${v.renavam || '—'}\n`;
-  txt += `Chassi: ${v.chassi || '—'}\n`;
-  txt += `Combustível: ${v.combustivel || '—'} | Hodômetro: ${v.km_atual ? `${v.km_atual} km` : '—'}\n`;
+  if (v.ano_fab || v.ano_mod) txt += `Ano Fab/Mod: ${v.ano_fab || '—'}/${v.ano_mod || '—'}\n`;
+  if (v.cor) txt += `Cor: ${v.cor}\n`;
+  if (v.renavam) txt += `Renavam: ${v.renavam}\n`;
+  if (v.chassi) txt += `Chassi: ${v.chassi}\n`;
+  if (v.km_atual) txt += `Hodômetro: ${v.km_atual} km\n`;
   txt += `Uso: ${v.categoria_uso || 'Particular'} | GNV: ${v.possui_gnv ? 'Sim' : 'Não'} | Rastreador: ${v.possui_rastreador ? 'Sim' : 'Não'} | Financiado: ${v.financiado ? 'Sim' : 'Não'}\n`;
 
   if (quote) {
-    txt += `\n💼 *PLANO CONTRATADO*\n`;
+    txt += `\n💼 *PLANO SELECIONADO*\n`;
     txt += `Plano: ${quote.plano_selecionado || '—'} | Mensalidade: ${money(Number(quote.mensalidade) || 0)} | FIPE: ${money(Number(quote.valor_fipe) || 0)}\n`;
   }
 
@@ -470,7 +471,45 @@ export function buildCadastroCopyText(inspection: InspectionRecord, quote?: any)
     txt += `Obs. gerais: ${v.observacoes_gerais}\n`;
   }
 
-  txt += `\n📎 *ANEXOS ENVIADOS*: ${(inspection.arquivos || []).length} arquivo(s)\n`;
+  txt += `\n📎 *DOCUMENTOS & FOTOS ANEXADOS*: ${(inspection.arquivos || []).length} arquivo(s)\n`;
+  (inspection.arquivos || []).forEach((arq) => {
+    txt += `• ${arq.label}\n`;
+  });
   txt += `Assinatura digital: ${inspection.assinatura_data_url ? 'Coletada' : 'Pendente'}\n`;
   return txt;
+}
+
+/**
+ * Faz o download confiável de qualquer foto ou PDF (inclusive de URLs remotas do Storage)
+ */
+export async function downloadInspectionAssetFile(url: string, baseName: string, isPdf = false): Promise<void> {
+  const safeName = baseName.replace(/[^a-zA-Z0-9_-]/g, '_');
+  const ext = isPdf ? 'pdf' : 'jpg';
+  const fileName = `${safeName}.${ext}`;
+
+  if (url.startsWith('data:')) {
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    return;
+  }
+
+  try {
+    const res = await fetch(url, { mode: 'cors' });
+    if (!res.ok) throw new Error('Falha ao baixar');
+    const blob = await res.blob();
+    const objUrl = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = objUrl;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(objUrl);
+  } catch {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
 }

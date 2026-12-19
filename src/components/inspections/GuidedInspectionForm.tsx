@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import {
-  User, Car, FileText, Camera, PenTool, CheckCircle2, AlertCircle,
-  Loader2, Plus, Trash2, Upload, MapPin, ShieldCheck, ArrowRight, ArrowLeft,
-  Save, FileCheck2
+  User, FileText, Camera, PenTool, CheckCircle2, AlertCircle,
+  Loader2, Plus, Trash2, Upload, ShieldCheck, ArrowRight, ArrowLeft,
+  Save, FileCheck2, ChevronDown, ChevronUp
 } from 'lucide-react';
 import {
   ALL_INSPECTION_ITEMS,
@@ -59,6 +59,7 @@ export const GuidedInspectionForm: React.FC<GuidedInspectionFormProps> = ({
   onSubmitted,
 }) => {
   const [step, setStep] = useState<number>(1);
+  const [showOptionalExtraFields, setShowOptionalExtraFields] = useState(false);
   const [savingDraft, setSavingDraft] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [cepLoading, setCepLoading] = useState(false);
@@ -205,15 +206,11 @@ export const GuidedInspectionForm: React.FC<GuidedInspectionFormProps> = ({
     arquivos.some((a) => a.key === p.key)
   ).length;
 
+  // Sem obrigar digitar placa/chassi/renavam/CPF/CEP — tudo isso vem direto nas fotos/PDFs dos documentos!
   const missingItems = (() => {
     const miss: string[] = [];
     if (!associado.nome?.trim()) miss.push('Nome do associado');
-    if (!associado.cpf_cnpj?.trim()) miss.push('CPF/CNPJ');
     if (!associado.whatsapp?.trim()) miss.push('WhatsApp');
-    if (!associado.cep?.trim() || !associado.cidade?.trim()) miss.push('Endereço / CEP');
-    if (!veiculo.placa?.trim()) miss.push('Placa do veículo');
-    if (!veiculo.modelo?.trim()) miss.push('Modelo do veículo');
-    if (!veiculo.chassi?.trim() && !veiculo.renavam?.trim()) miss.push('Chassi ou Renavam');
 
     ALL_INSPECTION_ITEMS.forEach((req) => {
       const found = arquivos.find((a) => a.key === req.key);
@@ -256,7 +253,7 @@ export const GuidedInspectionForm: React.FC<GuidedInspectionFormProps> = ({
       return;
     }
 
-    setFeedback({ type: 'ok', msg: 'Vistoria e pré-cadastro enviados com sucesso!' });
+    setFeedback({ type: 'ok', msg: 'Vistoria e documentos enviados com sucesso!' });
     if (onUpdated) onUpdated(res.data);
     if (onSubmitted) onSubmitted(res.data);
   };
@@ -268,11 +265,10 @@ export const GuidedInspectionForm: React.FC<GuidedInspectionFormProps> = ({
   };
 
   const steps = [
-    { id: 1, label: 'Associado', icon: User },
-    { id: 2, label: 'Veículo', icon: Car },
-    { id: 3, label: `Docs (${uploadedDocsCount}/3)`, icon: FileText },
-    { id: 4, label: `Fotos (${uploadedPhotosCount}/6)`, icon: Camera },
-    { id: 5, label: 'Assinatura', icon: PenTool },
+    { id: 1, label: 'Contato & Uso', icon: User },
+    { id: 2, label: `Documentos (${uploadedDocsCount}/3)`, icon: FileText },
+    { id: 3, label: `Fotos (${uploadedPhotosCount}/6)`, icon: Camera },
+    { id: 4, label: 'Assinatura', icon: PenTool },
   ];
 
   const renderUploadCard = (item: InspectionRequirementItem) => {
@@ -320,7 +316,7 @@ export const GuidedInspectionForm: React.FC<GuidedInspectionFormProps> = ({
             {isPdf ? (
               <div className="flex flex-col items-center gap-1 text-blue-700">
                 <FileCheck2 size={28} />
-                <span className="text-[11px] font-bold">PDF Anexado</span>
+                <span className="text-[11px] font-bold">Documento PDF Anexado</span>
               </div>
             ) : (
               <img src={existing.url} alt={item.label} className="w-full h-full object-cover" />
@@ -366,7 +362,7 @@ export const GuidedInspectionForm: React.FC<GuidedInspectionFormProps> = ({
           ) : (
             <>
               {item.category === 'foto' ? <Camera size={14} /> : <Upload size={14} />}
-              <span>{item.category === 'foto' ? 'Tirar / Enviar Foto' : 'Enviar Arquivo / Foto'}</span>
+              <span>{item.category === 'foto' ? 'Tirar / Enviar Foto' : 'Foto Legível ou PDF'}</span>
             </>
           )}
         </label>
@@ -386,8 +382,8 @@ export const GuidedInspectionForm: React.FC<GuidedInspectionFormProps> = ({
         </div>
       )}
 
-      {/* Navegação por Etapas */}
-      <div className="grid grid-cols-5 gap-1.5 bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
+      {/* Navegação em 4 passos rápidos */}
+      <div className="grid grid-cols-4 gap-1.5 bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
         {steps.map((st) => {
           const Icon = st.icon;
           const active = step === st.id;
@@ -422,19 +418,19 @@ export const GuidedInspectionForm: React.FC<GuidedInspectionFormProps> = ({
         </div>
       )}
 
-      {/* ETAPA 1: ASSOCIADO & ENDEREÇO */}
+      {/* ETAPA 1: CONTATO, USO & AVARIAS (SEM PRECISAR DIGITAR PLACA/CHASSI/RENAVAM/CPF) */}
       {step === 1 && (
         <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <div>
-              <h3 className="text-sm font-black text-slate-900 uppercase">1. Dados Cadastrais do Associado</h3>
-              <p className="text-xs text-slate-500">Informações pessoais e endereço para ativação do contrato</p>
-            </div>
+          <div className="border-b border-slate-100 pb-3">
+            <h3 className="text-sm font-black text-slate-900 uppercase">1. Contato, Uso &amp; Condições</h3>
+            <p className="text-xs text-slate-500">
+              Não precisa digitar CPF, endereço, placa ou chassi — basta enviar os documentos legíveis no próximo passo.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="sm:col-span-2">
-              <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">Nome Completo / Razão Social *</label>
+            <div>
+              <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">Nome do Associado *</label>
               <input
                 type="text"
                 value={associado.nome}
@@ -444,36 +440,7 @@ export const GuidedInspectionForm: React.FC<GuidedInspectionFormProps> = ({
               />
             </div>
             <div>
-              <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">CPF / CNPJ *</label>
-              <input
-                type="text"
-                value={associado.cpf_cnpj}
-                onChange={(e) => setAssociado({ ...associado, cpf_cnpj: e.target.value })}
-                placeholder="000.000.000-00"
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:bg-white focus:border-blue-500 outline-none"
-              />
-            </div>
-            <div>
-              <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">RG ou Nº da CNH</label>
-              <input
-                type="text"
-                value={associado.rg_cnh}
-                onChange={(e) => setAssociado({ ...associado, rg_cnh: e.target.value })}
-                placeholder="Registro da CNH / RG"
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:bg-white focus:border-blue-500 outline-none"
-              />
-            </div>
-            <div>
-              <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">Data de Nascimento</label>
-              <input
-                type="date"
-                value={associado.data_nascimento}
-                onChange={(e) => setAssociado({ ...associado, data_nascimento: e.target.value })}
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:bg-white focus:border-blue-500 outline-none"
-              />
-            </div>
-            <div>
-              <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">WhatsApp Principal *</label>
+              <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">WhatsApp *</label>
               <input
                 type="text"
                 value={associado.whatsapp}
@@ -492,201 +459,33 @@ export const GuidedInspectionForm: React.FC<GuidedInspectionFormProps> = ({
                 className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:bg-white focus:border-blue-500 outline-none"
               />
             </div>
-            <div>
-              <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">Dia de Vencimento</label>
-              <select
-                value={associado.dia_vencimento}
-                onChange={(e) => setAssociado({ ...associado, dia_vencimento: e.target.value })}
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:bg-white focus:border-blue-500 outline-none"
-              >
-                <option value="05">Dia 05</option>
-                <option value="10">Dia 10</option>
-                <option value="15">Dia 15</option>
-                <option value="20">Dia 20</option>
-                <option value="25">Dia 25</option>
-              </select>
-            </div>
-          </div>
-
-          <div className="pt-3 border-t border-slate-100 space-y-3">
-            <p className="text-[11px] font-black uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
-              <MapPin size={13} style={{ color: accentHex }} /> Endereço de Cadastro
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">
-                  CEP * {cepLoading && <span className="text-blue-600">(Buscando...)</span>}
-                </label>
-                <input
-                  type="text"
-                  value={associado.cep}
-                  onChange={(e) => handleCepChange(e.target.value)}
-                  placeholder="00000-000"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:bg-white focus:border-blue-500 outline-none"
-                />
-              </div>
-              <div className="sm:col-span-2">
-                <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">Logradouro / Rua</label>
-                <input
-                  type="text"
-                  value={associado.logradouro}
-                  onChange={(e) => setAssociado({ ...associado, logradouro: e.target.value })}
-                  placeholder="Rua / Avenida"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:bg-white focus:border-blue-500 outline-none"
-                />
+                <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">Vencimento</label>
+                <select
+                  value={associado.dia_vencimento}
+                  onChange={(e) => setAssociado({ ...associado, dia_vencimento: e.target.value })}
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs text-slate-900"
+                >
+                  <option value="05">Dia 05</option>
+                  <option value="10">Dia 10</option>
+                  <option value="15">Dia 15</option>
+                  <option value="20">Dia 20</option>
+                  <option value="25">Dia 25</option>
+                </select>
               </div>
               <div>
-                <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">Número</label>
-                <input
-                  type="text"
-                  value={associado.numero}
-                  onChange={(e) => setAssociado({ ...associado, numero: e.target.value })}
-                  placeholder="Ex: 120"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:bg-white focus:border-blue-500 outline-none"
-                />
+                <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">Uso do Veículo</label>
+                <select
+                  value={veiculo.categoria_uso}
+                  onChange={(e) => setVeiculo({ ...veiculo, categoria_uso: e.target.value as any })}
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs text-slate-900"
+                >
+                  <option value="Particular">Particular</option>
+                  <option value="Aplicativo">Aplicativo</option>
+                  <option value="Comercial">Comercial</option>
+                </select>
               </div>
-              <div>
-                <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">Complemento</label>
-                <input
-                  type="text"
-                  value={associado.complemento}
-                  onChange={(e) => setAssociado({ ...associado, complemento: e.target.value })}
-                  placeholder="Apto, Bloco..."
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:bg-white focus:border-blue-500 outline-none"
-                />
-              </div>
-              <div>
-                <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">Bairro</label>
-                <input
-                  type="text"
-                  value={associado.bairro}
-                  onChange={(e) => setAssociado({ ...associado, bairro: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:bg-white focus:border-blue-500 outline-none"
-                />
-              </div>
-              <div className="sm:col-span-2">
-                <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">Cidade *</label>
-                <input
-                  type="text"
-                  value={associado.cidade}
-                  onChange={(e) => setAssociado({ ...associado, cidade: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:bg-white focus:border-blue-500 outline-none"
-                />
-              </div>
-              <div>
-                <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">UF</label>
-                <input
-                  type="text"
-                  maxLength={2}
-                  value={associado.uf}
-                  onChange={(e) => setAssociado({ ...associado, uf: e.target.value.toUpperCase() })}
-                  placeholder="MG"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:bg-white focus:border-blue-500 outline-none uppercase"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ETAPA 2: VEÍCULO & AVARIAS */}
-      {step === 2 && (
-        <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4">
-          <div className="border-b border-slate-100 pb-3">
-            <h3 className="text-sm font-black text-slate-900 uppercase">2. Dados do Veículo & Avarias</h3>
-            <p className="text-xs text-slate-500">Confira placa, Renavam, Chassi e marque eventuais avarias prévias</p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">Placa *</label>
-              <input
-                type="text"
-                value={veiculo.placa}
-                onChange={(e) => setVeiculo({ ...veiculo, placa: e.target.value.toUpperCase() })}
-                placeholder="ABC-1D23"
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono font-bold text-slate-900 uppercase"
-              />
-            </div>
-            <div className="sm:col-span-2">
-              <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">Marca / Modelo *</label>
-              <input
-                type="text"
-                value={veiculo.modelo}
-                onChange={(e) => setVeiculo({ ...veiculo, modelo: e.target.value })}
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900"
-              />
-            </div>
-            <div>
-              <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">Ano Fab / Mod</label>
-              <div className="grid grid-cols-2 gap-1.5">
-                <input
-                  type="text"
-                  value={veiculo.ano_fab}
-                  onChange={(e) => setVeiculo({ ...veiculo, ano_fab: e.target.value })}
-                  placeholder="Fab"
-                  className="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs text-slate-900"
-                />
-                <input
-                  type="text"
-                  value={veiculo.ano_mod}
-                  onChange={(e) => setVeiculo({ ...veiculo, ano_mod: e.target.value })}
-                  placeholder="Mod"
-                  className="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs text-slate-900"
-                />
-              </div>
-            </div>
-            <div>
-              <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">Cor</label>
-              <input
-                type="text"
-                value={veiculo.cor}
-                onChange={(e) => setVeiculo({ ...veiculo, cor: e.target.value })}
-                placeholder="Ex: Prata, Branco"
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900"
-              />
-            </div>
-            <div>
-              <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">Hodômetro (KM)</label>
-              <input
-                type="text"
-                value={veiculo.km_atual}
-                onChange={(e) => setVeiculo({ ...veiculo, km_atual: e.target.value })}
-                placeholder="Ex: 58400"
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900"
-              />
-            </div>
-            <div>
-              <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">Renavam *</label>
-              <input
-                type="text"
-                value={veiculo.renavam}
-                onChange={(e) => setVeiculo({ ...veiculo, renavam: e.target.value })}
-                placeholder="Nº do Renavam"
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono text-slate-900"
-              />
-            </div>
-            <div>
-              <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">Chassi *</label>
-              <input
-                type="text"
-                value={veiculo.chassi}
-                onChange={(e) => setVeiculo({ ...veiculo, chassi: e.target.value.toUpperCase() })}
-                placeholder="Numeração completa"
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono text-slate-900 uppercase"
-              />
-            </div>
-            <div>
-              <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">Categoria de Uso</label>
-              <select
-                value={veiculo.categoria_uso}
-                onChange={(e) => setVeiculo({ ...veiculo, categoria_uso: e.target.value as any })}
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900"
-              >
-                <option value="Particular">Particular</option>
-                <option value="Aplicativo">Aplicativo (Uber/99)</option>
-                <option value="Comercial">Comercial / Frota</option>
-              </select>
             </div>
           </div>
 
@@ -707,7 +506,7 @@ export const GuidedInspectionForm: React.FC<GuidedInspectionFormProps> = ({
                 onChange={(e) => setVeiculo({ ...veiculo, possui_rastreador: e.target.checked })}
                 className="accent-blue-600"
               />
-              <span>Já possui rastreador</span>
+              <span>Possui rastreador</span>
             </label>
             <label className="inline-flex items-center gap-2 cursor-pointer">
               <input
@@ -716,14 +515,14 @@ export const GuidedInspectionForm: React.FC<GuidedInspectionFormProps> = ({
                 onChange={(e) => setVeiculo({ ...veiculo, financiado: e.target.checked })}
                 className="accent-blue-600"
               />
-              <span>Veículo financiado / alienado</span>
+              <span>Financiado / alienado</span>
             </label>
           </div>
 
           {/* Avarias pré-existentes */}
           <div className="pt-3 border-t border-slate-100 space-y-3">
             <p className="text-[11px] font-black uppercase tracking-wider text-slate-700">
-              Registro de Avarias Pré-Existentes (se houver)
+              Avarias Pré-Existentes (opcional, se houver)
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
               <select
@@ -785,15 +584,76 @@ export const GuidedInspectionForm: React.FC<GuidedInspectionFormProps> = ({
               </div>
             )}
           </div>
+
+          {/* Bloco recolhível opcional caso queira complementar algum dado digitado */}
+          <div className="pt-2 border-t border-slate-100">
+            <button
+              type="button"
+              onClick={() => setShowOptionalExtraFields((v) => !v)}
+              className="text-xs font-bold text-slate-500 hover:text-slate-900 inline-flex items-center gap-1.5"
+            >
+              {showOptionalExtraFields ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+              <span>Complementar dados manualmente (opcional — já vêm nos documentos)</span>
+            </button>
+
+            {showOptionalExtraFields && (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <input
+                  type="text"
+                  value={associado.cpf_cnpj}
+                  onChange={(e) => setAssociado({ ...associado, cpf_cnpj: e.target.value })}
+                  placeholder="CPF/CNPJ (opcional)"
+                  className="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900"
+                />
+                <input
+                  type="text"
+                  value={associado.cep}
+                  onChange={(e) => handleCepChange(e.target.value)}
+                  placeholder={cepLoading ? 'Buscando CEP...' : 'CEP (opcional)'}
+                  className="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900"
+                />
+                <input
+                  type="text"
+                  value={associado.cidade}
+                  onChange={(e) => setAssociado({ ...associado, cidade: e.target.value })}
+                  placeholder="Cidade (opcional)"
+                  className="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900"
+                />
+                <input
+                  type="text"
+                  value={veiculo.placa}
+                  onChange={(e) => setVeiculo({ ...veiculo, placa: e.target.value.toUpperCase() })}
+                  placeholder="Placa (opcional)"
+                  className="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-mono uppercase text-slate-900"
+                />
+                <input
+                  type="text"
+                  value={veiculo.km_atual}
+                  onChange={(e) => setVeiculo({ ...veiculo, km_atual: e.target.value })}
+                  placeholder="KM atual (opcional)"
+                  className="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900"
+                />
+                <input
+                  type="text"
+                  value={veiculo.cor}
+                  onChange={(e) => setVeiculo({ ...veiculo, cor: e.target.value })}
+                  placeholder="Cor (opcional)"
+                  className="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900"
+                />
+              </div>
+            )}
+          </div>
         </div>
       )}
 
-      {/* ETAPA 3: DOCUMENTOS PRINCIPAIS */}
-      {step === 3 && (
+      {/* ETAPA 2: DOCUMENTOS LEGÍVEIS (PDF OU FOTO) */}
+      {step === 2 && (
         <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4">
           <div className="border-b border-slate-100 pb-3">
-            <h3 className="text-sm font-black text-slate-900 uppercase">3. Documentos Obrigatórios (3)</h3>
-            <p className="text-xs text-slate-500">Envie foto legível ou PDF de cada documento para o cadastro</p>
+            <h3 className="text-sm font-black text-slate-900 uppercase">2. Documentos (Foto Legível ou PDF)</h3>
+            <p className="text-xs text-slate-600 mt-0.5">
+              Envie os documentos bem nítidos ou em PDF. <strong>Não precisa digitar placa, chassi, Renavam, CPF ou endereço</strong> — a equipe de cadastro baixa tudo direto daqui.
+            </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {INSPECTION_REQUIRED_DOCS.map((item) => renderUploadCard(item))}
@@ -801,12 +661,12 @@ export const GuidedInspectionForm: React.FC<GuidedInspectionFormProps> = ({
         </div>
       )}
 
-      {/* ETAPA 4: FOTOS DO VEÍCULO */}
-      {step === 4 && (
+      {/* ETAPA 3: FOTOS DO VEÍCULO */}
+      {step === 3 && (
         <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4">
           <div className="border-b border-slate-100 pb-3">
-            <h3 className="text-sm font-black text-slate-900 uppercase">4. Fotos Obrigatórias da Vistoria (6)</h3>
-            <p className="text-xs text-slate-500">Faça as fotos em local iluminado, sem cortes e com placa/chassi nítidos</p>
+            <h3 className="text-sm font-black text-slate-900 uppercase">3. Fotos Obrigatórias da Vistoria (6)</h3>
+            <p className="text-xs text-slate-500">Faça as fotos em local iluminado, sem cortes e com placa/chassi legíveis</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {INSPECTION_REQUIRED_PHOTOS.map((item) => renderUploadCard(item))}
@@ -814,12 +674,12 @@ export const GuidedInspectionForm: React.FC<GuidedInspectionFormProps> = ({
         </div>
       )}
 
-      {/* ETAPA 5: CONFERÊNCIA & ASSINATURA */}
-      {step === 5 && (
+      {/* ETAPA 4: CONFERÊNCIA & ASSINATURA */}
+      {step === 4 && (
         <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4">
           <div className="border-b border-slate-100 pb-3">
-            <h3 className="text-sm font-black text-slate-900 uppercase">5. Conferência & Assinatura Final</h3>
-            <p className="text-xs text-slate-500">Revise o checklist completo antes de enviar para o setor de cadastro</p>
+            <h3 className="text-sm font-black text-slate-900 uppercase">4. Conferência &amp; Assinatura Final</h3>
+            <p className="text-xs text-slate-500">Revise se todos os documentos e fotos estão anexados antes de enviar</p>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
@@ -828,8 +688,8 @@ export const GuidedInspectionForm: React.FC<GuidedInspectionFormProps> = ({
               <strong className="text-slate-900 truncate block mt-0.5">{associado.nome || 'Pendente'}</strong>
             </div>
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <span className="text-[10px] font-bold uppercase text-slate-500 block">Veículo / Placa</span>
-              <strong className="text-slate-900 truncate block mt-0.5">{veiculo.placa || 'Pendente'}</strong>
+              <span className="text-[10px] font-bold uppercase text-slate-500 block">WhatsApp</span>
+              <strong className="text-slate-900 truncate block mt-0.5">{associado.whatsapp || 'Pendente'}</strong>
             </div>
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
               <span className="text-[10px] font-bold uppercase text-slate-500 block">Documentos</span>
@@ -860,7 +720,7 @@ export const GuidedInspectionForm: React.FC<GuidedInspectionFormProps> = ({
               className="mt-0.5 accent-blue-600"
             />
             <span>
-              Declaro que todas as informações cadastrais e as imagens enviadas nesta vistoria são verdadeiras e refletem fielmente as condições atuais do veículo.
+              Declaro que os documentos e fotos enviados nesta vistoria são legíveis, verdadeiros e correspondem ao veículo contratado.
             </span>
           </label>
 
@@ -892,7 +752,7 @@ export const GuidedInspectionForm: React.FC<GuidedInspectionFormProps> = ({
           </button>
         </div>
 
-        {step < 5 ? (
+        {step < 4 ? (
           <button
             type="button"
             onClick={() => goStep(step + 1)}
