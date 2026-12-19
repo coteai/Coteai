@@ -56,14 +56,14 @@ const StatCard: React.FC<StatCardProps> = ({
     transition={{ delay, duration: 0.4 }}
     onClick={onClick}
     className={`glass-card p-4 md:p-6 flex flex-col relative group overflow-hidden border transition-all duration-500 ${
-      onClick ? 'cursor-pointer hover:border-white/20' : 'cursor-default'
+      onClick ? 'cursor-pointer hover:border-slate-300' : 'cursor-default'
     }`}
     style={{
-      background: `linear-gradient(135deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0) 100%)`,
-      borderColor: 'rgba(255,255,255,0.06)',
+      background: `linear-gradient(135deg, rgba(15,23,42,0.04) 0%, rgba(255,255,255,0) 100%)`,
+      borderColor: '#e2e8f0',
     }}
   >
-    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none rounded-2xl shadow-[inset_0_0_40px_rgba(255,255,255,0.02)]" />
+    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none rounded-2xl shadow-[inset_0_0_40px_rgba(15,23,42,0.04)]" />
     <Icon
       className="absolute -right-4 -bottom-4 w-24 h-24 md:w-32 md:h-32 opacity-[0.02] group-hover:scale-105 group-hover:opacity-[0.05] transition-all duration-700 pointer-events-none"
       style={{ color: accentHex }}
@@ -75,7 +75,7 @@ const StatCard: React.FC<StatCardProps> = ({
 
     <div className="flex flex-col relative z-10">
       <div className="flex items-center justify-between mb-4 md:mb-6">
-        <p className="premium-label text-[0.65rem] md:text-[0.7rem] uppercase tracking-wider text-slate-400">
+        <p className="premium-label text-[0.65rem] md:text-[0.7rem] uppercase tracking-wider text-slate-600">
           {title}
         </p>
         <div
@@ -92,17 +92,17 @@ const StatCard: React.FC<StatCardProps> = ({
 
       <div className="flex flex-col">
         <div className="flex items-baseline gap-2">
-          <h3 className="premium-title text-2xl md:text-3xl font-extrabold text-white tracking-tight">
+          <h3 className="premium-title text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
             {value}
           </h3>
           {subValue && (
-            <span className="text-xs font-mono font-semibold text-emerald-400">
+            <span className="text-xs font-mono font-semibold text-emerald-600">
               {subValue}
             </span>
           )}
         </div>
         {change && (
-          <span className="font-sans text-[0.7rem] text-slate-400 mt-1">
+          <span className="font-sans text-[0.7rem] text-slate-600 mt-1">
             {change}
           </span>
         )}
@@ -381,7 +381,7 @@ const Dashboard = () => {
       .sort((a, b) => b.count - a.count);
 
     const colors = ['bg-blue-500', 'bg-violet-500', 'bg-emerald-500', 'bg-amber-500'];
-    const textColors = ['text-blue-400', 'text-violet-400', 'text-emerald-400', 'text-amber-400'];
+    const textColors = ['text-blue-600', 'text-violet-600', 'text-emerald-600', 'text-amber-600'];
 
     const plansData = plansArray.map((p, i) => ({
       ...p,
@@ -411,7 +411,7 @@ const Dashboard = () => {
         name: 'Carros',
         pct: `${Math.round((segMap.carro.count / totalSeg) * 100)}%`,
         avg: segMap.carro.count > 0 ? segMap.carro.fipeSum / segMap.carro.count : 0,
-        color: 'bg-blue-500/10 border-blue-500/20 text-blue-400',
+        color: 'bg-blue-50 border-blue-200 text-blue-600',
       },
       {
         id: 'moto',
@@ -419,7 +419,7 @@ const Dashboard = () => {
         name: 'Motos',
         pct: `${Math.round((segMap.moto.count / totalSeg) * 100)}%`,
         avg: segMap.moto.count > 0 ? segMap.moto.fipeSum / segMap.moto.count : 0,
-        color: 'bg-orange-500/10 border-orange-500/20 text-orange-400',
+        color: 'bg-orange-50 border-orange-200 text-orange-600',
       },
       {
         id: 'caminhao',
@@ -427,7 +427,7 @@ const Dashboard = () => {
         name: 'Caminhões',
         pct: `${Math.round((segMap.caminhao.count / totalSeg) * 100)}%`,
         avg: segMap.caminhao.count > 0 ? segMap.caminhao.fipeSum / segMap.caminhao.count : 0,
-        color: 'bg-amber-500/10 border-amber-500/20 text-amber-400',
+        color: 'bg-amber-50 border-amber-200 text-amber-600',
       },
     ];
 
@@ -504,24 +504,24 @@ const Dashboard = () => {
     <div className="space-y-6 md:space-y-8">
       {/* ── Top Header ────────────────────────────────────────── */}
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-3 mb-6 relative">
-        <div className="absolute -left-20 -top-20 w-64 h-64 bg-blue-500/10 blur-[120px] rounded-full pointer-events-none" />
+        <div className="absolute -left-20 -top-20 w-64 h-64 bg-blue-50 blur-[120px] rounded-full pointer-events-none" />
         <div className="relative z-10">
-          <p className="premium-label mb-1 text-slate-400">Monitoramento da Operação</p>
-          <h1 className="premium-title text-2xl md:text-4xl uppercase tracking-tighter text-white">
+          <p className="premium-label mb-1 text-slate-600">Monitoramento da Operação</p>
+          <h1 className="premium-title text-2xl md:text-4xl uppercase tracking-tighter text-slate-900">
             Visão Global
           </h1>
         </div>
         <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto relative z-10">
           {/* Seletor de Período */}
-          <div className="flex items-center gap-1.5 bg-[#0b1224]/90 border border-white/15 rounded-xl px-3 py-2 text-xs text-zinc-200">
-            <Calendar size={14} className="text-zinc-400 shrink-0" />
+          <div className="flex items-center gap-1.5 bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800">
+            <Calendar size={14} className="text-slate-600 shrink-0" />
             <select
               value={periodPreset}
               onChange={(e) => setPeriodPreset(e.target.value as PeriodPreset)}
-              className="bg-transparent text-xs font-bold text-white outline-none cursor-pointer pr-1"
+              className="bg-transparent text-xs font-bold text-slate-900 outline-none cursor-pointer pr-1"
             >
               {PERIOD_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value} className="bg-[#0b1224] text-white">
+                <option key={opt.value} value={opt.value} className="bg-white text-slate-900">
                   {opt.label}
                 </option>
               ))}
@@ -530,7 +530,7 @@ const Dashboard = () => {
 
           <Link
             to="/ranking"
-            className="px-3.5 py-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-md"
+            className="px-3.5 py-2.5 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-50 text-amber-600 font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-md"
           >
             <Trophy size={14} />
             <span className="hidden md:inline">Ranking & Controle</span>
@@ -553,7 +553,7 @@ const Dashboard = () => {
           <button
             onClick={() => fetchDashboardData(false)}
             disabled={loading}
-            className="px-5 md:px-6 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider glass-card hover:scale-105 active:scale-95 transition-all text-white border-white/20 disabled:opacity-50 disabled:hover:scale-100 flex items-center gap-2 shadow-md"
+            className="px-5 md:px-6 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider glass-card hover:scale-105 active:scale-95 transition-all text-slate-900 border-slate-300 disabled:opacity-50 disabled:hover:scale-100 flex items-center gap-2 shadow-md"
           >
             {loading && <Loader2 size={14} className="animate-spin" />}
             Atualizar
@@ -562,22 +562,22 @@ const Dashboard = () => {
       </div>
 
       {periodPreset === 'personalizado' && (
-        <div className="flex flex-wrap items-center gap-2.5 p-3 rounded-xl bg-white/[0.03] border border-white/10 text-xs">
-          <span className="text-zinc-400 font-bold uppercase text-[10px]">Período Personalizado:</span>
+        <div className="flex flex-wrap items-center gap-2.5 p-3 rounded-xl bg-slate-50/80 border border-slate-200 text-xs">
+          <span className="text-slate-600 font-bold uppercase text-[10px]">Período Personalizado:</span>
           <input
             type="date"
             value={customStart}
             onChange={(e) => setCustomStart(e.target.value)}
-            className="bg-black/40 border border-white/10 rounded-lg px-2.5 py-1.5 text-white outline-none"
+            className="bg-slate-100/90 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-900 outline-none"
           />
-          <span className="text-zinc-500">até</span>
+          <span className="text-slate-500">até</span>
           <input
             type="date"
             value={customEnd}
             onChange={(e) => setCustomEnd(e.target.value)}
-            className="bg-black/40 border border-white/10 rounded-lg px-2.5 py-1.5 text-white outline-none"
+            className="bg-slate-100/90 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-900 outline-none"
           />
-          <span className="text-[11px] text-zinc-400 ml-auto font-mono">{dateRange.label}</span>
+          <span className="text-[11px] text-slate-600 ml-auto font-mono">{dateRange.label}</span>
         </div>
       )}
 
@@ -591,10 +591,10 @@ const Dashboard = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
             <Link
               to="/events"
-              className="p-4 md:p-5 rounded-2xl border border-blue-500/30 bg-blue-500/10 hover:bg-blue-500/15 transition-all flex items-center justify-between group shadow-lg"
+              className="p-4 md:p-5 rounded-2xl border border-blue-200 bg-blue-50 hover:bg-blue-50 transition-all flex items-center justify-between group shadow-lg"
             >
               <div className="flex items-center space-x-3.5">
-                <div className="w-11 h-11 rounded-xl bg-blue-500/20 border border-blue-500/40 flex items-center justify-center text-blue-400 group-hover:scale-110 transition-transform">
+                <div className="w-11 h-11 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 group-hover:scale-110 transition-transform">
                   <ShieldAlert size={24} />
                 </div>
                 <div>
@@ -602,24 +602,24 @@ const Dashboard = () => {
                     <span className="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-500 text-white">
                       Módulo Integrado
                     </span>
-                    <h3 className="text-sm md:text-base font-extrabold text-white">
+                    <h3 className="text-sm md:text-base font-extrabold text-slate-900">
                       Gestão de Eventos (Sinistros)
                     </h3>
                   </div>
-                  <p className="text-xs text-zinc-400 mt-0.5">
+                  <p className="text-xs text-slate-600 mt-0.5">
                     Acompanhe vistorias, orçamentos, oficinas, peças e entrega de veículos
                   </p>
                 </div>
               </div>
-              <ArrowRight size={18} className="text-blue-400 group-hover:translate-x-1 transition-transform shrink-0 ml-2" />
+              <ArrowRight size={18} className="text-blue-600 group-hover:translate-x-1 transition-transform shrink-0 ml-2" />
             </Link>
 
             <Link
               to="/indicators"
-              className="p-4 md:p-5 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/15 transition-all flex items-center justify-between group shadow-lg"
+              className="p-4 md:p-5 rounded-2xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-50 transition-all flex items-center justify-between group shadow-lg"
             >
               <div className="flex items-center space-x-3.5">
-                <div className="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform">
+                <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 group-hover:scale-110 transition-transform">
                   <TrendingUp size={24} />
                 </div>
                 <div>
@@ -627,16 +627,16 @@ const Dashboard = () => {
                     <span className="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500 text-white">
                       Módulo Integrado
                     </span>
-                    <h3 className="text-sm md:text-base font-extrabold text-white">
+                    <h3 className="text-sm md:text-base font-extrabold text-slate-900">
                       Indicadores Comerciais & SGA
                     </h3>
                   </div>
-                  <p className="text-xs text-zinc-400 mt-0.5">
+                  <p className="text-xs text-slate-600 mt-0.5">
                     Churn, sinistralidade, ticket médio, rentabilidade e saúde da base
                   </p>
                 </div>
               </div>
-              <ArrowRight size={18} className="text-emerald-400 group-hover:translate-x-1 transition-transform shrink-0 ml-2" />
+              <ArrowRight size={18} className="text-emerald-600 group-hover:translate-x-1 transition-transform shrink-0 ml-2" />
             </Link>
           </div>
 
@@ -687,21 +687,21 @@ const Dashboard = () => {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.45, duration: 0.4 }}
-            className="glass-card p-5 md:p-6 rounded-2xl border border-white/10 relative overflow-hidden"
-            style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0) 100%)' }}
+            className="glass-card p-5 md:p-6 rounded-2xl border border-slate-200 relative overflow-hidden"
+            style={{ background: 'linear-gradient(135deg, rgba(15,23,42,0.04) 0%, rgba(255,255,255,0) 100%)' }}
           >
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
               <div>
-                <p className="premium-label text-xs uppercase tracking-wider text-slate-400">Pipeline Comercial</p>
-                <h3 className="text-lg md:text-xl font-extrabold text-white">Funil de Vendas do CRM</h3>
+                <p className="premium-label text-xs uppercase tracking-wider text-slate-600">Pipeline Comercial</p>
+                <h3 className="text-lg md:text-xl font-extrabold text-slate-900">Funil de Vendas do CRM</h3>
               </div>
               <Link
                 to="/sales?view=pipeline"
-                className="px-4 py-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-xs font-bold text-white transition-all flex items-center gap-2 self-start sm:self-auto group"
+                className="px-4 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-900 transition-all flex items-center gap-2 self-start sm:self-auto group"
               >
-                <LayoutGrid size={14} className="text-blue-400" />
+                <LayoutGrid size={14} className="text-blue-600" />
                 <span>Abrir Pipeline CRM Completo</span>
-                <ChevronRight size={14} className="group-hover:translate-x-0.5 transition-transform text-zinc-400" />
+                <ChevronRight size={14} className="group-hover:translate-x-0.5 transition-transform text-slate-600" />
               </Link>
             </div>
 
@@ -710,66 +710,66 @@ const Dashboard = () => {
               {/* 1. Novas */}
               <div
                 onClick={() => navigate('/sales')}
-                className="p-3.5 rounded-xl border border-blue-500/20 bg-blue-500/5 hover:bg-blue-500/10 cursor-pointer transition-all"
+                className="p-3.5 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-50 cursor-pointer transition-all"
               >
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-blue-400">Novas Cotações</span>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600">Novas Cotações</span>
                   <div className="w-2 h-2 rounded-full bg-blue-500" />
                 </div>
-                <p className="text-2xl font-black text-white">{crmFunnel.novas}</p>
-                <p className="text-[11px] text-zinc-400 mt-1">Aguardando contato</p>
+                <p className="text-2xl font-black text-slate-900">{crmFunnel.novas}</p>
+                <p className="text-[11px] text-slate-600 mt-1">Aguardando contato</p>
               </div>
 
               {/* 2. Negociação */}
               <div
                 onClick={() => navigate('/sales?view=pipeline')}
-                className="p-3.5 rounded-xl border border-amber-500/20 bg-amber-500/5 hover:bg-amber-500/10 cursor-pointer transition-all"
+                className="p-3.5 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-50 cursor-pointer transition-all"
               >
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400">Em Negociação</span>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-600">Em Negociação</span>
                   <div className="w-2 h-2 rounded-full bg-amber-500" />
                 </div>
-                <p className="text-2xl font-black text-white">{crmFunnel.negociacao}</p>
-                <p className="text-[11px] text-zinc-400 mt-1">Contato e condições</p>
+                <p className="text-2xl font-black text-slate-900">{crmFunnel.negociacao}</p>
+                <p className="text-[11px] text-slate-600 mt-1">Contato e condições</p>
               </div>
 
               {/* 3. Proposta Enviada */}
               <div
                 onClick={() => navigate('/sales?view=pipeline')}
-                className="p-3.5 rounded-xl border border-indigo-500/20 bg-indigo-500/5 hover:bg-indigo-500/10 cursor-pointer transition-all"
+                className="p-3.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-50 cursor-pointer transition-all"
               >
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-400">Proposta Enviada</span>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600">Proposta Enviada</span>
                   <div className="w-2 h-2 rounded-full bg-indigo-500" />
                 </div>
-                <p className="text-2xl font-black text-white">{crmFunnel.proposta_enviada}</p>
-                <p className="text-[11px] text-zinc-400 mt-1">Aguardando fechamento</p>
+                <p className="text-2xl font-black text-slate-900">{crmFunnel.proposta_enviada}</p>
+                <p className="text-[11px] text-slate-600 mt-1">Aguardando fechamento</p>
               </div>
 
               {/* 4. Convertidas */}
               <div
                 onClick={() => navigate('/sales')}
-                className="p-3.5 rounded-xl border border-emerald-500/20 bg-emerald-500/5 hover:bg-emerald-500/10 cursor-pointer transition-all"
+                className="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-50 cursor-pointer transition-all"
               >
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Convertidas</span>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600">Convertidas</span>
                   <div className="w-2 h-2 rounded-full bg-emerald-500" />
                 </div>
-                <p className="text-2xl font-black text-white">{crmFunnel.convertidas}</p>
-                <p className="text-[11px] text-zinc-400 mt-1">Vendas confirmadas</p>
+                <p className="text-2xl font-black text-slate-900">{crmFunnel.convertidas}</p>
+                <p className="text-[11px] text-slate-600 mt-1">Vendas confirmadas</p>
               </div>
 
               {/* 5. Não Convertidas */}
               <div
                 onClick={() => navigate('/sales')}
-                className="p-3.5 rounded-xl border border-rose-500/20 bg-rose-500/5 hover:bg-rose-500/10 cursor-pointer transition-all col-span-2 sm:col-span-1"
+                className="p-3.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-50 cursor-pointer transition-all col-span-2 sm:col-span-1"
               >
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-rose-400">Não Convertidas</span>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-rose-600">Não Convertidas</span>
                   <div className="w-2 h-2 rounded-full bg-rose-500" />
                 </div>
-                <p className="text-2xl font-black text-white">{crmFunnel.nao_convertidas}</p>
-                <p className="text-[11px] text-zinc-400 mt-1">Desistências / Perdidas</p>
+                <p className="text-2xl font-black text-slate-900">{crmFunnel.nao_convertidas}</p>
+                <p className="text-[11px] text-slate-600 mt-1">Desistências / Perdidas</p>
               </div>
             </div>
           </motion.div>
@@ -782,24 +782,24 @@ const Dashboard = () => {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5, duration: 0.6 }}
               className="lg:col-span-2 glass-card p-4 md:p-8 flex flex-col relative overflow-hidden"
-              style={{ background: `linear-gradient(135deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0) 100%)` }}
+              style={{ background: `linear-gradient(135deg, rgba(15,23,42,0.04) 0%, rgba(255,255,255,0) 100%)` }}
             >
               <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-transparent to-transparent pointer-events-none" />
               <div className="mb-4 md:mb-8 relative z-10 flex justify-between items-center">
                 <div>
-                  <h3 className="premium-label text-slate-400">
+                  <h3 className="premium-label text-slate-600">
                     Atividade — {periodPreset === 'tudo' ? 'Últimos 14 dias' : dateRange.label}
                   </h3>
-                  <p className="text-xs text-zinc-400 mt-0.5">Evolução de cotações geradas vs vendas</p>
+                  <p className="text-xs text-slate-600 mt-0.5">Evolução de cotações geradas vs vendas</p>
                 </div>
                 <div className="hidden sm:flex space-x-4">
                   <div className="flex items-center space-x-2">
-                    <div className="w-3 h-3 rounded-full bg-blue-500/20 border border-blue-500/40" />
-                    <span className="text-xs text-slate-400 font-bold uppercase">Cotações</span>
+                    <div className="w-3 h-3 rounded-full bg-blue-50 border border-blue-200" />
+                    <span className="text-xs text-slate-600 font-bold uppercase">Cotações</span>
                   </div>
                   <div className="flex items-center space-x-2">
-                    <div className="w-3 h-3 rounded-full bg-emerald-500/20 border border-emerald-500/40" />
-                    <span className="text-xs text-slate-400 font-bold uppercase">Convertidas</span>
+                    <div className="w-3 h-3 rounded-full bg-emerald-50 border border-emerald-200" />
+                    <span className="text-xs text-slate-600 font-bold uppercase">Convertidas</span>
                   </div>
                 </div>
               </div>
@@ -817,34 +817,34 @@ const Dashboard = () => {
                         <stop offset="95%" stopColor="#10B981" stopOpacity={0} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="0" stroke="rgba(255,255,255,0.03)" vertical={false} />
+                    <CartesianGrid strokeDasharray="0" stroke="rgba(15,23,42,0.06)" vertical={false} />
                     <XAxis
                       dataKey="name"
-                      stroke="rgba(255,255,255,0.05)"
-                      tick={{ fill: 'rgba(255,255,255,0.3)', fontSize: 10, fontFamily: 'var(--font-mono)' }}
+                      stroke="rgba(15,23,42,0.06)"
+                      tick={{ fill: '#64748b', fontSize: 10, fontFamily: 'var(--font-mono)' }}
                       tickLine={false}
                       axisLine={false}
                       dy={10}
                       interval={1}
                     />
                     <YAxis
-                      stroke="rgba(255,255,255,0.05)"
-                      tick={{ fill: 'rgba(255,255,255,0.3)', fontSize: 10, fontFamily: 'var(--font-mono)' }}
+                      stroke="rgba(15,23,42,0.06)"
+                      tick={{ fill: '#64748b', fontSize: 10, fontFamily: 'var(--font-mono)' }}
                       tickLine={false}
                       axisLine={false}
                       allowDecimals={false}
                     />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: 'rgba(11, 17, 32, 0.95)',
+                        backgroundColor: '#ffffff',
                         backdropFilter: 'blur(10px)',
-                        borderColor: 'rgba(255,255,255,0.1)',
+                        borderColor: '#e2e8f0',
                         borderRadius: '12px',
-                        color: '#fff',
+                        color: '#0f172a',
                         fontSize: '11px',
                       }}
-                      itemStyle={{ color: '#fff' }}
-                      cursor={{ stroke: 'rgba(255,255,255,0.1)', strokeWidth: 1 }}
+                      itemStyle={{ color: '#0f172a' }}
+                      cursor={{ stroke: 'rgba(15,23,42,0.12)', strokeWidth: 1 }}
                     />
                     <Area type="monotone" name="Cotações" dataKey="cotacoes" stroke="#3B82F6" strokeWidth={2} fillOpacity={1} fill="url(#colorBlue)" />
                     <Area type="monotone" name="Convertidas" dataKey="convertidas" stroke="#10B981" strokeWidth={2} fillOpacity={1} fill="url(#colorEmerald)" />
@@ -859,20 +859,20 @@ const Dashboard = () => {
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.6, duration: 0.4 }}
               className="glass-card p-5 md:p-6 flex flex-col relative overflow-hidden"
-              style={{ background: `linear-gradient(135deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0) 100%)` }}
+              style={{ background: `linear-gradient(135deg, rgba(15,23,42,0.04) 0%, rgba(255,255,255,0) 100%)` }}
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                 <div>
-                  <h3 className="premium-label text-slate-400">Ranking Comercial</h3>
-                  <p className="text-xs text-zinc-400">Liderança da equipe & Taxa de Conversão</p>
+                  <h3 className="premium-label text-slate-600">Ranking Comercial</h3>
+                  <p className="text-xs text-slate-600">Liderança da equipe & Taxa de Conversão</p>
                 </div>
                 {/* Tabs de Ranking: Vendas, Cotações e Conversão */}
-                <div className="flex bg-black/40 border border-white/10 rounded-xl p-0.5 self-start sm:self-auto">
+                <div className="flex bg-slate-100/90 border border-slate-200 rounded-xl p-0.5 self-start sm:self-auto">
                   <button
                     type="button"
                     onClick={() => setRankingTab('vendas')}
                     className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all ${
-                      rankingTab === 'vendas' ? 'bg-emerald-500 text-white shadow-md' : 'text-zinc-400 hover:text-white'
+                      rankingTab === 'vendas' ? 'bg-emerald-500 text-white shadow-md' : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
                     Vendas
@@ -881,7 +881,7 @@ const Dashboard = () => {
                     type="button"
                     onClick={() => setRankingTab('cotacoes')}
                     className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all ${
-                      rankingTab === 'cotacoes' ? 'bg-blue-500 text-white shadow-md' : 'text-zinc-400 hover:text-white'
+                      rankingTab === 'cotacoes' ? 'bg-blue-500 text-white shadow-md' : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
                     Cotações
@@ -890,7 +890,7 @@ const Dashboard = () => {
                     type="button"
                     onClick={() => setRankingTab('conversao')}
                     className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all ${
-                      rankingTab === 'conversao' ? 'bg-violet-500 text-white shadow-md' : 'text-zinc-400 hover:text-white'
+                      rankingTab === 'conversao' ? 'bg-violet-500 text-white shadow-md' : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
                     Taxa Conv.
@@ -903,38 +903,38 @@ const Dashboard = () => {
                   currentRanking.map((c) => (
                     <div
                       key={c.id}
-                      className="flex items-center justify-between p-3 rounded-xl hover:bg-white/[0.03] transition-all border border-white/5 hover:border-emerald-500/20 bg-black/20 group relative overflow-hidden"
+                      className="flex items-center justify-between p-3 rounded-xl hover:bg-slate-100/80 transition-all border border-slate-200 hover:border-emerald-200 bg-slate-50 group relative overflow-hidden"
                     >
                       <div className="flex items-center space-x-3 relative z-10">
                         <div
                           className={`w-7 h-7 rounded-full flex items-center justify-center font-mono text-xs font-bold border ${
                             c.pos === 1
-                              ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.3)]'
+                              ? 'bg-emerald-50 border-emerald-200 text-emerald-600 shadow-[0_0_15px_rgba(16,185,129,0.3)]'
                               : c.pos === 2
-                              ? 'bg-blue-500/20 border-blue-500/40 text-blue-400'
+                              ? 'bg-blue-50 border-blue-200 text-blue-600'
                               : c.pos === 3
-                              ? 'bg-amber-500/20 border-amber-500/40 text-amber-400'
-                              : 'bg-white/5 border-white/10 text-slate-400'
+                              ? 'bg-amber-50 border-amber-200 text-amber-600'
+                              : 'bg-slate-50 border-slate-200 text-slate-600'
                           }`}
                         >
                           {c.pos}
                         </div>
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <p className="font-sans text-xs md:text-sm font-semibold truncate max-w-[110px] sm:max-w-[150px] text-white">
+                            <p className="font-sans text-xs md:text-sm font-semibold truncate max-w-[110px] sm:max-w-[150px] text-slate-900">
                               {c.name}
                             </p>
                             <span className={`px-1.5 py-0.5 rounded-md text-[9px] font-bold font-mono border shrink-0 ${
                               c.convRateNum >= 15
-                                ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40 shadow-[0_0_8px_rgba(16,185,129,0.2)]'
+                                ? 'bg-emerald-50 text-emerald-600 border-emerald-200 shadow-[0_0_8px_rgba(16,185,129,0.2)]'
                                 : c.convRateNum >= 5
-                                ? 'bg-blue-500/20 text-blue-400 border-blue-500/30'
-                                : 'bg-white/5 text-slate-300 border-white/10'
+                                ? 'bg-blue-50 text-blue-600 border-blue-200'
+                                : 'bg-slate-50 text-slate-700 border-slate-200'
                             }`}>
                               {c.convRate}% conv.
                             </span>
                           </div>
-                          <p className="text-[10px] text-zinc-400 mt-0.5">
+                          <p className="text-[10px] text-slate-600 mt-0.5">
                             {c.salesCount} {c.salesCount === 1 ? 'venda' : 'vendas'} • {c.quotesCount} {c.quotesCount === 1 ? 'cotação' : 'cotações'}
                           </p>
                         </div>
@@ -943,10 +943,10 @@ const Dashboard = () => {
                       <div className="flex flex-col items-end relative z-10 shrink-0 ml-2">
                         <span className={`font-mono text-sm font-black ${
                           rankingTab === 'conversao'
-                            ? 'text-violet-400'
+                            ? 'text-violet-600'
                             : rankingTab === 'vendas'
-                            ? 'text-emerald-400'
-                            : 'text-blue-400'
+                            ? 'text-emerald-600'
+                            : 'text-blue-600'
                         }`}>
                           {rankingTab === 'vendas'
                             ? c.salesCount
@@ -954,7 +954,7 @@ const Dashboard = () => {
                             ? c.quotesCount
                             : `${c.convRate}%`}
                         </span>
-                        <span className="text-[9px] text-slate-400 uppercase font-bold tracking-tight">
+                        <span className="text-[9px] text-slate-600 uppercase font-bold tracking-tight">
                           {rankingTab === 'vendas'
                             ? 'Vendas'
                             : rankingTab === 'cotacoes'
@@ -965,23 +965,23 @@ const Dashboard = () => {
                     </div>
                   ))
                 ) : (
-                  <div className="h-full flex items-center justify-center text-xs text-zinc-500 py-8">
+                  <div className="h-full flex items-center justify-center text-xs text-slate-500 py-8">
                     Nenhum consultor registrado ainda.
                   </div>
                 )}
               </div>
 
-              <div className="mt-4 pt-3 border-t border-white/5 flex items-center justify-between gap-2 flex-wrap">
+              <div className="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between gap-2 flex-wrap">
                 <Link
                   to="/ranking"
-                  className="text-xs text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1 group"
+                  className="text-xs text-amber-600 hover:text-amber-700 font-bold flex items-center gap-1 group"
                 >
                   <span>Controle Completo & Gráficos</span>
                   <ChevronRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
                 </Link>
                 <Link
                   to="/consultants"
-                  className="text-xs text-blue-400 hover:text-blue-300 font-semibold flex items-center gap-1 group"
+                  className="text-xs text-blue-600 hover:text-blue-700 font-semibold flex items-center gap-1 group"
                 >
                   <span>Equipe ({formatNumber(currentRanking.length)})</span>
                   <ChevronRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
@@ -996,63 +996,63 @@ const Dashboard = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.62, duration: 0.4 }}
             className="glass-card p-5 md:p-6 relative overflow-hidden"
-            style={{ background: `linear-gradient(135deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0) 100%)` }}
+            style={{ background: `linear-gradient(135deg, rgba(15,23,42,0.04) 0%, rgba(255,255,255,0) 100%)` }}
           >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-3 border-b border-white/5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-3 border-b border-slate-200">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 shrink-0">
                   <BarChart3 size={18} />
                 </div>
                 <div>
-                  <h3 className="text-sm font-black text-white uppercase tracking-wider">
+                  <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider">
                     Gráfico dos Consultores — Cotações x Vendas
                   </h3>
-                  <p className="text-xs text-zinc-400">
-                    Comparativo individual no período: <span className="text-zinc-200 font-semibold">{dateRange.label}</span>
+                  <p className="text-xs text-slate-600">
+                    Comparativo individual no período: <span className="text-slate-800 font-semibold">{dateRange.label}</span>
                   </p>
                 </div>
               </div>
 
               <Link
                 to="/ranking"
-                className="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-white flex items-center gap-1.5 self-start sm:self-auto transition-all"
+                className="px-3.5 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-bold text-slate-900 flex items-center gap-1.5 self-start sm:self-auto transition-all"
               >
-                <Trophy size={13} className="text-amber-400" />
+                <Trophy size={13} className="text-amber-600" />
                 <span>Abrir Ranking & Histórico dos Consultores</span>
                 <ChevronRight size={14} />
               </Link>
             </div>
 
             {consultantChart.length === 0 ? (
-              <div className="h-[220px] flex items-center justify-center text-xs text-zinc-500">
+              <div className="h-[220px] flex items-center justify-center text-xs text-slate-500">
                 Nenhum dado de consultor encontrado para este período.
               </div>
             ) : (
               <div className="h-[250px] md:h-[280px] w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={consultantChart} margin={{ top: 10, right: 12, left: -16, bottom: 10 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.06)" vertical={false} />
                     <XAxis
                       dataKey="name"
-                      stroke="rgba(255,255,255,0.1)"
-                      tick={{ fill: '#cbd5e1', fontSize: 11 }}
+                      stroke="#cbd5e1"
+                      tick={{ fill: '#334155', fontSize: 11 }}
                       tickLine={false}
                       axisLine={false}
                     />
                     <YAxis
-                      stroke="rgba(255,255,255,0.1)"
-                      tick={{ fill: '#94a3b8', fontSize: 11 }}
+                      stroke="#cbd5e1"
+                      tick={{ fill: '#475569', fontSize: 11 }}
                       tickLine={false}
                       axisLine={false}
                       allowDecimals={false}
                     />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: '#0b1224',
-                        borderColor: 'rgba(255,255,255,0.15)',
+                        backgroundColor: '#ffffff',
+                        borderColor: '#e2e8f0',
                         borderRadius: '12px',
                         fontSize: '12px',
-                        color: '#fff',
+                        color: '#0f172a',
                       }}
                     />
                     <Legend wrapperStyle={{ fontSize: '12px' }} />
@@ -1069,21 +1069,21 @@ const Dashboard = () => {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.65, duration: 0.4 }}
-            className="p-5 md:p-6 rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-emerald-950/30 via-slate-900/60 to-blue-950/30 relative overflow-hidden shadow-lg"
+            className="p-5 md:p-6 rounded-2xl border border-emerald-200 bg-gradient-to-r from-emerald-50/70 via-white to-blue-50/70 relative overflow-hidden shadow-lg"
           >
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex items-start space-x-3.5">
-                <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shrink-0 shadow-[0_0_20px_rgba(16,185,129,0.2)]">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shrink-0 shadow-[0_0_20px_rgba(16,185,129,0.2)]">
                   <Sparkles size={22} className="animate-pulse" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="text-base font-extrabold text-white">Cote AI Manager • Inteligência Operacional</h3>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-bold border border-emerald-500/30">
+                    <h3 className="text-base font-extrabold text-slate-900">Cote AI Manager • Inteligência Operacional</h3>
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 font-bold border border-emerald-200">
                       GPT-4o Mini
                     </span>
                   </div>
-                  <p className="text-xs text-zinc-300 mt-1 max-w-2xl">
+                  <p className="text-xs text-slate-700 mt-1 max-w-2xl">
                     Consulte relatórios comerciais, desempenho de consultores, análise de churn e insights com linguagem natural.
                   </p>
                 </div>
@@ -1094,14 +1094,14 @@ const Dashboard = () => {
                 <button
                   type="button"
                   onClick={() => handleOpenAiAssistant('Como está o fechamento de cotações e vendas deste mês?')}
-                  className="px-3 py-1.5 rounded-xl border border-white/10 bg-white/5 hover:bg-emerald-500/20 hover:border-emerald-500/30 text-[11px] font-semibold text-zinc-200 transition-all"
+                  className="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-200 text-[11px] font-semibold text-slate-800 transition-all"
                 >
                   📊 Fechamento do mês
                 </button>
                 <button
                   type="button"
                   onClick={() => handleOpenAiAssistant('Quem são os consultores com mais cotações pendentes de contato?')}
-                  className="px-3 py-1.5 rounded-xl border border-white/10 bg-white/5 hover:bg-blue-500/20 hover:border-blue-500/30 text-[11px] font-semibold text-zinc-200 transition-all"
+                  className="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-200 text-[11px] font-semibold text-slate-800 transition-all"
                 >
                   ⚡ Consultores & Leads
                 </button>
@@ -1120,7 +1120,7 @@ const Dashboard = () => {
           {/* ── Analytics Row: Veículos, Planos e Segmentação ─────── */}
           <div className="pt-4 relative">
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-            <p className="premium-label mb-6 text-center italic opacity-60 text-slate-400">
+            <p className="premium-label mb-6 text-center italic opacity-60 text-slate-600">
               Insights Estratégicos Cote AI
             </p>
 
@@ -1131,45 +1131,45 @@ const Dashboard = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.7 }}
                 className="glass-card p-6 md:p-8 relative overflow-hidden"
-                style={{ background: `linear-gradient(135deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0) 100%)` }}
+                style={{ background: `linear-gradient(135deg, rgba(15,23,42,0.04) 0%, rgba(255,255,255,0) 100%)` }}
               >
                 <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/5 via-transparent to-transparent pointer-events-none" />
-                <h3 className="premium-label mb-6 relative z-10 text-slate-400">Veículos em Alta</h3>
+                <h3 className="premium-label mb-6 relative z-10 text-slate-600">Veículos em Alta</h3>
                 <div className="space-y-2 relative z-10">
                   {topVehicles.length > 0 ? (
                     topVehicles.map((v) => (
                       <div
                         key={v.pos}
-                        className="flex items-center justify-between p-3.5 rounded-xl hover:bg-white/[0.03] transition-all border border-white/5 hover:border-blue-500/20 bg-black/20 group relative overflow-hidden"
+                        className="flex items-center justify-between p-3.5 rounded-xl hover:bg-slate-100/80 transition-all border border-slate-200 hover:border-blue-200 bg-slate-50 group relative overflow-hidden"
                       >
                         <div className="flex items-center space-x-3 relative z-10">
                           <div
-                            className={`w-9 h-9 rounded-full flex items-center justify-center border border-white/10 ${
+                            className={`w-9 h-9 rounded-full flex items-center justify-center border border-slate-200 ${
                               v.pos === 1
-                                ? 'bg-blue-500/20 text-blue-400 border-blue-500/40 shadow-[0_0_15px_rgba(59,130,246,0.3)]'
-                                : 'bg-white/5 text-zinc-400'
+                                ? 'bg-blue-50 text-blue-600 border-blue-200 shadow-[0_0_15px_rgba(59,130,246,0.3)]'
+                                : 'bg-slate-50 text-slate-600'
                             }`}
                           >
                             {v.tipo === 'Moto' ? <Bike size={16} /> : v.tipo === 'Caminhão' ? <Truck size={16} /> : <Car size={16} />}
                           </div>
                           <div>
-                            <p className="font-sans font-bold text-slate-200 text-xs md:text-sm truncate max-w-[140px] group-hover:text-white transition-colors">
+                            <p className="font-sans font-bold text-slate-800 text-xs md:text-sm truncate max-w-[140px] group-hover:text-slate-900 transition-colors">
                               {v.name}
                             </p>
-                            <p className="font-sans text-[0.6rem] text-zinc-500 uppercase tracking-widest font-bold">
+                            <p className="font-sans text-[0.6rem] text-slate-500 uppercase tracking-widest font-bold">
                               Top {v.pos} • {v.tipo}
                             </p>
                           </div>
                         </div>
-                        <div className="relative z-10 bg-blue-500/10 px-2.5 py-1 rounded-lg border border-blue-500/20">
-                          <span className="font-mono text-xs text-blue-400 font-black">
+                        <div className="relative z-10 bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-200">
+                          <span className="font-mono text-xs text-blue-600 font-black">
                             {v.conv} <span className="text-[10px]">cot.</span>
                           </span>
                         </div>
                       </div>
                     ))
                   ) : (
-                    <div className="text-center text-xs text-zinc-500 py-8">Nenhum veículo cotado.</div>
+                    <div className="text-center text-xs text-slate-500 py-8">Nenhum veículo cotado.</div>
                   )}
                 </div>
               </motion.div>
@@ -1180,11 +1180,11 @@ const Dashboard = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.8 }}
                 className="glass-card p-6 md:p-8 flex flex-col justify-between relative overflow-hidden"
-                style={{ background: `linear-gradient(135deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0) 100%)` }}
+                style={{ background: `linear-gradient(135deg, rgba(15,23,42,0.04) 0%, rgba(255,255,255,0) 100%)` }}
               >
                 <div className="absolute inset-0 bg-gradient-to-b from-violet-500/5 via-transparent to-transparent pointer-events-none" />
                 <div className="relative z-10">
-                  <h3 className="premium-label mb-6 text-slate-400">Planos Convertidos</h3>
+                  <h3 className="premium-label mb-6 text-slate-600">Planos Convertidos</h3>
                   <div className="space-y-6">
                     {plansDist.length > 0 ? (
                       plansDist.map((plan) => (
@@ -1193,9 +1193,9 @@ const Dashboard = () => {
                             <span className={`font-sans text-[0.7rem] font-bold ${plan.textColor} uppercase tracking-widest`}>
                               {plan.name}
                             </span>
-                            <span className="font-mono text-sm text-white font-bold">{plan.pct}%</span>
+                            <span className="font-mono text-sm text-slate-900 font-bold">{plan.pct}%</span>
                           </div>
-                          <div className="w-full h-2.5 bg-black/60 rounded-full overflow-hidden border border-white/5 shadow-inner">
+                          <div className="w-full h-2.5 bg-slate-100/90 rounded-full overflow-hidden border border-slate-200 shadow-inner">
                             <div
                               className={`h-full rounded-full ${plan.color} relative overflow-hidden`}
                               style={{ width: `${plan.pct}%` }}
@@ -1206,13 +1206,13 @@ const Dashboard = () => {
                         </div>
                       ))
                     ) : (
-                      <div className="text-center text-xs text-zinc-500 py-8">Nenhuma conversão registrada ainda.</div>
+                      <div className="text-center text-xs text-slate-500 py-8">Nenhuma conversão registrada ainda.</div>
                     )}
                   </div>
                 </div>
                 {plansDist.length > 0 && (
-                  <div className="mt-8 p-3 rounded-xl bg-blue-500/5 border border-blue-500/10">
-                    <p className="font-sans text-[0.65rem] text-slate-400 leading-relaxed text-center italic">
+                  <div className="mt-8 p-3 rounded-xl bg-blue-50 border border-blue-500/10">
+                    <p className="font-sans text-[0.65rem] text-slate-600 leading-relaxed text-center italic">
                       O plano "{plansDist[0].name}" lidera com {plansDist[0].pct}% das conversões.
                     </p>
                   </div>
@@ -1225,15 +1225,15 @@ const Dashboard = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.9 }}
                 className="glass-card p-6 md:p-8 relative overflow-hidden"
-                style={{ background: `linear-gradient(135deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0) 100%)` }}
+                style={{ background: `linear-gradient(135deg, rgba(15,23,42,0.04) 0%, rgba(255,255,255,0) 100%)` }}
               >
                 <div className="absolute inset-0 bg-gradient-to-tl from-blue-500/5 via-transparent to-transparent pointer-events-none" />
-                <h3 className="premium-label mb-6 relative z-10 text-slate-400">Segmentação Geral</h3>
+                <h3 className="premium-label mb-6 relative z-10 text-slate-600">Segmentação Geral</h3>
                 <div className="flex flex-col space-y-4 relative z-10">
                   {segments.map(({ id, Icon, name, pct, avg, color }) => (
                     <div
                       key={id}
-                      className="flex items-center space-x-4 p-3.5 rounded-2xl hover:bg-white/[0.03] transition-all border border-transparent hover:border-white/5"
+                      className="flex items-center space-x-4 p-3.5 rounded-2xl hover:bg-slate-100/80 transition-all border border-transparent hover:border-slate-200"
                     >
                       <div
                         className={`w-11 h-11 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform ${
@@ -1244,12 +1244,12 @@ const Dashboard = () => {
                       </div>
                       <div className="flex-1">
                         <div className="flex justify-between items-center mb-1">
-                          <span className="font-sans text-xs font-bold text-slate-200 uppercase tracking-wide">
+                          <span className="font-sans text-xs font-bold text-slate-800 uppercase tracking-wide">
                             {name}
                           </span>
-                          <span className="font-mono text-sm text-white font-bold">{pct}</span>
+                          <span className="font-mono text-sm text-slate-900 font-bold">{pct}</span>
                         </div>
-                        <p className="text-[10px] text-zinc-500">
+                        <p className="text-[10px] text-slate-500">
                           FIPE média: {formatCurrency(avg)}
                         </p>
                       </div>

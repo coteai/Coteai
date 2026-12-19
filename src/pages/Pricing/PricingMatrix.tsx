@@ -373,29 +373,29 @@ const PricingPage = () => {
     <div className="space-y-8 relative">
       <div>
         <h1 className="premium-title text-3xl md:text-4xl uppercase tracking-tighter mb-2">Tabela de Precificação</h1>
-        <p className="text-slate-400">Gerencie valores cruzando o Plano e o Valor do Veículo.</p>
+        <p className="text-slate-600">Gerencie valores cruzando o Plano e o Valor do Veículo.</p>
       </div>
 
       {/* Tabs Navigation */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-white/10 pb-4 gap-4">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-200 pb-4 gap-4">
         <div className="flex space-x-2">
           <button 
             onClick={() => setActiveTab('import')}
-            className={`flex items-center space-x-2 px-6 py-3 rounded-xl transition-all duration-300 ${activeTab === 'import' ? 'bg-white/10/20 text-zinc-300 border border-white/10/50' : 'bg-transparent text-zinc-500 hover:text-white'}`}
+            className={`flex items-center space-x-2 px-6 py-3 rounded-xl transition-all duration-300 ${activeTab === 'import' ? 'bg-slate-100/20 text-slate-700 border border-slate-200/50' : 'bg-transparent text-slate-500 hover:text-slate-900'}`}
           >
             <UploadCloud size={20} />
             <span className="font-bold">Importação Mágica</span>
           </button>
           <button 
             onClick={() => setActiveTab('matrix')}
-            className={`flex items-center space-x-2 px-6 py-3 rounded-xl transition-all duration-300 ${activeTab === 'matrix' ? 'bg-white/10/20 text-zinc-400 border border-white/10/50' : 'bg-transparent text-zinc-500 hover:text-white'}`}
+            className={`flex items-center space-x-2 px-6 py-3 rounded-xl transition-all duration-300 ${activeTab === 'matrix' ? 'bg-slate-100/20 text-slate-600 border border-slate-200/50' : 'bg-transparent text-slate-500 hover:text-slate-900'}`}
           >
             <Settings2 size={20} />
             <span className="font-bold">Matriz Detalhada</span>
           </button>
           <button 
             onClick={() => setActiveTab('plans')}
-            className={`flex items-center space-x-2 px-6 py-3 rounded-xl transition-all duration-300 ${activeTab === 'plans' ? 'bg-white/10/20 text-zinc-300 border border-white/10/50' : 'bg-transparent text-zinc-500 hover:text-white'}`}
+            className={`flex items-center space-x-2 px-6 py-3 rounded-xl transition-all duration-300 ${activeTab === 'plans' ? 'bg-slate-100/20 text-slate-700 border border-slate-200/50' : 'bg-transparent text-slate-500 hover:text-slate-900'}`}
           >
             <ShieldCheck size={20} />
             <span className="font-bold">Planos</span>
@@ -408,25 +408,25 @@ const PricingPage = () => {
             <div className="relative" ref={groupDropdownRef}>
               <button
                 onClick={() => setGroupDropdownOpen(v => !v)}
-                className="flex items-center space-x-2 px-4 py-2.5 bg-black/40 border border-white/10 rounded-xl text-white font-bold hover:bg-white/5 transition-all"
+                className="flex items-center space-x-2 px-4 py-2.5 bg-slate-100/90 border border-slate-200 rounded-xl text-slate-900 font-bold hover:bg-slate-100 transition-all"
               >
                 {vehicleGroups.find(g => g.id === activeGroupId)?.base_type === 'moto'
-                  ? <Bike size={16} className="text-zinc-300" />
+                  ? <Bike size={16} className="text-slate-700" />
                   : vehicleGroups.find(g => g.id === activeGroupId)?.base_type === 'caminhao'
-                  ? <Truck size={16} className="text-zinc-300" />
-                  : <Car size={16} className="text-zinc-300" />}
+                  ? <Truck size={16} className="text-slate-700" />
+                  : <Car size={16} className="text-slate-700" />}
                 <span>{vehicleGroups.find(g => g.id === activeGroupId)?.nome || 'Grupo...'}</span>
-                <ChevronDown size={14} className={`text-zinc-500 transition-transform ${groupDropdownOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown size={14} className={`text-slate-500 transition-transform ${groupDropdownOpen ? 'rotate-180' : ''}`} />
               </button>
 
               {groupDropdownOpen && (
-                <div className="absolute right-0 top-full mt-2 w-56 bg-zinc-900 border border-white/10 rounded-xl shadow-xl overflow-hidden z-50">
+                <div className="absolute right-0 top-full mt-2 w-56 bg-slate-100 border border-slate-200 rounded-xl shadow-xl overflow-hidden z-50">
                   {vehicleGroups.map(g => (
                     <button
                       key={g.id}
                       onClick={() => { setActiveGroupId(g.id); setGroupDropdownOpen(false); }}
-                      className={`w-full text-left px-4 py-3 flex items-center space-x-3 hover:bg-white/5 transition-colors border-l-2 ${
-                        activeGroupId === g.id ? 'bg-white/10 text-white font-bold border-white/30' : 'text-zinc-300 border-transparent'
+                      className={`w-full text-left px-4 py-3 flex items-center space-x-3 hover:bg-slate-100 transition-colors border-l-2 ${
+                        activeGroupId === g.id ? 'bg-slate-100 text-slate-900 font-bold border-slate-300' : 'text-slate-700 border-transparent'
                       }`}
                     >
                       {g.base_type === 'moto' ? <Bike size={16} /> : g.base_type === 'caminhao' ? <Truck size={16} /> : <Car size={16} />}
@@ -438,7 +438,7 @@ const PricingPage = () => {
             </div>
           )}
           
-          <button onClick={() => setIsGroupModalOpen(true)} className="flex items-center justify-center p-2.5 rounded-xl bg-white/5 text-zinc-400 hover:bg-white/10 hover:text-white transition-all border border-white/5 shadow-inner" title="Criar Novo Grupo Tarifário">
+          <button onClick={() => setIsGroupModalOpen(true)} className="flex items-center justify-center p-2.5 rounded-xl bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all border border-slate-200 shadow-inner" title="Criar Novo Grupo Tarifário">
             <FolderPlus size={20} />
           </button>
           {activeGroupId && (
@@ -447,14 +447,14 @@ const PricingPage = () => {
                 const g = vehicleGroups.find(g => g.id === activeGroupId);
                 if (g) setEditGroupState({ id: g.id, nome: g.nome, base_type: g.base_type, pricing_mode: g.pricing_mode || 'plans' });
               }}
-              className="flex items-center justify-center p-2.5 rounded-xl bg-white/5 text-zinc-400 hover:bg-white/10 hover:text-white transition-all border border-white/5 shadow-inner"
+              className="flex items-center justify-center p-2.5 rounded-xl bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all border border-slate-200 shadow-inner"
               title="Editar Grupo Atual"
             >
               <Edit3 size={20} />
             </button>
           )}
           {activeGroupId && (
-            <button onClick={() => handleDeleteGroup(activeGroupId)} className="flex items-center justify-center p-2.5 rounded-xl bg-white/5 text-red-400 hover:bg-red-500/20 hover:text-red-300 transition-all border border-white/5 shadow-inner" title="Excluir Grupo Atual">
+            <button onClick={() => handleDeleteGroup(activeGroupId)} className="flex items-center justify-center p-2.5 rounded-xl bg-slate-50 text-red-600 hover:bg-red-50 hover:text-red-700 transition-all border border-slate-200 shadow-inner" title="Excluir Grupo Atual">
               <Trash2 size={20} />
             </button>
           )}
@@ -467,7 +467,7 @@ const PricingPage = () => {
           
           {/* Error */}
           {builderError && (
-            <div className="flex items-center space-x-3 bg-red-500/10 border border-red-500/30 text-red-400 rounded-2xl px-5 py-4 font-medium">
+            <div className="flex items-center space-x-3 bg-red-50 border border-red-200 text-red-600 rounded-2xl px-5 py-4 font-medium">
               <AlertCircle size={20} className="shrink-0" />
               <span>{builderError}</span>
             </div>
@@ -478,19 +478,19 @@ const PricingPage = () => {
             <div className="w-full glass-card rounded-2xl p-12 flex flex-col items-center justify-center">
               {uploadProgress < 100 ? (
                 <>
-                  <Loader2 size={48} className="text-zinc-300 animate-spin mb-4" />
-                  <h3 className="text-lg font-bold text-white mb-4">Salvando no banco de dados...</h3>
-                  <div className="w-64 h-2 bg-black/50 rounded-full overflow-hidden border border-white/10">
+                  <Loader2 size={48} className="text-slate-700 animate-spin mb-4" />
+                  <h3 className="text-lg font-bold text-slate-900 mb-4">Salvando no banco de dados...</h3>
+                  <div className="w-64 h-2 bg-slate-100/90 rounded-full overflow-hidden border border-slate-200">
                     <div className="h-full bg-gradient-to-r from-white to-zinc-400 transition-all duration-300" style={{ width: `${uploadProgress}%` }}></div>
                   </div>
                 </>
               ) : (
                 <motion.div initial={{ scale: 0.5 }} animate={{ scale: 1 }} className="flex flex-col items-center">
-                  <div className="w-20 h-20 bg-white/10/20 rounded-full flex items-center justify-center mb-4">
-                    <CheckCircle size={40} className="text-zinc-300" />
+                  <div className="w-20 h-20 bg-slate-100/20 rounded-full flex items-center justify-center mb-4">
+                    <CheckCircle size={40} className="text-slate-700" />
                   </div>
-                  <h3 className="text-2xl font-black text-white">Tabela Salva!</h3>
-                  <p className="text-zinc-400 flex items-center mt-2 font-medium">Redirecionando <ArrowRight size={16} className="ml-2 animate-pulse" /></p>
+                  <h3 className="text-2xl font-black text-slate-900">Tabela Salva!</h3>
+                  <p className="text-slate-600 flex items-center mt-2 font-medium">Redirecionando <ArrowRight size={16} className="ml-2 animate-pulse" /></p>
                 </motion.div>
               )}
             </div>
@@ -503,8 +503,8 @@ const PricingPage = () => {
                 {/* Plans */}
                 <div className="glass-card p-5 rounded-2xl col-span-1 space-y-3">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-sm font-black text-white uppercase tracking-widest">Planos</h3>
-                    <button onClick={addPlan} className="flex items-center space-x-1 text-xs text-zinc-300 font-bold hover:text-cyan-300 bg-cyan-400/10 px-2 py-1 rounded-lg transition-all">
+                    <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest">Planos</h3>
+                    <button onClick={addPlan} className="flex items-center space-x-1 text-xs text-slate-700 font-bold hover:text-cyan-700 bg-cyan-400/10 px-2 py-1 rounded-lg transition-all">
                       <Plus size={12} /> <span>Adicionar</span>
                     </button>
                   </div>
@@ -514,24 +514,24 @@ const PricingPage = () => {
                         <input
                           value={plan.name}
                           onChange={(e) => updatePlanName(idx, e.target.value)}
-                          className="flex-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white text-sm font-bold focus:outline-none focus:border-white/30/50 transition-all"
+                          className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 text-sm font-bold focus:outline-none focus:border-slate-300/50 transition-all"
                           placeholder={`Plano ${idx + 1}`}
                         />
                         {builderPlans.length > 1 && (
-                          <button onClick={() => removePlan(idx)} className="text-zinc-600 hover:text-red-400 transition-colors p-1">
+                          <button onClick={() => removePlan(idx)} className="text-slate-400 hover:text-red-600 transition-colors p-1">
                             <Trash2 size={14} />
                           </button>
                         )}
                       </div>
                       <div className="flex items-center space-x-2 pl-1">
-                        <span className="text-zinc-600 text-[10px] font-bold uppercase tracking-widest whitespace-nowrap">Franquia %</span>
+                        <span className="text-slate-400 text-[10px] font-bold uppercase tracking-widest whitespace-nowrap">Franquia %</span>
                         <input
                           type="text"
                           inputMode="decimal"
                           value={plan.franchise}
                           onChange={(e) => updatePlanFranchise(idx, e.target.value)}
                           placeholder="Ex: 4"
-                          className="w-20 bg-black/40 border border-white/10 rounded-lg px-2 py-1 text-rose-300 text-xs font-mono font-bold focus:outline-none focus:border-rose-400/40 transition-all text-center"
+                          className="w-20 bg-slate-100/90 border border-slate-200 rounded-lg px-2 py-1 text-rose-700 text-xs font-mono font-bold focus:outline-none focus:border-rose-400/40 transition-all text-center"
                         />
                       </div>
                     </div>
@@ -541,17 +541,17 @@ const PricingPage = () => {
                 {/* FIPE Segments Config */}
                 <div className="glass-card p-5 rounded-2xl col-span-2 space-y-4">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-sm font-black text-white uppercase tracking-widest">Faixas FIPE</h3>
-                    <button onClick={addSegment} className="flex items-center space-x-1 text-xs text-zinc-400 font-bold hover:text-indigo-300 bg-indigo-400/10 px-2 py-1 rounded-lg transition-all">
+                    <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest">Faixas FIPE</h3>
+                    <button onClick={addSegment} className="flex items-center space-x-1 text-xs text-slate-600 font-bold hover:text-indigo-700 bg-indigo-400/10 px-2 py-1 rounded-lg transition-all">
                       <Plus size={12} /> <span>+ Segmento</span>
                     </button>
                   </div>
                   
                   <div className="space-y-2">
                     <div className="grid grid-cols-3 gap-2">
-                      <span className="text-xs text-zinc-600 font-bold uppercase tracking-widest text-center">De (R$)</span>
-                      <span className="text-xs text-zinc-600 font-bold uppercase tracking-widest text-center">Até (R$)</span>
-                      <span className="text-xs text-zinc-600 font-bold uppercase tracking-widest text-center">Intervalo (R$)</span>
+                      <span className="text-xs text-slate-400 font-bold uppercase tracking-widest text-center">De (R$)</span>
+                      <span className="text-xs text-slate-400 font-bold uppercase tracking-widest text-center">Até (R$)</span>
+                      <span className="text-xs text-slate-400 font-bold uppercase tracking-widest text-center">Intervalo (R$)</span>
                     </div>
                     {builderSegments.map((seg, idx) => (
                       <div key={idx} className="flex items-center gap-2 group">
@@ -559,21 +559,21 @@ const PricingPage = () => {
                           <input
                             type="number" value={seg.min}
                             onChange={(e) => updateSegment(idx, 'min', e.target.value)}
-                            className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white text-sm font-bold focus:outline-none focus:border-white/10/50 transition-all text-center"
+                            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 text-sm font-bold focus:outline-none focus:border-slate-200/50 transition-all text-center"
                           />
                           <input
                             type="number" value={seg.max}
                             onChange={(e) => updateSegment(idx, 'max', e.target.value)}
-                            className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white text-sm font-bold focus:outline-none focus:border-white/10/50 transition-all text-center"
+                            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 text-sm font-bold focus:outline-none focus:border-slate-200/50 transition-all text-center"
                           />
                           <input
                             type="number" value={seg.step}
                             onChange={(e) => updateSegment(idx, 'step', e.target.value)}
-                            className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white text-sm font-bold focus:outline-none focus:border-white/10/50 transition-all text-center"
+                            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 text-sm font-bold focus:outline-none focus:border-slate-200/50 transition-all text-center"
                           />
                         </div>
                         {builderSegments.length > 1 && (
-                          <button onClick={() => removeSegment(idx)} className="text-zinc-700 hover:text-red-400 transition-colors opacity-0 group-hover:opacity-100 p-1 shrink-0">
+                          <button onClick={() => removeSegment(idx)} className="text-slate-400 hover:text-red-600 transition-colors opacity-0 group-hover:opacity-100 p-1 shrink-0">
                             <Trash2 size={14} />
                           </button>
                         )}
@@ -581,10 +581,10 @@ const PricingPage = () => {
                     ))}
                   </div>
                   
-                  <p className="text-xs text-zinc-600 font-medium pt-1 border-t border-white/5">
-                    → Gerará <span className="text-zinc-300 font-bold">{getBuilderRows().length}</span> faixas no total
+                  <p className="text-xs text-slate-400 font-medium pt-1 border-t border-slate-200">
+                    → Gerará <span className="text-slate-700 font-bold">{getBuilderRows().length}</span> faixas no total
                     {getBuilderRows().length > 0 && (
-                      <span className="text-zinc-500"> · cobrindo até <span className="text-zinc-400 font-bold">{formatCurrency(Math.max(...getBuilderRows().map(r => r.fipe_max)))}</span></span>
+                      <span className="text-slate-500"> · cobrindo até <span className="text-slate-600 font-bold">{formatCurrency(Math.max(...getBuilderRows().map(r => r.fipe_max)))}</span></span>
                     )}
                   </p>
                 </div>
@@ -595,11 +595,11 @@ const PricingPage = () => {
                 <table className="w-full text-left border-collapse text-sm">
                   <thead>
                     <tr>
-                      <th className="p-3 border-b border-r border-white/5 bg-white/5 text-zinc-500 uppercase tracking-widest text-xs font-black whitespace-nowrap min-w-[200px]">
+                      <th className="p-3 border-b border-r border-slate-200 bg-slate-50 text-slate-500 uppercase tracking-widest text-xs font-black whitespace-nowrap min-w-[200px]">
                         Faixa FIPE
                       </th>
                       {builderPlans.map((plan, pIdx) => (
-                        <th key={pIdx} className="p-3 border-b border-white/5 text-center text-cyan-300 font-bold uppercase tracking-wider text-xs min-w-[150px]">
+                        <th key={pIdx} className="p-3 border-b border-slate-200 text-center text-cyan-700 font-bold uppercase tracking-wider text-xs min-w-[150px]">
                           {plan.name}
                         </th>
                       ))}
@@ -607,15 +607,15 @@ const PricingPage = () => {
                   </thead>
                   <tbody>
                     {getBuilderRows().map((row, rIdx) => (
-                      <tr key={rIdx} className="hover:bg-white/[0.02] transition-colors">
-                        <td className="p-3 border-b border-r border-white/5 text-white font-semibold whitespace-nowrap text-sm">
+                      <tr key={rIdx} className="hover:bg-slate-100/80 transition-colors">
+                        <td className="p-3 border-b border-r border-slate-200 text-slate-900 font-semibold whitespace-nowrap text-sm">
                           {row.label}
                         </td>
                         {builderPlans.map((_, pIdx) => {
                           const val = builderPrices[`${rIdx}_${pIdx}`] ?? '';
                           const isFilled = val !== '' && !isNaN(parseFloat(String(val).replace(',', '.')));
                           return (
-                            <td key={pIdx} className="p-2 border-b border-white/5">
+                            <td key={pIdx} className="p-2 border-b border-slate-200">
                               <input
                                 type="text"
                                 inputMode="decimal"
@@ -624,8 +624,8 @@ const PricingPage = () => {
                                 placeholder="0,00"
                                 className={`w-full text-center bg-transparent border rounded-xl px-3 py-2 font-mono font-bold text-sm focus:outline-none transition-all
                                   ${isFilled 
-                                    ? 'text-zinc-300 border-white/10/20 focus:border-emerald-400/50' 
-                                    : 'text-zinc-500 border-white/10 focus:border-white/30/40 focus:text-white'
+                                    ? 'text-slate-700 border-slate-200/20 focus:border-emerald-400/50' 
+                                    : 'text-slate-500 border-slate-200 focus:border-slate-300/40 focus:text-slate-900'
                                   }`}
                               />
                             </td>
@@ -641,7 +641,7 @@ const PricingPage = () => {
               <div className="flex items-center justify-between gap-4">
                 <button
                   onClick={resetBuilder}
-                  className="flex items-center space-x-2 text-sm text-zinc-500 hover:text-white font-bold px-5 py-3 bg-white/5 rounded-xl border border-white/10 transition-all"
+                  className="flex items-center space-x-2 text-sm text-slate-500 hover:text-slate-900 font-bold px-5 py-3 bg-slate-50 rounded-xl border border-slate-200 transition-all"
                 >
                   <RefreshCw size={16} />
                   <span>Resetar</span>
@@ -681,7 +681,7 @@ const PricingPage = () => {
       {activeTab === 'matrix' && (
         <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-4">
           <div className="flex justify-end mb-4">
-            <span className="flex items-center text-zinc-300 bg-emerald-400/10 px-4 py-2 rounded-xl text-sm font-bold border border-emerald-400/20">
+            <span className="flex items-center text-slate-700 bg-emerald-400/10 px-4 py-2 rounded-xl text-sm font-bold border border-emerald-400/20">
               <CheckCircle size={16} className="mr-2" /> Preços lidos da tabela
             </span>
           </div>
@@ -689,12 +689,12 @@ const PricingPage = () => {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr>
-                  <th className="p-4 border-b border-r border-white/5 bg-white/5 rounded-tl-xl w-48 font-black text-zinc-500 uppercase tracking-widest text-xs">
+                  <th className="p-4 border-b border-r border-slate-200 bg-slate-50 rounded-tl-xl w-48 font-black text-slate-500 uppercase tracking-widest text-xs">
                     Categoria \ Plano
                   </th>
                   {plans.map(plan => (
-                    <th key={plan.id} className="p-4 border-b border-white/5 text-center w-64">
-                      <div className="inline-block px-4 py-1.5 rounded-lg bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border border-white/10/30 text-cyan-300 font-bold uppercase tracking-wider text-sm">
+                    <th key={plan.id} className="p-4 border-b border-slate-200 text-center w-64">
+                      <div className="inline-block px-4 py-1.5 rounded-lg bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border border-slate-200/30 text-cyan-700 font-bold uppercase tracking-wider text-sm">
                         {plan.nome}
                       </div>
                     </th>
@@ -704,30 +704,30 @@ const PricingPage = () => {
               <tbody>
                 {categories.length === 0 ? (
                   <tr>
-                    <td colSpan={plans.length + 1} className="p-12 text-center text-zinc-500 font-medium">
+                    <td colSpan={plans.length + 1} className="p-12 text-center text-slate-500 font-medium">
                       Nenhuma planilha importada. Puxe uma tabela FIPE na aba lado primeiro.
                     </td>
                   </tr>
                 ) : (
                   categories.map((cat, rowIndex) => (
                     <tr key={cat.id} className="group transition-colors">
-                      <td className="p-4 py-6 border-b border-r border-white/5 bg-white/[0.02] font-bold text-white whitespace-nowrap">
+                      <td className="p-4 py-6 border-b border-r border-slate-200 bg-slate-50/80 font-bold text-slate-900 whitespace-nowrap">
                         {cat.nome}
                       </td>
                       {plans.map(plan => {
                         const cellData = data[cat.id]?.[plan.id];
                         return (
-                          <td key={plan.id} className="p-4 border-b border-white/5 items-center relative h-full">
+                          <td key={plan.id} className="p-4 border-b border-slate-200 items-center relative h-full">
                             <div 
                               onClick={() => openEditor(cat.id, plan.id)}
-                              className="mx-auto w-48 glass-card cursor-pointer group-hover:border-white/10/50 transition-all p-4 flex flex-col items-center gap-1 hover:-translate-y-1 relative"
+                              className="mx-auto w-48 glass-card cursor-pointer group-hover:border-slate-200/50 transition-all p-4 flex flex-col items-center gap-1 hover:-translate-y-1 relative"
                             >
                               <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                                <Settings2 size={16} className="text-zinc-300" />
+                                <Settings2 size={16} className="text-slate-700" />
                               </div>
-                              <span className="text-2xl font-black text-white">{formatCurrency(cellData?.price)}<span className="text-sm font-normal text-zinc-500">/mês</span></span>
-                              <div className="flex space-x-3 text-xs font-semibold mt-2 px-3 py-1 bg-black/40 rounded-md border border-white/10">
-                                <span className="text-rose-400">Fran: {cellData?.franchise}%</span>
+                              <span className="text-2xl font-black text-slate-900">{formatCurrency(cellData?.price)}<span className="text-sm font-normal text-slate-500">/mês</span></span>
+                              <div className="flex space-x-3 text-xs font-semibold mt-2 px-3 py-1 bg-slate-100/90 rounded-md border border-slate-200">
+                                <span className="text-rose-600">Fran: {cellData?.franchise}%</span>
                               </div>
                             </div>
                           </td>
@@ -749,61 +749,61 @@ const PricingPage = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-white backdrop-blur-sm"
           >
             <motion.div 
               initial={{ scale: 0.9, y: 20 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.9, y: 20 }}
-              className="bg-zinc-900 border border-white/10 shadow-[0_0_50px_rgba(34,211,238,0.15)] rounded-2xl w-full max-w-md overflow-hidden relative"
+              className="bg-slate-100 border border-slate-200 shadow-[0_0_50px_rgba(34,211,238,0.15)] rounded-2xl w-full max-w-md overflow-hidden relative"
             >
               <div className="absolute top-0 w-full h-1 bg-gradient-to-r from-white to-zinc-400"></div>
               
-              <div className="p-6 border-b border-white/10 flex justify-between items-center">
+              <div className="p-6 border-b border-slate-200 flex justify-between items-center">
                 <div>
-                  <h3 className="text-lg font-bold text-white">Editar Precificação</h3>
-                  <p className="text-sm text-zinc-300 font-medium mt-1">
+                  <h3 className="text-lg font-bold text-slate-900">Editar Precificação</h3>
+                  <p className="text-sm text-slate-700 font-medium mt-1">
                     {categories.find(c => c.id === editing.catId)?.nome} + plano {plans.find(p => p.id === editing.planId)?.nome}
                   </p>
                 </div>
-                <button onClick={() => setEditing(null)} className="p-2 text-zinc-400 hover:text-white bg-white/5 rounded-full hover:bg-red-500/20 transition-all">
+                <button onClick={() => setEditing(null)} className="p-2 text-slate-600 hover:text-slate-900 bg-slate-50 rounded-full hover:bg-red-50 transition-all">
                   <X size={20} />
                 </button>
               </div>
 
               <div className="p-6 space-y-4">
                 <div>
-                  <label className="block text-xs font-bold text-zinc-500 uppercase tracking-widest mb-2">Mensalidade (R$)</label>
+                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Mensalidade (R$)</label>
                   <input 
                     type="number"
                     value={editing.price}
                     onChange={(e) => setEditing({...editing, price: e.target.value})}
-                    className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/30 transition-colors font-mono"
+                    className="w-full bg-slate-100/90 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 focus:outline-none focus:border-slate-300 transition-colors font-mono"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-zinc-500 uppercase tracking-widest mb-2">Franquia (%)</label>
+                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Franquia (%)</label>
                     <input 
                       type="number"
                       value={editing.franchise}
                       onChange={(e) => setEditing({...editing, franchise: e.target.value})}
-                      className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/30 transition-colors font-mono"
+                      className="w-full bg-slate-100/90 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 focus:outline-none focus:border-slate-300 transition-colors font-mono"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-zinc-500 uppercase tracking-widest mb-2">Cobertura Máx.</label>
+                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Cobertura Máx.</label>
                     <input 
                       type="number"
                       value={editing.max_coverage}
                       onChange={(e) => setEditing({...editing, max_coverage: e.target.value})}
-                      className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/30 transition-colors font-mono"
+                      className="w-full bg-slate-100/90 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 focus:outline-none focus:border-slate-300 transition-colors font-mono"
                     />
                   </div>
                 </div>
               </div>
 
-              <div className="p-6 border-t border-white/10 bg-black/20 flex justify-end">
+              <div className="p-6 border-t border-slate-200 bg-slate-50 flex justify-end">
                 <button onClick={handleSave} className="premium-button flex items-center space-x-2 w-full">
                   <Save size={20} />
                   <span>Salvar Regra</span>
@@ -816,28 +816,28 @@ const PricingPage = () => {
     {/* Modal para Novo Grupo */}
       <AnimatePresence>
         {isGroupModalOpen && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-            <motion.div initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, y: 20 }} className="bg-zinc-900 border border-white/10 shadow-[0_0_50px_rgba(34,211,238,0.15)] rounded-2xl w-full max-w-sm overflow-hidden relative">
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-white backdrop-blur-sm">
+            <motion.div initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, y: 20 }} className="bg-slate-100 border border-slate-200 shadow-[0_0_50px_rgba(34,211,238,0.15)] rounded-2xl w-full max-w-sm overflow-hidden relative">
               <div className="absolute top-0 w-full h-1 bg-gradient-to-r from-emerald-400 to-cyan-500"></div>
               
-              <div className="p-6 border-b border-white/10 flex justify-between items-center">
-                <h3 className="text-lg font-bold text-white">Criar Novo Grupo</h3>
-                <button onClick={() => setIsGroupModalOpen(false)} className="p-2 text-zinc-400 hover:text-white bg-white/5 rounded-full hover:bg-red-500/20 transition-all">
+              <div className="p-6 border-b border-slate-200 flex justify-between items-center">
+                <h3 className="text-lg font-bold text-slate-900">Criar Novo Grupo</h3>
+                <button onClick={() => setIsGroupModalOpen(false)} className="p-2 text-slate-600 hover:text-slate-900 bg-slate-50 rounded-full hover:bg-red-50 transition-all">
                   <X size={20} />
                 </button>
               </div>
 
               <div className="p-6 space-y-5">
                 <div>
-                  <label className="block text-xs font-bold text-zinc-500 uppercase tracking-widest mb-2">Nome do Grupo</label>
-                  <input type="text" value={newGroupState.nome} onChange={e => setNewGroupState({...newGroupState, nome: e.target.value})} placeholder="Ex: Carros SUV, Uber..." className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/30 transition-colors" />
+                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Nome do Grupo</label>
+                  <input type="text" value={newGroupState.nome} onChange={e => setNewGroupState({...newGroupState, nome: e.target.value})} placeholder="Ex: Carros SUV, Uber..." className="w-full bg-slate-100/90 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 focus:outline-none focus:border-slate-300 transition-colors" />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-zinc-500 uppercase tracking-widest mb-2">Modo de Precificação</label>
+                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Modo de Precificação</label>
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       onClick={() => setNewGroupState({...newGroupState, pricing_mode: 'plans'})}
-                      className={`flex flex-col items-center justify-center py-3 px-2 rounded-xl border transition-all text-left gap-1 ${newGroupState.pricing_mode === 'plans' ? 'bg-cyan-500/10 border-cyan-500/40 text-cyan-300' : 'bg-white/5 border-white/10 text-zinc-400 hover:border-white/20'}`}
+                      className={`flex flex-col items-center justify-center py-3 px-2 rounded-xl border transition-all text-left gap-1 ${newGroupState.pricing_mode === 'plans' ? 'bg-cyan-50 border-cyan-200 text-cyan-700' : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-300'}`}
                     >
                       <ShieldCheck size={18} />
                       <span className="text-xs font-black uppercase tracking-wide">Por Planos</span>
@@ -845,7 +845,7 @@ const PricingPage = () => {
                     </button>
                     <button
                       onClick={() => setNewGroupState({...newGroupState, pricing_mode: 'fipe_tiers'})}
-                      className={`flex flex-col items-center justify-center py-3 px-2 rounded-xl border transition-all text-left gap-1 ${newGroupState.pricing_mode === 'fipe_tiers' ? 'bg-indigo-500/10 border-indigo-500/40 text-indigo-300' : 'bg-white/5 border-white/10 text-zinc-400 hover:border-white/20'}`}
+                      className={`flex flex-col items-center justify-center py-3 px-2 rounded-xl border transition-all text-left gap-1 ${newGroupState.pricing_mode === 'fipe_tiers' ? 'bg-indigo-50 border-indigo-200 text-indigo-700' : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-300'}`}
                     >
                       <Bike size={18} />
                       <span className="text-xs font-black uppercase tracking-wide">Por Faixa FIPE</span>
@@ -854,22 +854,22 @@ const PricingPage = () => {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-zinc-500 uppercase tracking-widest mb-2">Ícone / Base FIPE</label>
+                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Ícone / Base FIPE</label>
                   <div className="grid grid-cols-3 gap-2">
-                    <button onClick={() => setNewGroupState({...newGroupState, base_type: 'carro'})} className={`flex items-center justify-center py-2 rounded-lg border ${newGroupState.base_type === 'carro' ? 'bg-white/10/20 border-white/10/50 text-zinc-300' : 'bg-white/5 border-white/10 text-zinc-400'}`}>
+                    <button onClick={() => setNewGroupState({...newGroupState, base_type: 'carro'})} className={`flex items-center justify-center py-2 rounded-lg border ${newGroupState.base_type === 'carro' ? 'bg-slate-100/20 border-slate-200/50 text-slate-700' : 'bg-slate-50 border-slate-200 text-slate-600'}`}>
                       <Car size={20} />
                     </button>
-                    <button onClick={() => setNewGroupState({...newGroupState, base_type: 'moto'})} className={`flex items-center justify-center py-2 rounded-lg border ${newGroupState.base_type === 'moto' ? 'bg-white/10/20 border-white/10/50 text-zinc-300' : 'bg-white/5 border-white/10 text-zinc-400'}`}>
+                    <button onClick={() => setNewGroupState({...newGroupState, base_type: 'moto'})} className={`flex items-center justify-center py-2 rounded-lg border ${newGroupState.base_type === 'moto' ? 'bg-slate-100/20 border-slate-200/50 text-slate-700' : 'bg-slate-50 border-slate-200 text-slate-600'}`}>
                       <Bike size={20} />
                     </button>
-                    <button onClick={() => setNewGroupState({...newGroupState, base_type: 'caminhao'})} className={`flex items-center justify-center py-2 rounded-lg border ${newGroupState.base_type === 'caminhao' ? 'bg-white/10/20 border-white/10/50 text-zinc-300' : 'bg-white/5 border-white/10 text-zinc-400'}`}>
+                    <button onClick={() => setNewGroupState({...newGroupState, base_type: 'caminhao'})} className={`flex items-center justify-center py-2 rounded-lg border ${newGroupState.base_type === 'caminhao' ? 'bg-slate-100/20 border-slate-200/50 text-slate-700' : 'bg-slate-50 border-slate-200 text-slate-600'}`}>
                       <Truck size={20} />
                     </button>
                   </div>
                 </div>
               </div>
 
-              <div className="p-6 border-t border-white/10 bg-black/20">
+              <div className="p-6 border-t border-slate-200 bg-slate-50">
                 <button 
                   onClick={async () => {
                     try {
@@ -923,41 +923,41 @@ const PricingPage = () => {
       <AnimatePresence>
         {editGroupState && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-white backdrop-blur-sm"
             onClick={(e) => { if (e.target === e.currentTarget) setEditGroupState(null); }}
           >
             <motion.div initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, y: 20 }}
-              className="bg-zinc-950 border border-white/10 shadow-[0_0_60px_rgba(99,102,241,0.15)] rounded-2xl w-full max-w-md overflow-hidden relative"
+              className="bg-white border border-slate-200 shadow-[0_0_60px_rgba(99,102,241,0.15)] rounded-2xl w-full max-w-md overflow-hidden relative"
             >
               <div className="absolute top-0 w-full h-1 bg-gradient-to-r from-indigo-400 to-purple-500" />
 
-              <div className="p-6 border-b border-white/10 flex justify-between items-center">
+              <div className="p-6 border-b border-slate-200 flex justify-between items-center">
                 <div>
-                  <h3 className="text-lg font-black text-white flex items-center gap-2"><Edit3 size={18} /> Editar Grupo</h3>
-                  <p className="text-xs text-zinc-500 mt-0.5">Altere o nome, tipo ou modo de precificação.</p>
+                  <h3 className="text-lg font-black text-slate-900 flex items-center gap-2"><Edit3 size={18} /> Editar Grupo</h3>
+                  <p className="text-xs text-slate-500 mt-0.5">Altere o nome, tipo ou modo de precificação.</p>
                 </div>
-                <button onClick={() => setEditGroupState(null)} className="p-2 text-zinc-400 hover:text-white bg-white/5 rounded-full hover:bg-red-500/20 transition-all"><X size={18} /></button>
+                <button onClick={() => setEditGroupState(null)} className="p-2 text-slate-600 hover:text-slate-900 bg-slate-50 rounded-full hover:bg-red-50 transition-all"><X size={18} /></button>
               </div>
 
               <div className="p-6 space-y-5">
                 {/* Nome */}
                 <div>
-                  <label className="block text-xs font-black text-zinc-400 uppercase tracking-widest mb-2">Nome do Grupo</label>
+                  <label className="block text-xs font-black text-slate-600 uppercase tracking-widest mb-2">Nome do Grupo</label>
                   <input
                     value={editGroupState.nome}
                     onChange={e => setEditGroupState({ ...editGroupState, nome: e.target.value })}
-                    className="w-full bg-black/60 border border-white/10 rounded-xl px-4 py-3 text-white font-bold focus:outline-none focus:border-indigo-400 transition-colors"
+                    className="w-full bg-slate-100/90 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 font-bold focus:outline-none focus:border-indigo-400 transition-colors"
                   />
                 </div>
 
                 {/* Tipo de Veículo */}
                 <div>
-                  <label className="block text-xs font-black text-zinc-400 uppercase tracking-widest mb-2">Tipo de Veículo</label>
+                  <label className="block text-xs font-black text-slate-600 uppercase tracking-widest mb-2">Tipo de Veículo</label>
                   <div className="grid grid-cols-3 gap-2">
                     {(['carro','moto','caminhao'] as const).map(t => (
                       <button key={t} onClick={() => setEditGroupState({ ...editGroupState, base_type: t })}
                         className={`flex flex-col items-center py-3 rounded-xl border transition-all ${
-                          editGroupState.base_type === t ? 'bg-white/10 border-white/30 text-white' : 'bg-white/5 border-white/10 text-zinc-400 hover:border-white/20'
+                          editGroupState.base_type === t ? 'bg-slate-100 border-slate-300 text-slate-900' : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-300'
                         }`}
                       >
                         {t === 'carro' ? <Car size={18}/> : t === 'moto' ? <Bike size={18}/> : <Truck size={18}/>}
@@ -969,11 +969,11 @@ const PricingPage = () => {
 
                 {/* Modo de Precificação */}
                 <div>
-                  <label className="block text-xs font-black text-zinc-400 uppercase tracking-widest mb-2">Modo de Precificação</label>
+                  <label className="block text-xs font-black text-slate-600 uppercase tracking-widest mb-2">Modo de Precificação</label>
                   <div className="grid grid-cols-2 gap-3">
                     <button onClick={() => setEditGroupState({ ...editGroupState, pricing_mode: 'plans' })}
                       className={`flex flex-col items-center py-4 rounded-xl border transition-all gap-1 ${
-                        editGroupState.pricing_mode === 'plans' ? 'bg-white/10 border-white/30 text-white' : 'bg-white/5 border-white/10 text-zinc-400 hover:border-white/20'
+                        editGroupState.pricing_mode === 'plans' ? 'bg-slate-100 border-slate-300 text-slate-900' : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-300'
                       }`}
                     >
                       <ShieldCheck size={20}/>
@@ -982,7 +982,7 @@ const PricingPage = () => {
                     </button>
                     <button onClick={() => setEditGroupState({ ...editGroupState, pricing_mode: 'fipe_tiers' })}
                       className={`flex flex-col items-center py-4 rounded-xl border transition-all gap-1 ${
-                        editGroupState.pricing_mode === 'fipe_tiers' ? 'bg-indigo-500/10 border-indigo-500/40 text-indigo-300' : 'bg-white/5 border-white/10 text-zinc-400 hover:border-white/20'
+                        editGroupState.pricing_mode === 'fipe_tiers' ? 'bg-indigo-50 border-indigo-200 text-indigo-700' : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-300'
                       }`}
                     >
                       <Bike size={20}/>
@@ -991,9 +991,9 @@ const PricingPage = () => {
                     </button>
                   </div>
                   {editGroupState.pricing_mode === 'fipe_tiers' && (
-                    <div className="mt-3 flex items-start gap-2 bg-indigo-500/5 border border-indigo-500/20 rounded-xl px-4 py-3">
-                      <AlertCircle size={14} className="text-indigo-400 shrink-0 mt-0.5" />
-                      <p className="text-xs text-indigo-300">Neste modo, cada faixa FIPE terá seu próprio preço e benefícios. Configure em <strong>Benefícios por Faixa</strong> após salvar.</p>
+                    <div className="mt-3 flex items-start gap-2 bg-indigo-50 border border-indigo-200 rounded-xl px-4 py-3">
+                      <AlertCircle size={14} className="text-indigo-600 shrink-0 mt-0.5" />
+                      <p className="text-xs text-indigo-700">Neste modo, cada faixa FIPE terá seu próprio preço e benefícios. Configure em <strong>Benefícios por Faixa</strong> após salvar.</p>
                     </div>
                   )}
                 </div>

@@ -58,9 +58,9 @@ const AdminLogin = () => {
         <div className="absolute bottom-0 left-1/4 w-[400px] h-[300px] blur-[120px] rounded-full" style={{ backgroundColor: `${accentHex}0A` }} />
         {/* Grid pattern */}
         <div
-          className="absolute inset-0 opacity-[0.03]"
+          className="absolute inset-0 opacity-[0.45]"
           style={{
-            backgroundImage: `linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px)`,
+            backgroundImage: `linear-gradient(rgba(15,23,42,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,0.04) 1px, transparent 1px)`,
             backgroundSize: '50px 50px',
           }}
         />
@@ -73,19 +73,19 @@ const AdminLogin = () => {
         className="w-full max-w-md relative z-10"
       >
         {/* Card */}
-        <div className="bg-zinc-950/80 backdrop-blur-xl border border-white/10 rounded-3xl overflow-hidden shadow-[0_0_80px_rgba(0,0,0,0.6)]">
+        <div className="bg-white/95 backdrop-blur-xl border border-slate-200 rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(15,23,42,0.08)]">
           {/* Top accent line */}
-          <div className="h-px w-full" style={{ background: `linear-gradient(to right, transparent, ${accentHex}90, transparent)` }} />
+          <div className="h-1 w-full" style={{ background: `linear-gradient(to right, transparent, ${accentHex}, transparent)` }} />
 
           {/* Header */}
-          <div className="px-10 pt-12 pb-8 text-center border-b border-white/5">
+          <div className="px-10 pt-12 pb-8 text-center border-b border-slate-100">
             <div className="mb-8 flex justify-center">
               <Logo size="xl" />
             </div>
-            <h1 className="text-xl font-black text-white tracking-tight mb-1">
+            <h1 className="text-xl font-black text-slate-900 tracking-tight mb-1">
               Portal do Administrador
             </h1>
-            <p className="text-xs text-zinc-500 font-black uppercase tracking-widest mt-2">
+            <p className="text-xs text-slate-500 font-black uppercase tracking-widest mt-2">
               Gestão da Associação
             </p>
           </div>
@@ -97,7 +97,7 @@ const AdminLogin = () => {
               <motion.div
                 initial={{ opacity: 0, y: -8 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="flex items-center space-x-3 bg-red-500/10 border border-red-500/30 text-red-400 rounded-xl px-4 py-3 text-sm"
+                className="flex items-center space-x-3 bg-red-50 border border-red-200 text-red-700 rounded-xl px-4 py-3 text-sm"
               >
                 <AlertCircle size={16} className="shrink-0" />
                 <span className="font-medium">{error}</span>
@@ -106,11 +106,11 @@ const AdminLogin = () => {
 
             {/* Email */}
             <div>
-              <label className="block text-xs font-black text-zinc-500 uppercase tracking-widest mb-2">
+              <label className="block text-xs font-black text-slate-600 uppercase tracking-widest mb-2">
                 E-mail do Admin
               </label>
               <div className="relative">
-                <Mail size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-600" />
+                <Mail size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
                   id="admin-email"
                   type="email"
@@ -119,20 +119,20 @@ const AdminLogin = () => {
                   placeholder="admin@empresa.com"
                   required
                   autoComplete="username"
-                  className="w-full bg-black/50 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-white placeholder:text-zinc-700 focus:outline-none transition-all font-medium"
-                  onFocus={(e) => e.target.style.borderColor = `${accentHex}50`}
-                  onBlur={(e) => e.target.style.borderColor = 'rgba(255,255,255,0.1)'}
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-3 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white transition-all font-medium"
+                  onFocus={(e) => e.target.style.borderColor = accentHex}
+                  onBlur={(e) => e.target.style.borderColor = '#e2e8f0'}
                 />
               </div>
             </div>
 
             {/* Senha */}
             <div>
-              <label className="block text-xs font-black text-zinc-500 uppercase tracking-widest mb-2">
+              <label className="block text-xs font-black text-slate-600 uppercase tracking-widest mb-2">
                 Senha
               </label>
               <div className="relative">
-                <Lock size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-600" />
+                <Lock size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
                   id="admin-senha"
                   type={showPassword ? 'text' : 'password'}
@@ -141,14 +141,14 @@ const AdminLogin = () => {
                   placeholder="••••••••"
                   required
                   autoComplete="current-password"
-                  className="w-full bg-black/50 border border-white/10 rounded-xl pl-10 pr-12 py-3 text-white placeholder:text-zinc-700 focus:outline-none transition-all font-medium"
-                  onFocus={(e) => e.target.style.borderColor = `${accentHex}50`}
-                  onBlur={(e) => e.target.style.borderColor = 'rgba(255,255,255,0.1)'}
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-12 py-3 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white transition-all font-medium"
+                  onFocus={(e) => e.target.style.borderColor = accentHex}
+                  onBlur={(e) => e.target.style.borderColor = '#e2e8f0'}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-600 hover:text-zinc-300 transition-colors"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 transition-colors"
                 >
                   {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
@@ -160,10 +160,9 @@ const AdminLogin = () => {
               id="admin-login-btn"
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 font-black rounded-xl transition-all active:scale-[0.98] flex items-center justify-center space-x-2 mt-2 text-sm uppercase tracking-wider text-black"
+              className="w-full py-3.5 font-black rounded-xl transition-all active:scale-[0.98] flex items-center justify-center space-x-2 mt-2 text-sm uppercase tracking-wider text-white shadow-md hover:brightness-110"
               style={{
                 backgroundColor: accentHex,
-                boxShadow: loading ? 'none' : `0 0 30px ${accentHex}60`,
                 opacity: loading ? 0.6 : 1,
               }}
             >
@@ -174,39 +173,39 @@ const AdminLogin = () => {
                 </>
               ) : (
                 <>
-                  <Shield size={16} className="fill-black" />
+                  <Shield size={16} className="fill-white" />
                   <span>Acessar Painel</span>
                 </>
               )}
             </button>
 
-            <p className="text-center text-xs text-zinc-700 pt-2 pb-4">
+            <p className="text-center text-xs text-slate-500 pt-2 pb-4">
               Problemas de acesso? Contate o suporte.
             </p>
 
-            <div className="pt-6 border-t border-white/5 flex justify-center space-x-6">
+            <div className="pt-6 border-t border-slate-100 flex justify-center space-x-6">
               <button 
                 type="button"
                 onClick={() => window.location.href = '/consultor/login'}
-                className="text-[10px] font-black uppercase tracking-widest text-zinc-500 hover:text-white transition-colors"
+                className="text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-slate-900 transition-colors"
               >
                 Acesso Consultor
               </button>
               <button 
                 type="button"
                 onClick={() => window.location.href = '/dev/login'}
-                className="text-[10px] font-black uppercase tracking-widest text-zinc-500 hover:text-white transition-colors"
+                className="text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-slate-900 transition-colors"
               >
                 Acesso Dev
               </button>
             </div>
 
             {isDemoMode() && (
-              <div className="mt-4 p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/30 text-left space-y-2">
-                <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-blue-300">
+              <div className="mt-4 p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-left space-y-2">
+                <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-blue-700">
                   Acesso Espelho (Demonstração)
                 </p>
-                <p className="text-xs text-slate-300 font-mono">
+                <p className="text-xs text-slate-700 font-mono">
                   E-mail: {DEMO_ADMIN_EMAIL}<br />
                   Senha: {DEMO_ADMIN_PASS}
                 </p>
@@ -220,7 +219,7 @@ const AdminLogin = () => {
                     if (!res.error) window.location.href = '/';
                     else setLoading(false);
                   }}
-                  className="w-full py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold uppercase tracking-wider transition-all"
+                  className="w-full py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold uppercase tracking-wider transition-all"
                 >
                   Entrar Automaticamente no Demo
                 </button>

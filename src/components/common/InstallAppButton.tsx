@@ -75,10 +75,10 @@ const InstallAppButton = ({ accentColor = '#ffffff' }: InstallAppButtonProps) =>
     <button
       type="button"
       onClick={handleInstall}
-      className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 text-xs font-black uppercase tracking-widest text-white transition-colors hover:bg-white/10"
+      className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-xs font-black uppercase tracking-widest text-slate-700 shadow-xs transition-colors hover:bg-slate-100 hover:text-slate-900"
       title="Instalar aplicativo"
       aria-label="Instalar aplicativo"
-      style={{ boxShadow: `0 0 18px ${accentColor}18` }}
+      style={{ boxShadow: `0 1px 4px ${accentColor}15` }}
     >
       <Download size={16} style={{ color: accentColor }} />
       <span className="hidden lg:inline">Instalar</span>

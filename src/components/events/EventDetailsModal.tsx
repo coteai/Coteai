@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Copy, Check, ShieldAlert, FileText, Clock, Wrench, DollarSign, Image as ImageIcon } from 'lucide-react';
@@ -157,17 +157,17 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
 
   return createPortal(
     <AnimatePresence>
-      <div className="fixed inset-0 z-[9999] flex items-end sm:items-center justify-center p-0 sm:p-6 bg-black/80 backdrop-blur-md">
+      <div className="fixed inset-0 z-[9999] flex items-end sm:items-center justify-center p-0 sm:p-6 bg-white backdrop-blur-md">
         <motion.div
           initial={{ opacity: 0, scale: 0.96, y: 15 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 15 }}
           transition={{ duration: 0.25 }}
-          className="relative w-full max-w-5xl h-[92dvh] sm:h-auto sm:max-h-[90dvh] flex flex-col rounded-t-3xl sm:rounded-3xl border border-white/10 bg-[#0B1120] text-white shadow-2xl overflow-hidden"
-          style={{ boxShadow: `0 25px 60px -15px rgba(0,0,0,0.8), 0 0 30px ${accentHex}15` }}
+          className="relative w-full max-w-5xl h-[92dvh] sm:h-auto sm:max-h-[90dvh] flex flex-col rounded-t-3xl sm:rounded-3xl border border-slate-200 bg-white text-slate-900 shadow-2xl overflow-hidden"
+          style={{ boxShadow: `0 25px 60px -15px rgba(15,23,42,0.12), 0 0 30px ${accentHex}15` }}
         >
           {/* Header */}
-          <div className="shrink-0 flex items-center justify-between gap-3 px-4 sm:px-6 py-4 sm:py-5 border-b border-white/10 bg-white/[0.02]">
+          <div className="shrink-0 flex items-center justify-between gap-3 px-4 sm:px-6 py-4 sm:py-5 border-b border-slate-200 bg-slate-50/80">
             <div className="flex items-center space-x-3 min-w-0">
               <div
                 className="p-2.5 rounded-2xl border shrink-0"
@@ -177,16 +177,16 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
               </div>
               <div className="min-w-0">
                 <div className="flex items-center space-x-2.5 flex-wrap gap-y-1">
-                  <span className="font-mono text-sm sm:text-base font-bold text-white tracking-wider">
+                  <span className="font-mono text-sm sm:text-base font-bold text-slate-900 tracking-wider">
                     {evento.protocolo}
                   </span>
                   <span
                     className={`text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full border ${
                       evento.status === 'concluido'
-                        ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
+                        ? 'bg-emerald-50 text-emerald-600 border-emerald-200'
                         : evento.status === 'cancelado'
-                        ? 'bg-rose-500/10 text-rose-400 border-rose-500/30'
-                        : 'bg-blue-500/10 text-blue-400 border-blue-500/30'
+                        ? 'bg-rose-50 text-rose-600 border-rose-200'
+                        : 'bg-blue-50 text-blue-600 border-blue-200'
                     }`}
                   >
                     {evento.status === 'em_andamento'
@@ -198,7 +198,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                       : 'Aberto'}
                   </span>
                 </div>
-                <p className="text-xs text-zinc-400 mt-0.5 truncate">
+                <p className="text-xs text-slate-600 mt-0.5 truncate">
                   {evento.tipo.toUpperCase()} • Ocorrência em{' '}
                   {new Date(evento.data_ocorrencia).toLocaleDateString('pt-BR')}
                 </p>
@@ -209,16 +209,16 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-white/10 text-xs font-semibold text-zinc-300 hover:text-white hover:bg-white/5 transition-all"
+                className="flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-all"
                 title="Copiar link público de acompanhamento"
               >
-                {copiedLink ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
+                {copiedLink ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
                 <span className="hidden sm:inline">{copiedLink ? 'Copiado!' : 'Link Público'}</span>
               </button>
               <button
                 type="button"
                 onClick={onClose}
-                className="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-white/10 transition-colors"
+                className="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
                 aria-label="Fechar detalhes do evento"
               >
                 <X size={20} />
@@ -227,8 +227,8 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
           </div>
 
           {/* Abas */}
-          <div className="shrink-0 px-4 sm:px-6 py-2.5 border-b border-white/10 bg-[#070B14]/70">
-            <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-white/[0.03] border border-white/10 overflow-x-auto no-scrollbar touch-pan-x snap-x snap-mandatory">
+          <div className="shrink-0 px-4 sm:px-6 py-2.5 border-b border-slate-200 bg-white">
+            <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-slate-50/80 border border-slate-200 overflow-x-auto no-scrollbar touch-pan-x snap-x snap-mandatory">
               {tabs.map((tab) => {
                 const isActive = activeTab === tab.id;
                 return (
@@ -245,8 +245,8 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                     }}
                     className={`shrink-0 sm:flex-1 snap-center flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all border whitespace-nowrap ${
                       isActive
-                        ? 'text-white shadow-sm'
-                        : 'border-transparent text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.04]'
+                        ? 'text-slate-900 shadow-sm'
+                        : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100/80'
                     }`}
                     style={
                       isActive
@@ -265,7 +265,7 @@ export const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
                     {'count' in tab && typeof tab.count === 'number' && (
                       <span
                         className={`px-1.5 py-0.5 rounded-md text-[10px] font-bold leading-none ${
-                          isActive ? 'bg-white/15 text-white' : 'bg-white/5 text-zinc-400'
+                          isActive ? 'bg-slate-100 text-slate-900' : 'bg-slate-50 text-slate-600'
                         }`}
                       >
                         {tab.count}

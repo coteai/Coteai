@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useState, useCallback, useMemo } from 'react';
+import React, { useEffect, useState, useCallback, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import {
   TrendingUp, FileText, CheckCircle2, DollarSign, Clock, Zap, RefreshCw,
@@ -58,14 +58,14 @@ const MetricCard: React.FC<MetricCardProps> = ({
     initial={{ opacity: 0, y: 10 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ delay, duration: 0.3 }}
-    className="glass-card p-4 rounded-2xl border border-white/5 bg-[#0d1527]/70 relative overflow-hidden group hover:border-white/15 transition-all"
+    className="glass-card p-4 rounded-2xl border border-slate-200 bg-white relative overflow-hidden group hover:border-slate-300 transition-all"
   >
     <div
       className="absolute top-0 right-0 w-24 h-24 rounded-full blur-2xl pointer-events-none opacity-10 group-hover:opacity-25 transition-opacity"
       style={{ backgroundColor: accentColor }}
     />
     <div className="flex items-center justify-between mb-3 relative z-10">
-      <span className="text-[10px] font-black uppercase tracking-widest text-zinc-400">
+      <span className="text-[10px] font-black uppercase tracking-widest text-slate-600">
         {title}
       </span>
       <div
@@ -80,8 +80,8 @@ const MetricCard: React.FC<MetricCardProps> = ({
       </div>
     </div>
     <div className="relative z-10">
-      <h3 className="text-2xl font-black text-white tracking-tight">{value}</h3>
-      {sub && <p className="text-[11px] text-zinc-500 font-medium mt-0.5">{sub}</p>}
+      <h3 className="text-2xl font-black text-slate-900 tracking-tight">{value}</h3>
+      {sub && <p className="text-[11px] text-slate-500 font-medium mt-0.5">{sub}</p>}
     </div>
   </motion.div>
 );
@@ -215,29 +215,29 @@ const ConsultorDashboard = () => {
             >
               Portal Comercial
             </span>
-            <span className="text-zinc-600 text-xs">•</span>
-            <span className="text-zinc-500 text-xs font-mono">
+            <span className="text-slate-400 text-xs">•</span>
+            <span className="text-slate-500 text-xs font-mono">
               {new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight uppercase">
+          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight uppercase">
             Olá, {consultor?.nome ? consultor.nome.split(' ')[0] : 'Consultor'}
           </h1>
-          <p className="text-xs sm:text-sm text-zinc-400">
+          <p className="text-xs sm:text-sm text-slate-600">
             Acompanhe seu funil comercial, cotações pendentes e fechamento diário.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <div className="flex items-center gap-1.5 bg-[#0d1527]/80 border border-white/10 rounded-xl px-2.5 py-2 text-xs text-zinc-200">
-            <Calendar size={13} className="text-zinc-400 shrink-0" />
+          <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-xs text-slate-800">
+            <Calendar size={13} className="text-slate-600 shrink-0" />
             <select
               value={periodPreset}
               onChange={(e) => setPeriodPreset(e.target.value as PeriodPreset)}
-              className="bg-transparent text-xs font-bold text-white outline-none cursor-pointer pr-1"
+              className="bg-transparent text-xs font-bold text-slate-900 outline-none cursor-pointer pr-1"
             >
               {PERIOD_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value} className="bg-[#0b1224] text-white">
+                <option key={opt.value} value={opt.value} className="bg-white text-slate-900">
                   {opt.label}
                 </option>
               ))}
@@ -247,7 +247,7 @@ const ConsultorDashboard = () => {
           <button
             onClick={fetchQuotes}
             disabled={loading}
-            className="p-2.5 bg-white/5 border border-white/10 text-zinc-400 hover:text-white rounded-xl hover:bg-white/10 transition-all active:scale-95 disabled:opacity-50"
+            className="p-2.5 bg-slate-50 border border-slate-200 text-slate-600 hover:text-slate-900 rounded-xl hover:bg-slate-100 transition-all active:scale-95 disabled:opacity-50"
             title="Atualizar dados"
           >
             <RefreshCw size={16} className={loading ? 'animate-spin' : ''} />
@@ -255,32 +255,32 @@ const ConsultorDashboard = () => {
 
           <button
             onClick={() => navigate('/consultor/cotacao')}
-            className="flex items-center space-x-2 py-2.5 px-4 rounded-xl font-black text-xs text-black uppercase tracking-wide transition-all hover:brightness-110 active:scale-95 shadow-lg"
+            className="flex items-center space-x-2 py-2.5 px-4 rounded-xl font-black text-xs text-white uppercase tracking-wide transition-all hover:brightness-110 active:scale-95 shadow-lg"
             style={{ backgroundColor: accentHex }}
           >
-            <Zap size={14} className="fill-black" />
+            <Zap size={14} className="fill-white" />
             <span>Nova Cotação</span>
           </button>
         </div>
       </div>
 
       {periodPreset === 'personalizado' && (
-        <div className="flex flex-wrap items-center gap-2.5 p-3 rounded-xl bg-white/[0.03] border border-white/10 text-xs">
-          <span className="text-zinc-400 font-bold uppercase text-[10px]">Período Personalizado:</span>
+        <div className="flex flex-wrap items-center gap-2.5 p-3 rounded-xl bg-slate-50/80 border border-slate-200 text-xs">
+          <span className="text-slate-600 font-bold uppercase text-[10px]">Período Personalizado:</span>
           <input
             type="date"
             value={customStart}
             onChange={(e) => setCustomStart(e.target.value)}
-            className="bg-black/40 border border-white/10 rounded-lg px-2.5 py-1.5 text-white outline-none"
+            className="bg-slate-100/90 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-900 outline-none"
           />
-          <span className="text-zinc-500">até</span>
+          <span className="text-slate-500">até</span>
           <input
             type="date"
             value={customEnd}
             onChange={(e) => setCustomEnd(e.target.value)}
-            className="bg-black/40 border border-white/10 rounded-lg px-2.5 py-1.5 text-white outline-none"
+            className="bg-slate-100/90 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-900 outline-none"
           />
-          <span className="text-[11px] text-zinc-400 ml-auto font-mono">{dateRange.label}</span>
+          <span className="text-[11px] text-slate-600 ml-auto font-mono">{dateRange.label}</span>
         </div>
       )}
 
@@ -347,14 +347,14 @@ const ConsultorDashboard = () => {
       </div>
 
       {/* Navegação entre Áreas Principais do CRM */}
-      <div className="flex items-center space-x-2 border-b border-white/10 pb-2">
+      <div className="flex items-center space-x-2 border-b border-slate-200 pb-2">
         <button
           type="button"
           onClick={() => setActiveTab('pipeline')}
           className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center gap-2 ${
             activeTab === 'pipeline'
-              ? 'bg-white/15 text-white border border-white/20 shadow-sm'
-              : 'text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent'
+              ? 'bg-slate-100 text-slate-900 border border-slate-300 shadow-sm'
+              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-transparent'
           }`}
         >
           <Sparkles size={14} style={{ color: accentHex }} />
@@ -366,14 +366,14 @@ const ConsultorDashboard = () => {
           onClick={() => setActiveTab('fechamento')}
           className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center gap-2 relative ${
             activeTab === 'fechamento'
-              ? 'bg-white/15 text-white border border-white/20 shadow-sm'
-              : 'text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent'
+              ? 'bg-slate-100 text-slate-900 border border-slate-300 shadow-sm'
+              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-transparent'
           }`}
         >
-          <Clock size={14} className="text-amber-400" />
+          <Clock size={14} className="text-amber-600" />
           <span>Fechamento do Dia</span>
           {metrics.pendentes_total > 0 && (
-            <span className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[10px] font-black flex items-center justify-center">
+            <span className="w-5 h-5 rounded-full bg-amber-50 text-amber-600 border border-amber-200 text-[10px] font-black flex items-center justify-center">
               {metrics.pendentes_total}
             </span>
           )}
@@ -384,14 +384,14 @@ const ConsultorDashboard = () => {
           onClick={() => setActiveTab('pendentes')}
           className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center gap-2 relative ${
             activeTab === 'pendentes'
-              ? 'bg-white/15 text-white border border-white/20 shadow-sm'
-              : 'text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent'
+              ? 'bg-slate-100 text-slate-900 border border-slate-300 shadow-sm'
+              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-transparent'
           }`}
         >
-          <AlertTriangle size={14} className={metrics.sem_atualizacao_48h > 0 ? 'text-rose-400' : 'text-zinc-400'} />
+          <AlertTriangle size={14} className={metrics.sem_atualizacao_48h > 0 ? 'text-rose-600' : 'text-slate-600'} />
           <span>Cotações Pendentes</span>
           {metrics.sem_atualizacao_48h > 0 && (
-            <span className="w-5 h-5 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30 text-[10px] font-black flex items-center justify-center animate-pulse">
+            <span className="w-5 h-5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 text-[10px] font-black flex items-center justify-center animate-pulse">
               {metrics.sem_atualizacao_48h}
             </span>
           )}
@@ -401,7 +401,7 @@ const ConsultorDashboard = () => {
       {/* Conteúdo Dinâmico por Aba */}
       {loading ? (
         <div className="flex items-center justify-center h-64">
-          <Loader2 size={36} className="animate-spin text-zinc-500" />
+          <Loader2 size={36} className="animate-spin text-slate-500" />
         </div>
       ) : (
         <>
@@ -410,16 +410,16 @@ const ConsultorDashboard = () => {
             <div className="space-y-6">
               {/* Alerta inteligente se houver cotações sem atualização */}
               {metrics.sem_atualizacao_48h > 0 && (
-                <div className="p-3.5 rounded-xl border border-rose-500/30 bg-rose-500/10 flex items-center justify-between gap-3 text-xs">
+                <div className="p-3.5 rounded-xl border border-rose-200 bg-rose-50 flex items-center justify-between gap-3 text-xs">
                   <div className="flex items-center gap-2.5">
-                    <AlertTriangle size={18} className="text-rose-400 shrink-0" />
-                    <span className="text-rose-300 font-semibold">
+                    <AlertTriangle size={18} className="text-rose-600 shrink-0" />
+                    <span className="text-rose-700 font-semibold">
                       Você possui <strong>{metrics.sem_atualizacao_48h} cotações sem atualização há mais de 48 horas</strong>.
                     </span>
                   </div>
                   <button
                     onClick={() => setActiveTab('fechamento')}
-                    className="px-3 py-1 bg-rose-500/20 text-rose-300 hover:bg-rose-500 hover:text-white font-black uppercase text-[10px] tracking-wider rounded-lg border border-rose-500/30 transition-all shrink-0"
+                    className="px-3 py-1 bg-rose-50 text-rose-700 hover:bg-rose-500 hover:text-white font-black uppercase text-[10px] tracking-wider rounded-lg border border-rose-200 transition-all shrink-0"
                   >
                     Fazer Fechamento Rápido →
                   </button>
@@ -436,23 +436,23 @@ const ConsultorDashboard = () => {
 
           {/* Gráfico de Produção do Consultor */}
           {chartData.length > 0 && (
-            <div className="glass-card p-4 sm:p-6 rounded-2xl border border-white/5 bg-[#0b1224]/60">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-white/5">
+            <div className="glass-card p-4 sm:p-6 rounded-2xl border border-slate-200 bg-white">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-200">
                 <div className="flex items-center gap-2">
                   <BarChart3 size={16} style={{ color: accentHex }} />
                   <div>
-                    <h3 className="text-sm font-black text-white uppercase tracking-wider">
+                    <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider">
                       Sua Produção no Período
                     </h3>
-                    <p className="text-xs text-zinc-500">{dateRange.label} • Cotações emitidas vs vendas</p>
+                    <p className="text-xs text-slate-500">{dateRange.label} • Cotações emitidas vs vendas</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3 text-[11px]">
-                  <span className="flex items-center gap-1.5 text-zinc-300 font-bold">
+                  <span className="flex items-center gap-1.5 text-slate-700 font-bold">
                     <span className="w-2.5 h-2.5 rounded-full bg-blue-500" />
                     Cotações ({metrics.total})
                   </span>
-                  <span className="flex items-center gap-1.5 text-emerald-400 font-bold">
+                  <span className="flex items-center gap-1.5 text-emerald-600 font-bold">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
                     Vendas ({metrics.convertidas})
                   </span>
@@ -472,16 +472,16 @@ const ConsultorDashboard = () => {
                         <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
                     <XAxis dataKey="label" stroke="#64748b" fontSize={10} tickLine={false} axisLine={false} />
                     <YAxis stroke="#64748b" fontSize={10} tickLine={false} axisLine={false} allowDecimals={false} />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: '#0f172a',
-                        borderColor: '#1e293b',
+                        backgroundColor: '#ffffff',
+                        borderColor: '#e2e8f0',
                         borderRadius: '10px',
                         fontSize: '12px',
-                        color: '#fff',
+                        color: '#0f172a',
                       }}
                     />
                     <Area
@@ -527,13 +527,13 @@ const ConsultorDashboard = () => {
           )}
 
           {/* Histórico Recente das Cotações */}
-          <div className="glass-card p-4 sm:p-6 rounded-2xl border border-white/5 bg-[#0b1224]/60">
-            <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/5">
+          <div className="glass-card p-4 sm:p-6 rounded-2xl border border-slate-200 bg-white">
+            <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-200">
               <div>
-                <h3 className="text-sm font-black text-white uppercase tracking-wider">
+                <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider">
                   Histórico Recente
                 </h3>
-                <p className="text-xs text-zinc-500">Últimas cotações emitidas por você</p>
+                <p className="text-xs text-slate-500">Últimas cotações emitidas por você</p>
               </div>
               <button
                 onClick={() => navigate('/consultor/vendas')}
@@ -546,7 +546,7 @@ const ConsultorDashboard = () => {
 
             <div className="space-y-2">
               {periodQuotes.slice(0, 6).length === 0 ? (
-                <div className="text-center py-8 text-xs text-zinc-500">
+                <div className="text-center py-8 text-xs text-slate-500">
                   Nenhuma cotação encontrada no período selecionado.{' '}
                   <button
                     onClick={() => navigate('/consultor/cotacao')}
@@ -561,29 +561,29 @@ const ConsultorDashboard = () => {
                   <div
                     key={q.id}
                     onClick={() => setSelectedQuote(q)}
-                    className="p-3 rounded-xl bg-black/20 border border-white/5 hover:border-white/10 hover:bg-white/[0.02] transition-all flex items-center justify-between gap-3 cursor-pointer"
+                    className="p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-slate-200 hover:bg-slate-100/80 transition-all flex items-center justify-between gap-3 cursor-pointer"
                   >
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center space-x-2">
-                        <span className="font-bold text-white text-xs truncate">
+                        <span className="font-bold text-slate-900 text-xs truncate">
                           {q.cliente_nome || 'Cliente não informado'}
                         </span>
-                        <span className="font-mono text-[10px] text-zinc-500">
+                        <span className="font-mono text-[10px] text-slate-500">
                           #{q.id.substring(0, 6).toUpperCase()}
                         </span>
                       </div>
-                      <div className="flex items-center gap-2 mt-0.5 text-[11px] text-zinc-400">
+                      <div className="flex items-center gap-2 mt-0.5 text-[11px] text-slate-600">
                         {q.placa && (
-                          <span className="font-mono text-zinc-300 font-bold">{q.placa}</span>
+                          <span className="font-mono text-slate-700 font-bold">{q.placa}</span>
                         )}
                         <span className="truncate">{q.modelo}</span>
-                        <span className="text-zinc-600">•</span>
-                        <span className="font-bold text-emerald-400">{formatCurrency(q.mensalidade)}</span>
+                        <span className="text-slate-400">•</span>
+                        <span className="font-bold text-emerald-600">{formatCurrency(q.mensalidade)}</span>
                       </div>
                     </div>
 
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className="text-[10px] text-zinc-500 font-mono hidden sm:inline">
+                      <span className="text-[10px] text-slate-500 font-mono hidden sm:inline">
                         {new Date(q.created_at).toLocaleDateString('pt-BR')}
                       </span>
                       {getStatusBadge(q.status)}
@@ -594,7 +594,7 @@ const ConsultorDashboard = () => {
                           setShareQuote(q);
                         }}
                         title="Recompartilhar Proposta (WhatsApp / PDF)"
-                        className="p-1.5 rounded-lg bg-white/5 hover:bg-emerald-500/20 text-zinc-400 hover:text-emerald-400 border border-white/10 transition-colors"
+                        className="p-1.5 rounded-lg bg-slate-50 hover:bg-emerald-50 text-slate-600 hover:text-emerald-600 border border-slate-200 transition-colors"
                       >
                         <Share2 size={13} />
                       </button>

@@ -51,10 +51,10 @@ const DemoEntry: React.FC = () => {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen bg-[#020617] text-white flex flex-col items-center justify-center p-6">
-      <Loader2 className="animate-spin text-blue-500 mb-4" size={38} />
-      <p className="text-sm font-semibold text-white">Preparando ambiente espelho Cote AI...</p>
-      <p className="text-xs text-slate-400 mt-1">Carregando dados fictícios e cotações liberadas.</p>
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col items-center justify-center p-6">
+      <Loader2 className="animate-spin text-blue-600 mb-4" size={38} />
+      <p className="text-sm font-semibold text-slate-900">Preparando ambiente espelho Cote AI...</p>
+      <p className="text-xs text-slate-500 mt-1">Carregando dados fictícios e cotações liberadas.</p>
     </div>
   );
 };

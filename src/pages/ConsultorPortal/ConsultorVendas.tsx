@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useState, useCallback, useMemo } from 'react';
+import React, { useEffect, useState, useCallback, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import {
   FileText, Zap, RefreshCw, Search, Loader2,
@@ -172,24 +172,24 @@ const ConsultorVendas = () => {
           <p className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: accentHex }}>
             CRM & Pipeline
           </p>
-          <h1 className="text-2xl md:text-3xl font-black text-white uppercase tracking-tight">
+          <h1 className="text-2xl md:text-3xl font-black text-slate-900 uppercase tracking-tight">
             Minhas Vendas & Cotações
           </h1>
-          <p className="text-zinc-400 text-xs sm:text-sm">
+          <p className="text-slate-600 text-xs sm:text-sm">
             Histórico completo e gestão dos estágios comerciais das suas cotações.
           </p>
         </div>
 
         <div className="flex items-center space-x-2.5 shrink-0">
           {/* Alternador Lista / Pipeline */}
-          <div className="flex items-center bg-black/40 border border-white/10 rounded-xl p-1">
+          <div className="flex items-center bg-slate-100/90 border border-slate-200 rounded-xl p-1">
             <button
               type="button"
               onClick={() => setViewMode('table')}
               className={`p-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                 viewMode === 'table'
-                  ? 'bg-white/15 text-white'
-                  : 'text-zinc-400 hover:text-white'
+                  ? 'bg-slate-100 text-slate-900'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
               title="Visualizar em Lista"
             >
@@ -201,8 +201,8 @@ const ConsultorVendas = () => {
               onClick={() => setViewMode('pipeline')}
               className={`p-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                 viewMode === 'pipeline'
-                  ? 'bg-white/15 text-white'
-                  : 'text-zinc-400 hover:text-white'
+                  ? 'bg-slate-100 text-slate-900'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
               title="Visualizar em Pipeline"
             >
@@ -213,7 +213,7 @@ const ConsultorVendas = () => {
 
           <button
             onClick={fetchQuotes}
-            className="p-2.5 bg-white/5 border border-white/10 text-zinc-400 hover:text-white rounded-xl hover:bg-white/10 transition-all"
+            className="p-2.5 bg-slate-50 border border-slate-200 text-slate-600 hover:text-slate-900 rounded-xl hover:bg-slate-100 transition-all"
             title="Recarregar"
           >
             <RefreshCw size={16} />
@@ -221,10 +221,10 @@ const ConsultorVendas = () => {
 
           <button
             onClick={() => navigate('/consultor/cotacao')}
-            className="flex items-center space-x-2 py-2.5 px-4 rounded-xl font-black text-xs text-black uppercase tracking-wide transition-all hover:brightness-110 active:scale-95 shadow-lg"
+            className="flex items-center space-x-2 py-2.5 px-4 rounded-xl font-black text-xs text-white uppercase tracking-wide transition-all hover:brightness-110 active:scale-95 shadow-lg"
             style={{ backgroundColor: accentHex }}
           >
-            <Zap size={14} className="fill-black" />
+            <Zap size={14} className="fill-white" />
             <span>Nova Cotação</span>
           </button>
         </div>
@@ -232,37 +232,37 @@ const ConsultorVendas = () => {
 
       {/* Resumo Rápido do Período */}
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-        <div className="glass-card p-3 rounded-xl border border-white/5 bg-[#0d1527]/70">
-          <p className="text-[10px] font-black uppercase tracking-widest text-zinc-400">Cotações</p>
-          <p className="text-xl font-black text-white mt-0.5">{periodMetrics.total}</p>
-          <p className="text-[10px] text-zinc-500 font-mono truncate">{dateRange.label}</p>
+        <div className="glass-card p-3 rounded-xl border border-slate-200 bg-white">
+          <p className="text-[10px] font-black uppercase tracking-widest text-slate-600">Cotações</p>
+          <p className="text-xl font-black text-slate-900 mt-0.5">{periodMetrics.total}</p>
+          <p className="text-[10px] text-slate-500 font-mono truncate">{dateRange.label}</p>
         </div>
-        <div className="glass-card p-3 rounded-xl border border-white/5 bg-[#0d1527]/70">
-          <p className="text-[10px] font-black uppercase tracking-widest text-amber-400">Em Aberto</p>
-          <p className="text-xl font-black text-white mt-0.5">{periodMetrics.pendentes_total}</p>
-          <p className="text-[10px] text-zinc-500 font-mono">Novas / Negoc. / Prop.</p>
+        <div className="glass-card p-3 rounded-xl border border-slate-200 bg-white">
+          <p className="text-[10px] font-black uppercase tracking-widest text-amber-600">Em Aberto</p>
+          <p className="text-xl font-black text-slate-900 mt-0.5">{periodMetrics.pendentes_total}</p>
+          <p className="text-[10px] text-slate-500 font-mono">Novas / Negoc. / Prop.</p>
         </div>
-        <div className="glass-card p-3 rounded-xl border border-white/5 bg-[#0d1527]/70">
-          <p className="text-[10px] font-black uppercase tracking-widest text-emerald-400">Convertidas</p>
-          <p className="text-xl font-black text-white mt-0.5">{periodMetrics.convertidas}</p>
-          <p className="text-[10px] text-emerald-400 font-bold">{formatCurrency(periodMetrics.valor_total_convertidas)}/mês</p>
+        <div className="glass-card p-3 rounded-xl border border-slate-200 bg-white">
+          <p className="text-[10px] font-black uppercase tracking-widest text-emerald-600">Convertidas</p>
+          <p className="text-xl font-black text-slate-900 mt-0.5">{periodMetrics.convertidas}</p>
+          <p className="text-[10px] text-emerald-600 font-bold">{formatCurrency(periodMetrics.valor_total_convertidas)}/mês</p>
         </div>
-        <div className="glass-card p-3 rounded-xl border border-white/5 bg-[#0d1527]/70">
-          <p className="text-[10px] font-black uppercase tracking-widest text-blue-400">Conversão</p>
-          <p className="text-xl font-black text-white mt-0.5">{periodMetrics.taxa_conversao}%</p>
-          <p className="text-[10px] text-zinc-500 font-mono">Ticket: {formatCurrency(periodMetrics.valor_medio_propostas)}</p>
+        <div className="glass-card p-3 rounded-xl border border-slate-200 bg-white">
+          <p className="text-[10px] font-black uppercase tracking-widest text-blue-600">Conversão</p>
+          <p className="text-xl font-black text-slate-900 mt-0.5">{periodMetrics.taxa_conversao}%</p>
+          <p className="text-[10px] text-slate-500 font-mono">Ticket: {formatCurrency(periodMetrics.valor_medio_propostas)}</p>
         </div>
-        <div className="glass-card p-3 rounded-xl border border-white/5 bg-[#0d1527]/70 col-span-2 sm:col-span-1">
-          <p className="text-[10px] font-black uppercase tracking-widest text-zinc-400">Período</p>
+        <div className="glass-card p-3 rounded-xl border border-slate-200 bg-white col-span-2 sm:col-span-1">
+          <p className="text-[10px] font-black uppercase tracking-widest text-slate-600">Período</p>
           <div className="flex items-center gap-1.5 mt-1">
-            <Calendar size={13} className="text-zinc-400 shrink-0" />
+            <Calendar size={13} className="text-slate-600 shrink-0" />
             <select
               value={periodPreset}
               onChange={(e) => setPeriodPreset(e.target.value as PeriodPreset)}
-              className="w-full bg-black/50 border border-white/10 rounded-lg px-2 py-1 text-xs text-white focus:outline-none cursor-pointer"
+              className="w-full bg-slate-100/90 border border-slate-200 rounded-lg px-2 py-1 text-xs text-slate-900 focus:outline-none cursor-pointer"
             >
               {PERIOD_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value} className="bg-[#0b1329]">
+                <option key={opt.value} value={opt.value} className="bg-white">
                   {opt.label}
                 </option>
               ))}
@@ -272,21 +272,21 @@ const ConsultorVendas = () => {
       </div>
 
       {periodPreset === 'personalizado' && (
-        <div className="glass-card p-3 rounded-xl border border-white/10 bg-[#0d1527]/70 flex flex-wrap items-center gap-3 text-xs">
-          <span className="text-zinc-400 font-bold uppercase tracking-wider text-[11px]">Intervalo:</span>
+        <div className="glass-card p-3 rounded-xl border border-slate-200 bg-white flex flex-wrap items-center gap-3 text-xs">
+          <span className="text-slate-600 font-bold uppercase tracking-wider text-[11px]">Intervalo:</span>
           <div className="flex items-center gap-2">
             <input
               type="date"
               value={customStart}
               onChange={(e) => setCustomStart(e.target.value)}
-              className="bg-black/40 border border-white/10 rounded-lg px-2.5 py-1.5 text-white text-xs"
+              className="bg-slate-100/90 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-900 text-xs"
             />
-            <span className="text-zinc-500">até</span>
+            <span className="text-slate-500">até</span>
             <input
               type="date"
               value={customEnd}
               onChange={(e) => setCustomEnd(e.target.value)}
-              className="bg-black/40 border border-white/10 rounded-lg px-2.5 py-1.5 text-white text-xs"
+              className="bg-slate-100/90 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-900 text-xs"
             />
           </div>
         </div>
@@ -302,16 +302,16 @@ const ConsultorVendas = () => {
       ) : (
         <div className="space-y-4">
           {/* Barra de Filtros e Busca */}
-          <div className="glass-card p-3 sm:p-4 rounded-2xl flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between border border-white/5">
+          <div className="glass-card p-3 sm:p-4 rounded-2xl flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between border border-slate-200">
             {/* Campo de Busca */}
             <div className="relative flex-1 max-w-md">
-              <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" />
+              <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Buscar cliente, placa, modelo, código..."
-                className="w-full bg-black/40 border border-white/10 rounded-xl pl-9 pr-4 py-2 text-white placeholder:text-zinc-600 text-xs sm:text-sm focus:outline-none focus:border-white/30 transition-all font-medium"
+                className="w-full bg-slate-100/90 border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-slate-900 placeholder:text-slate-600 text-xs sm:text-sm focus:outline-none focus:border-slate-300 transition-all font-medium"
               />
             </div>
 
@@ -323,8 +323,8 @@ const ConsultorVendas = () => {
                   onClick={() => setFilterStatus(t.value)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap flex items-center gap-1.5 ${
                     filterStatus === t.value
-                      ? 'bg-white/15 text-white border border-white/20'
-                      : 'text-zinc-500 hover:text-zinc-300 hover:bg-white/5 border border-transparent'
+                      ? 'bg-slate-100 text-slate-900 border border-slate-300'
+                      : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100 border border-transparent'
                   }`}
                 >
                   <span>{t.label}</span>
@@ -336,12 +336,12 @@ const ConsultorVendas = () => {
 
           {loading ? (
             <div className="flex items-center justify-center h-64">
-              <Loader2 size={36} className="animate-spin text-zinc-500" />
+              <Loader2 size={36} className="animate-spin text-slate-500" />
             </div>
           ) : filtered.length === 0 ? (
-            <div className="glass-panel p-12 text-center rounded-2xl border border-white/5">
-              <FileText size={40} className="text-zinc-700 mx-auto mb-3" />
-              <p className="text-zinc-400 font-bold text-sm mb-1">
+            <div className="glass-panel p-12 text-center rounded-2xl border border-slate-200">
+              <FileText size={40} className="text-slate-400 mx-auto mb-3" />
+              <p className="text-slate-600 font-bold text-sm mb-1">
                 {quotes.length === 0
                   ? 'Nenhuma cotação gerada ainda.'
                   : 'Nenhuma cotação encontrada com este filtro.'}
@@ -366,15 +366,15 @@ const ConsultorVendas = () => {
                   <div
                     key={quote.id}
                     onClick={() => setSelectedQuote(quote)}
-                    className="p-3.5 rounded-xl border border-white/10 bg-[#0d1527]/90 active:bg-white/[0.04] transition-all flex flex-col gap-2.5 shadow-sm"
+                    className="p-3.5 rounded-xl border border-slate-200 bg-white active:bg-slate-50/80 transition-all flex flex-col gap-2.5 shadow-sm"
                   >
                     {/* Top: Cliente + Status */}
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0 flex-1">
-                        <p className="font-bold text-white text-sm truncate">
+                        <p className="font-bold text-slate-900 text-sm truncate">
                           {quote.cliente_nome || 'Cliente não informado'}
                         </p>
-                        <p className="text-[10px] text-zinc-500 font-mono mt-0.5">
+                        <p className="text-[10px] text-slate-500 font-mono mt-0.5">
                           #{quote.id.substring(0, 8).toUpperCase()}
                         </p>
                       </div>
@@ -386,27 +386,27 @@ const ConsultorVendas = () => {
                     {/* Meio: Placa + Modelo */}
                     <div className="flex items-center gap-2 text-xs">
                       {quote.placa ? (
-                        <span className="font-mono bg-blue-500/10 text-blue-400 px-2 py-0.5 rounded font-black border border-blue-500/20 text-[11px] shrink-0">
+                        <span className="font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded font-black border border-blue-200 text-[11px] shrink-0">
                           {quote.placa}
                         </span>
                       ) : (
-                        <span className="font-mono bg-white/5 text-zinc-500 px-1.5 py-0.5 rounded text-[10px] shrink-0">
+                        <span className="font-mono bg-slate-50 text-slate-500 px-1.5 py-0.5 rounded text-[10px] shrink-0">
                           S/ PLACA
                         </span>
                       )}
-                      <span className="text-zinc-200 font-medium truncate">
+                      <span className="text-slate-800 font-medium truncate">
                         {quote.modelo || 'Veículo não informado'}
                       </span>
                     </div>
 
                     {/* Rodapé: Valor + Data/Hora + Recompartilhar */}
-                    <div className="pt-2 border-t border-white/5 flex items-center justify-between gap-2 text-xs">
+                    <div className="pt-2 border-t border-slate-200 flex items-center justify-between gap-2 text-xs">
                       <div>
-                        <span className="font-black text-emerald-400 text-sm">
+                        <span className="font-black text-emerald-600 text-sm">
                           {formatCurrency(quote.mensalidade)}
-                          <span className="text-[10px] text-zinc-500 font-normal">/mês</span>
+                          <span className="text-[10px] text-slate-500 font-normal">/mês</span>
                         </span>
-                        <span className="text-[10px] text-zinc-400 block truncate max-w-[140px]">
+                        <span className="text-[10px] text-slate-600 block truncate max-w-[140px]">
                           {quote.plano_selecionado || 'Cotação'}
                         </span>
                       </div>
@@ -429,10 +429,10 @@ const ConsultorVendas = () => {
                           <span>Proposta</span>
                         </button>
                         <div className="text-right">
-                          <span className="text-[10px] text-zinc-400 font-mono block">
+                          <span className="text-[10px] text-slate-600 font-mono block">
                             {new Date(quote.created_at).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}
                           </span>
-                          <span className="text-[10px] font-bold text-zinc-400 block">
+                          <span className="text-[10px] font-bold text-slate-600 block">
                             CRM →
                           </span>
                         </div>
@@ -445,20 +445,20 @@ const ConsultorVendas = () => {
               {/* ======================================================== */}
               {/* 2. VISÃO DESKTOP EM TABELA (SOMENTE PARA TELAS LARGAS) */}
               {/* ======================================================== */}
-              <div className="hidden md:block glass-panel rounded-2xl overflow-hidden border border-white/5 bg-[#0b1224]/70">
+              <div className="hidden md:block glass-panel rounded-2xl overflow-hidden border border-slate-200 bg-white">
                 <table className="w-full text-left">
-                  <thead className="bg-white/5 border-b border-white/5">
+                  <thead className="bg-slate-50 border-b border-slate-200">
                     <tr>
-                      <th className="p-3.5 text-[11px] font-black text-zinc-500 uppercase tracking-widest">
+                      <th className="p-3.5 text-[11px] font-black text-slate-500 uppercase tracking-widest">
                         Cotação
                       </th>
-                      <th className="p-3.5 text-[11px] font-black text-zinc-500 uppercase tracking-widest">
+                      <th className="p-3.5 text-[11px] font-black text-slate-500 uppercase tracking-widest">
                         Cliente / Veículo
                       </th>
-                      <th className="p-3.5 text-[11px] font-black text-zinc-500 uppercase tracking-widest">
+                      <th className="p-3.5 text-[11px] font-black text-slate-500 uppercase tracking-widest">
                         Plano & Proposta
                       </th>
-                      <th className="p-3.5 text-[11px] font-black text-zinc-500 uppercase tracking-widest text-right">
+                      <th className="p-3.5 text-[11px] font-black text-slate-500 uppercase tracking-widest text-right">
                         Status Comercial
                       </th>
                     </tr>
@@ -471,14 +471,14 @@ const ConsultorVendas = () => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: Math.min(idx * 0.02, 0.3) }}
                         onClick={() => setSelectedQuote(quote)}
-                        className="border-b border-white/5 hover:bg-white/[0.03] transition-colors cursor-pointer group"
+                        className="border-b border-slate-200 hover:bg-slate-100/80 transition-colors cursor-pointer group"
                       >
                         <td className="p-3.5">
-                          <div className="font-bold text-white flex items-center text-xs">
-                            <FileText size={14} className="text-zinc-600 mr-1.5" />
+                          <div className="font-bold text-slate-900 flex items-center text-xs">
+                            <FileText size={14} className="text-slate-400 mr-1.5" />
                             #{quote.id.substring(0, 8).toUpperCase()}
                           </div>
-                          <div className="text-[10px] text-zinc-500 font-mono mt-0.5">
+                          <div className="text-[10px] text-slate-500 font-mono mt-0.5">
                             {new Date(quote.created_at).toLocaleString('pt-BR', {
                               day: '2-digit',
                               month: '2-digit',
@@ -489,12 +489,12 @@ const ConsultorVendas = () => {
                         </td>
 
                         <td className="p-3.5">
-                          <div className="font-bold text-white text-xs">
+                          <div className="font-bold text-slate-900 text-xs">
                             {quote.cliente_nome || 'Cliente não informado'}
                           </div>
-                          <div className="text-[11px] text-zinc-400 mt-0.5 truncate max-w-xs">
+                          <div className="text-[11px] text-slate-600 mt-0.5 truncate max-w-xs">
                             {quote.placa && (
-                              <span className="font-mono bg-white/5 px-1 py-0.2 rounded border border-white/5 text-zinc-300 font-bold mr-1.5">
+                              <span className="font-mono bg-slate-50 px-1 py-0.2 rounded border border-slate-200 text-slate-700 font-bold mr-1.5">
                                 {quote.placa}
                               </span>
                             )}
@@ -503,11 +503,11 @@ const ConsultorVendas = () => {
                         </td>
 
                         <td className="p-3.5">
-                          <div className="font-black text-emerald-400 text-xs">
+                          <div className="font-black text-emerald-600 text-xs">
                             {formatCurrency(quote.mensalidade)}
-                            <span className="text-[10px] text-zinc-500 font-normal">/mês</span>
+                            <span className="text-[10px] text-slate-500 font-normal">/mês</span>
                           </div>
-                          <div className="text-[10px] text-zinc-400 truncate max-w-[180px]">
+                          <div className="text-[10px] text-slate-600 truncate max-w-[180px]">
                             {quote.plano_selecionado || 'Cotação'}
                           </div>
                         </td>
@@ -546,12 +546,12 @@ const ConsultorVendas = () => {
                   <button
                     type="button"
                     onClick={() => setVisibleCount((prev) => prev + 25)}
-                    className="px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-all active:scale-95 shadow-md flex items-center gap-2"
+                    className="px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider bg-slate-100 hover:bg-slate-200/70 text-slate-900 border border-slate-300 transition-all active:scale-95 shadow-md flex items-center gap-2"
                   >
                     <span>Carregar mais cotações</span>
                     <ChevronRight size={14} />
                   </button>
-                  <p className="text-[11px] text-zinc-500 font-mono">
+                  <p className="text-[11px] text-slate-500 font-mono">
                     Exibindo {paginatedList.length} de {filtered.length} cotações
                   </p>
                 </div>

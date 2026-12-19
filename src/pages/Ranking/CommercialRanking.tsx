@@ -502,14 +502,14 @@ const CommercialRanking: React.FC = () => {
             >
               Controle de Equipe
             </span>
-            <span className="text-zinc-600 text-xs">•</span>
-            <span className="text-zinc-400 text-xs font-mono">{dateRange.label}</span>
+            <span className="text-slate-400 text-xs">•</span>
+            <span className="text-slate-600 text-xs font-mono">{dateRange.label}</span>
           </div>
-          <h1 className="premium-title text-2xl md:text-4xl uppercase tracking-tighter text-white flex items-center gap-3">
+          <h1 className="premium-title text-2xl md:text-4xl uppercase tracking-tighter text-slate-900 flex items-center gap-3">
             <Trophy size={28} style={{ color: accentHex }} />
             <span>Ranking Comercial</span>
           </h1>
-          <p className="text-zinc-400 text-xs sm:text-sm mt-1">
+          <p className="text-slate-600 text-xs sm:text-sm mt-1">
             Gráficos de desempenho, controle completo de cotações por período, funil CRM e propostas por consultor.
           </p>
         </div>
@@ -519,7 +519,7 @@ const CommercialRanking: React.FC = () => {
             type="button"
             onClick={handleExportExcel}
             disabled={loading || consultantRows.length === 0}
-            className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-bold uppercase tracking-wider transition-all disabled:opacity-40"
+            className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-50 text-emerald-600 border border-emerald-200 text-xs font-bold uppercase tracking-wider transition-all disabled:opacity-40"
           >
             <Download size={14} />
             <span>Exportar Excel</span>
@@ -528,7 +528,7 @@ const CommercialRanking: React.FC = () => {
             type="button"
             onClick={fetchData}
             disabled={loading}
-            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/10 text-xs font-bold uppercase tracking-wider transition-all disabled:opacity-50"
+            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-900 border border-slate-200 text-xs font-bold uppercase tracking-wider transition-all disabled:opacity-50"
           >
             <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
             <span>Atualizar</span>
@@ -537,22 +537,22 @@ const CommercialRanking: React.FC = () => {
       </div>
 
       {/* BARRA DE FILTROS AVANÇADA */}
-      <div className="glass-card p-4 rounded-2xl border border-white/5 bg-[#0d1527]/70 space-y-3">
+      <div className="glass-card p-4 rounded-2xl border border-slate-200 bg-white space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {/* Período */}
           <div>
-            <label className="text-[10px] font-black uppercase tracking-widest text-zinc-500 mb-1 block">
+            <label className="text-[10px] font-black uppercase tracking-widest text-slate-500 mb-1 block">
               Período de Análise
             </label>
-            <div className="flex items-center gap-2 bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
-              <Calendar size={14} className="text-zinc-400 shrink-0" />
+            <div className="flex items-center gap-2 bg-slate-100/90 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900">
+              <Calendar size={14} className="text-slate-600 shrink-0" />
               <select
                 value={periodPreset}
                 onChange={(e) => setPeriodPreset(e.target.value as PeriodPreset)}
-                className="w-full bg-transparent focus:outline-none cursor-pointer text-white font-semibold"
+                className="w-full bg-transparent focus:outline-none cursor-pointer text-slate-900 font-semibold"
               >
                 {PERIOD_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value} className="bg-[#0b1329]">
+                  <option key={opt.value} value={opt.value} className="bg-white">
                     {opt.label}
                   </option>
                 ))}
@@ -562,10 +562,10 @@ const CommercialRanking: React.FC = () => {
 
           {/* Segmento / Veículo */}
           <div>
-            <label className="text-[10px] font-black uppercase tracking-widest text-zinc-500 mb-1 block">
+            <label className="text-[10px] font-black uppercase tracking-widest text-slate-500 mb-1 block">
               Tipo de Veículo
             </label>
-            <div className="flex items-center gap-1 bg-black/40 border border-white/10 rounded-xl p-1">
+            <div className="flex items-center gap-1 bg-slate-100/90 border border-slate-200 rounded-xl p-1">
               {[
                 { id: 'all', label: 'Todos', Icon: Filter },
                 { id: 'carro', label: 'Carros', Icon: Car },
@@ -578,8 +578,8 @@ const CommercialRanking: React.FC = () => {
                   onClick={() => setVehicleFilter(id as any)}
                   className={`flex-1 py-1.5 px-2 rounded-lg text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-1 transition-all ${
                     vehicleFilter === id
-                      ? 'bg-white/15 text-white'
-                      : 'text-zinc-500 hover:text-zinc-300'
+                      ? 'bg-slate-100 text-slate-900'
+                      : 'text-slate-500 hover:text-slate-900'
                   }`}
                 >
                   <Icon size={12} />
@@ -591,73 +591,73 @@ const CommercialRanking: React.FC = () => {
 
           {/* Busca Consultor */}
           <div>
-            <label className="text-[10px] font-black uppercase tracking-widest text-zinc-500 mb-1 block">
+            <label className="text-[10px] font-black uppercase tracking-widest text-slate-500 mb-1 block">
               Filtrar Consultor
             </label>
             <div className="relative">
-              <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" />
+              <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
               <input
                 type="text"
                 value={searchConsultant}
                 onChange={(e) => setSearchConsultant(e.target.value)}
                 placeholder="Nome do consultor..."
-                className="w-full bg-black/40 border border-white/10 rounded-xl pl-8 pr-3 py-2 text-xs text-white placeholder:text-zinc-600 focus:outline-none focus:border-white/30"
+                className="w-full bg-slate-100/90 border border-slate-200 rounded-xl pl-8 pr-3 py-2 text-xs text-slate-900 placeholder:text-slate-600 focus:outline-none focus:border-slate-300"
               />
             </div>
           </div>
 
           {/* Ordenação + Diretas */}
           <div className="flex flex-col justify-between">
-            <label className="text-[10px] font-black uppercase tracking-widest text-zinc-500 mb-1 block">
+            <label className="text-[10px] font-black uppercase tracking-widest text-slate-500 mb-1 block">
               Ordenar Ranking Por
             </label>
             <div className="flex items-center gap-2">
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortField)}
-                className="flex-1 bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none cursor-pointer"
+                className="flex-1 bg-slate-100/90 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none cursor-pointer"
               >
-                <option value="convertidas" className="bg-[#0b1329]">Vendas Convertidas</option>
-                <option value="total" className="bg-[#0b1329]">Volume de Cotações</option>
-                <option value="taxaConversao" className="bg-[#0b1329]">Taxa de Conversão (%)</option>
-                <option value="valorConvertido" className="bg-[#0b1329]">Valor Fechado (R$/mês)</option>
-                <option value="pendentes" className="bg-[#0b1329]">Alertas Pendentes (+48h)</option>
+                <option value="convertidas" className="bg-white">Vendas Convertidas</option>
+                <option value="total" className="bg-white">Volume de Cotações</option>
+                <option value="taxaConversao" className="bg-white">Taxa de Conversão (%)</option>
+                <option value="valorConvertido" className="bg-white">Valor Fechado (R$/mês)</option>
+                <option value="pendentes" className="bg-white">Alertas Pendentes (+48h)</option>
               </select>
             </div>
           </div>
         </div>
 
         {/* Intervalo Personalizado & Toggle Cotações Diretas */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/5 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200 text-xs">
           {periodPreset === 'personalizado' ? (
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-zinc-400 font-bold uppercase text-[10px]">Intervalo:</span>
+              <span className="text-slate-600 font-bold uppercase text-[10px]">Intervalo:</span>
               <input
                 type="date"
                 value={customStart}
                 onChange={(e) => setCustomStart(e.target.value)}
-                className="bg-black/40 border border-white/10 rounded-lg px-2.5 py-1 text-white text-xs"
+                className="bg-slate-100/90 border border-slate-200 rounded-lg px-2.5 py-1 text-slate-900 text-xs"
               />
-              <span className="text-zinc-500">até</span>
+              <span className="text-slate-500">até</span>
               <input
                 type="date"
                 value={customEnd}
                 onChange={(e) => setCustomEnd(e.target.value)}
-                className="bg-black/40 border border-white/10 rounded-lg px-2.5 py-1 text-white text-xs"
+                className="bg-slate-100/90 border border-slate-200 rounded-lg px-2.5 py-1 text-slate-900 text-xs"
               />
             </div>
           ) : (
-            <span className="text-[11px] text-zinc-500">
+            <span className="text-[11px] text-slate-500">
               Clique em uma barra do gráfico ou em qualquer consultor na tabela para abrir suas cotações detalhadas.
             </span>
           )}
 
-          <label className="flex items-center gap-2 cursor-pointer select-none text-[11px] text-zinc-400 hover:text-white">
+          <label className="flex items-center gap-2 cursor-pointer select-none text-[11px] text-slate-600 hover:text-slate-900">
             <input
               type="checkbox"
               checked={includeDirect}
               onChange={(e) => setIncludeDirect(e.target.checked)}
-              className="rounded border-white/20 bg-black/40 accent-blue-500"
+              className="rounded border-slate-300 bg-slate-100/90 accent-blue-500"
             />
             <span>Incluir cotações diretas (sem consultor)</span>
           </label>
@@ -672,59 +672,59 @@ const CommercialRanking: React.FC = () => {
         <>
           {/* KPIs CONSOLIDADOS */}
           <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
-            <div className="glass-card p-4 rounded-2xl border border-white/5 bg-[#0d1527]/70">
-              <div className="flex items-center justify-between text-zinc-400 text-[10px] font-black uppercase tracking-widest mb-1.5">
+            <div className="glass-card p-4 rounded-2xl border border-slate-200 bg-white">
+              <div className="flex items-center justify-between text-slate-600 text-[10px] font-black uppercase tracking-widest mb-1.5">
                 <span>Cotações no Período</span>
                 <FileText size={15} style={{ color: accentHex }} />
               </div>
-              <p className="text-2xl font-black text-white">{summary.totalCotacoes}</p>
-              <p className="text-[11px] text-zinc-500 mt-0.5">
+              <p className="text-2xl font-black text-slate-900">{summary.totalCotacoes}</p>
+              <p className="text-[11px] text-slate-500 mt-0.5">
                 {summary.ativosComProducao} consultores com produção
               </p>
             </div>
 
-            <div className="glass-card p-4 rounded-2xl border border-white/5 bg-[#0d1527]/70">
-              <div className="flex items-center justify-between text-amber-400 text-[10px] font-black uppercase tracking-widest mb-1.5">
+            <div className="glass-card p-4 rounded-2xl border border-slate-200 bg-white">
+              <div className="flex items-center justify-between text-amber-600 text-[10px] font-black uppercase tracking-widest mb-1.5">
                 <span>Em Aberto (CRM)</span>
-                <Clock size={15} className="text-amber-400" />
+                <Clock size={15} className="text-amber-600" />
               </div>
-              <p className="text-2xl font-black text-white">{summary.emAberto}</p>
-              <p className="text-[11px] text-rose-400 mt-0.5 font-semibold">
+              <p className="text-2xl font-black text-slate-900">{summary.emAberto}</p>
+              <p className="text-[11px] text-rose-600 mt-0.5 font-semibold">
                 {summary.pendentes48h > 0 ? `${summary.pendentes48h} paradas >48h` : 'Sem atrasos >48h'}
               </p>
             </div>
 
-            <div className="glass-card p-4 rounded-2xl border border-white/5 bg-[#0d1527]/70">
-              <div className="flex items-center justify-between text-emerald-400 text-[10px] font-black uppercase tracking-widest mb-1.5">
+            <div className="glass-card p-4 rounded-2xl border border-slate-200 bg-white">
+              <div className="flex items-center justify-between text-emerald-600 text-[10px] font-black uppercase tracking-widest mb-1.5">
                 <span>Vendas Convertidas</span>
-                <CheckCircle2 size={15} className="text-emerald-400" />
+                <CheckCircle2 size={15} className="text-emerald-600" />
               </div>
-              <p className="text-2xl font-black text-white">{summary.convertidas}</p>
-              <p className="text-[11px] text-emerald-400 font-bold mt-0.5">
+              <p className="text-2xl font-black text-slate-900">{summary.convertidas}</p>
+              <p className="text-[11px] text-emerald-600 font-bold mt-0.5">
                 Conversão: {summary.taxaConversao}%
               </p>
             </div>
 
-            <div className="glass-card p-4 rounded-2xl border border-white/5 bg-[#0d1527]/70">
-              <div className="flex items-center justify-between text-blue-400 text-[10px] font-black uppercase tracking-widest mb-1.5">
+            <div className="glass-card p-4 rounded-2xl border border-slate-200 bg-white">
+              <div className="flex items-center justify-between text-blue-600 text-[10px] font-black uppercase tracking-widest mb-1.5">
                 <span>Receita Fechada</span>
-                <DollarSign size={15} className="text-blue-400" />
+                <DollarSign size={15} className="text-blue-600" />
               </div>
-              <p className="text-2xl font-black text-white">{formatCurrency(summary.receitaConvertida)}</p>
-              <p className="text-[11px] text-zinc-500 mt-0.5">
+              <p className="text-2xl font-black text-slate-900">{formatCurrency(summary.receitaConvertida)}</p>
+              <p className="text-[11px] text-slate-500 mt-0.5">
                 Ticket médio: {formatCurrency(summary.ticketMedio)}/mês
               </p>
             </div>
 
-            <div className="glass-card p-4 rounded-2xl border border-emerald-500/20 bg-emerald-500/[0.04] col-span-2 lg:col-span-1">
-              <div className="flex items-center justify-between text-emerald-400 text-[10px] font-black uppercase tracking-widest mb-1.5">
+            <div className="glass-card p-4 rounded-2xl border border-emerald-200 bg-emerald-500/[0.04] col-span-2 lg:col-span-1">
+              <div className="flex items-center justify-between text-emerald-600 text-[10px] font-black uppercase tracking-widest mb-1.5">
                 <span>Líder do Período</span>
-                <Award size={15} className="text-emerald-400" />
+                <Award size={15} className="text-emerald-600" />
               </div>
-              <p className="text-lg font-black text-white truncate">
+              <p className="text-lg font-black text-slate-900 truncate">
                 {summary.lider ? summary.lider.nome : '—'}
               </p>
-              <p className="text-[11px] text-zinc-400 mt-0.5">
+              <p className="text-[11px] text-slate-600 mt-0.5">
                 {summary.lider
                   ? `${summary.lider.convertidas} vendas • ${summary.lider.total} cotações`
                   : 'Sem produção no período'}
@@ -738,21 +738,21 @@ const CommercialRanking: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              className="lg:col-span-7 glass-card p-5 rounded-2xl border border-white/5 bg-[#0b1224]/70 flex flex-col"
+              className="lg:col-span-7 glass-card p-5 rounded-2xl border border-slate-200 bg-white flex flex-col"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
                 <div>
-                  <h3 className="text-sm font-black text-white uppercase tracking-wider flex items-center gap-2">
+                  <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
                     <BarChart3 size={16} style={{ color: accentHex }} />
                     <span>Gráfico Comparativo dos Consultores</span>
                   </h3>
-                  <p className="text-xs text-zinc-500">
+                  <p className="text-xs text-slate-500">
                     Desempenho individual da equipe em {dateRange.label.toLowerCase()}
                   </p>
                 </div>
 
                 {/* Alternador de Métrica do Gráfico */}
-                <div className="flex items-center bg-black/40 border border-white/10 rounded-xl p-1 self-start sm:self-auto">
+                <div className="flex items-center bg-slate-100/90 border border-slate-200 rounded-xl p-1 self-start sm:self-auto">
                   {[
                     { key: 'volume', label: 'Cotações x Vendas' },
                     { key: 'conversao', label: 'Conversão %' },
@@ -764,8 +764,8 @@ const CommercialRanking: React.FC = () => {
                       onClick={() => setChartMode(tab.key as ChartMetricMode)}
                       className={`px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all ${
                         chartMode === tab.key
-                          ? 'bg-white/15 text-white'
-                          : 'text-zinc-500 hover:text-zinc-300'
+                          ? 'bg-slate-100 text-slate-900'
+                          : 'text-slate-500 hover:text-slate-900'
                       }`}
                     >
                       {tab.label}
@@ -775,7 +775,7 @@ const CommercialRanking: React.FC = () => {
               </div>
 
               {consultantChartData.length === 0 ? (
-                <div className="h-72 flex items-center justify-center text-xs text-zinc-500">
+                <div className="h-72 flex items-center justify-center text-xs text-slate-500">
                   Sem dados de consultores para exibir no gráfico neste período.
                 </div>
               ) : (
@@ -789,7 +789,7 @@ const CommercialRanking: React.FC = () => {
                         if (clickedId) handleSelectConsultant(clickedId);
                       }}
                     >
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.06)" vertical={false} />
                       <XAxis
                         dataKey="nomeCurto"
                         stroke="#71717A"
@@ -816,13 +816,13 @@ const CommercialRanking: React.FC = () => {
                         }
                       />
                       <Tooltip
-                        cursor={{ fill: 'rgba(255,255,255,0.04)' }}
+                        cursor={{ fill: '#64748b' }}
                         contentStyle={{
-                          backgroundColor: '#0B1120',
-                          border: '1px solid rgba(255,255,255,0.12)',
+                          backgroundColor: '#ffffff',
+                          border: '1px solid #e2e8f0',
                           borderRadius: '12px',
                           fontSize: '12px',
-                          color: '#fff',
+                          color: '#0f172a',
                         }}
                         formatter={(val: any, name: any) => {
                           if (chartMode === 'conversao') return [`${val}%`, name];
@@ -889,19 +889,19 @@ const CommercialRanking: React.FC = () => {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="lg:col-span-5 glass-card p-5 rounded-2xl border border-white/5 bg-[#0b1224]/70 flex flex-col"
+              className="lg:col-span-5 glass-card p-5 rounded-2xl border border-slate-200 bg-white flex flex-col"
             >
               <div className="flex items-start justify-between gap-2 mb-5">
                 <div>
-                  <h3 className="text-sm font-black text-white uppercase tracking-wider flex items-center gap-2">
-                    <TrendingUp size={16} className="text-emerald-400" />
+                  <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
+                    <TrendingUp size={16} className="text-emerald-600" />
                     <span>
                       {selectedConsultantObj
                         ? `Evolução: ${selectedConsultantObj.nome.split(' ')[0]}`
                         : 'Evolução da Equipe'}
                     </span>
                   </h3>
-                  <p className="text-xs text-zinc-500">
+                  <p className="text-xs text-slate-500">
                     Cotações vs Vendas ao longo de {dateRange.label.toLowerCase()}
                   </p>
                 </div>
@@ -909,7 +909,7 @@ const CommercialRanking: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setSelectedConsultantId(null)}
-                    className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center gap-1 shrink-0"
+                    className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200/70 text-slate-900 flex items-center gap-1 shrink-0"
                   >
                     <X size={11} /> Ver Equipe
                   </button>
@@ -917,7 +917,7 @@ const CommercialRanking: React.FC = () => {
               </div>
 
               {timelineChartData.length === 0 ? (
-                <div className="h-72 flex items-center justify-center text-xs text-zinc-500">
+                <div className="h-72 flex items-center justify-center text-xs text-slate-500">
                   Sem movimentação registrada no período selecionado.
                 </div>
               ) : (
@@ -934,16 +934,16 @@ const CommercialRanking: React.FC = () => {
                           <stop offset="95%" stopColor="#10B981" stopOpacity={0} />
                         </linearGradient>
                       </defs>
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.06)" vertical={false} />
                       <XAxis dataKey="name" stroke="#71717A" fontSize={10} tickLine={false} axisLine={false} />
                       <YAxis stroke="#71717A" fontSize={10} tickLine={false} axisLine={false} allowDecimals={false} />
                       <Tooltip
                         contentStyle={{
-                          backgroundColor: '#0B1120',
-                          border: '1px solid rgba(255,255,255,0.12)',
+                          backgroundColor: '#ffffff',
+                          border: '1px solid #e2e8f0',
                           borderRadius: '12px',
                           fontSize: '12px',
-                          color: '#fff',
+                          color: '#0f172a',
                         }}
                       />
                       <Area type="monotone" dataKey="cotacoes" name="Cotações" stroke="#3B82F6" strokeWidth={2} fill="url(#rankCot)" />
@@ -956,42 +956,42 @@ const CommercialRanking: React.FC = () => {
           </div>
 
           {/* TABELA COMPLETA DE CONTROLE POR CONSULTOR */}
-          <div className="glass-panel rounded-2xl overflow-hidden border border-white/5 bg-[#0b1224]/70">
-            <div className="p-4 sm:p-5 border-b border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="glass-panel rounded-2xl overflow-hidden border border-slate-200 bg-white">
+            <div className="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h3 className="text-sm sm:text-base font-black text-white uppercase tracking-wider flex items-center gap-2">
+                <h3 className="text-sm sm:text-base font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
                   <Users size={16} style={{ color: accentHex }} />
                   <span>Controle Detalhado por Consultor</span>
                 </h3>
-                <p className="text-xs text-zinc-500">
+                <p className="text-xs text-slate-500">
                   Panorama completo de cotações, estágios do funil CRM, conversão e faturamento no período.
                 </p>
               </div>
-              <span className="text-xs font-mono text-zinc-400">
+              <span className="text-xs font-mono text-slate-600">
                 {consultantRows.length} consultor(es) listado(s)
               </span>
             </div>
 
             {consultantRows.length === 0 ? (
-              <div className="p-12 text-center text-xs text-zinc-500">
+              <div className="p-12 text-center text-xs text-slate-500">
                 Nenhum consultor encontrado.
               </div>
             ) : (
               <div className="overflow-x-auto styled-scrollbar">
                 <table className="w-full text-left min-w-[860px]">
-                  <thead className="bg-white/5 border-b border-white/5">
+                  <thead className="bg-slate-50 border-b border-slate-200">
                     <tr>
-                      <th className="p-3.5 text-[10px] font-black text-zinc-500 uppercase tracking-widest">#</th>
-                      <th className="p-3.5 text-[10px] font-black text-zinc-500 uppercase tracking-widest">Consultor</th>
-                      <th className="p-3.5 text-[10px] font-black text-zinc-500 uppercase tracking-widest text-center">Cotações</th>
-                      <th className="p-3.5 text-[10px] font-black text-blue-400 uppercase tracking-widest text-center">Novas</th>
-                      <th className="p-3.5 text-[10px] font-black text-amber-400 uppercase tracking-widest text-center">Negoc.</th>
-                      <th className="p-3.5 text-[10px] font-black text-indigo-400 uppercase tracking-widest text-center">Prop. Env.</th>
-                      <th className="p-3.5 text-[10px] font-black text-emerald-400 uppercase tracking-widest text-center">Convert.</th>
-                      <th className="p-3.5 text-[10px] font-black text-rose-400 uppercase tracking-widest text-center">Não Conv.</th>
-                      <th className="p-3.5 text-[10px] font-black text-zinc-500 uppercase tracking-widest">Conversão</th>
-                      <th className="p-3.5 text-[10px] font-black text-zinc-500 uppercase tracking-widest text-right">Fechado / mês</th>
-                      <th className="p-3.5 text-[10px] font-black text-zinc-500 uppercase tracking-widest text-right">Controle</th>
+                      <th className="p-3.5 text-[10px] font-black text-slate-500 uppercase tracking-widest">#</th>
+                      <th className="p-3.5 text-[10px] font-black text-slate-500 uppercase tracking-widest">Consultor</th>
+                      <th className="p-3.5 text-[10px] font-black text-slate-500 uppercase tracking-widest text-center">Cotações</th>
+                      <th className="p-3.5 text-[10px] font-black text-blue-600 uppercase tracking-widest text-center">Novas</th>
+                      <th className="p-3.5 text-[10px] font-black text-amber-600 uppercase tracking-widest text-center">Negoc.</th>
+                      <th className="p-3.5 text-[10px] font-black text-indigo-600 uppercase tracking-widest text-center">Prop. Env.</th>
+                      <th className="p-3.5 text-[10px] font-black text-emerald-600 uppercase tracking-widest text-center">Convert.</th>
+                      <th className="p-3.5 text-[10px] font-black text-rose-600 uppercase tracking-widest text-center">Não Conv.</th>
+                      <th className="p-3.5 text-[10px] font-black text-slate-500 uppercase tracking-widest">Conversão</th>
+                      <th className="p-3.5 text-[10px] font-black text-slate-500 uppercase tracking-widest text-right">Fechado / mês</th>
+                      <th className="p-3.5 text-[10px] font-black text-slate-500 uppercase tracking-widest text-right">Controle</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1002,20 +1002,20 @@ const CommercialRanking: React.FC = () => {
                         <tr
                           key={c.id}
                           onClick={() => handleSelectConsultant(c.id)}
-                          className={`border-b border-white/5 transition-colors cursor-pointer ${
-                            isSelected ? 'bg-blue-500/10' : 'hover:bg-white/[0.03]'
+                          className={`border-b border-slate-200 transition-colors cursor-pointer ${
+                            isSelected ? 'bg-blue-50' : 'hover:bg-slate-100/80'
                           }`}
                         >
                           <td className="p-3.5">
                             <div
                               className={`w-7 h-7 rounded-full flex items-center justify-center font-mono text-xs font-black border ${
                                 pos === 1
-                                  ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-400'
+                                  ? 'bg-emerald-50 border-emerald-200 text-emerald-600'
                                   : pos === 2
-                                  ? 'bg-blue-500/20 border-blue-500/40 text-blue-400'
+                                  ? 'bg-blue-50 border-blue-200 text-blue-600'
                                   : pos === 3
-                                  ? 'bg-amber-500/20 border-amber-500/40 text-amber-400'
-                                  : 'bg-white/5 border-white/10 text-zinc-500'
+                                  ? 'bg-amber-50 border-amber-200 text-amber-600'
+                                  : 'bg-slate-50 border-slate-200 text-slate-500'
                               }`}
                             >
                               {pos}
@@ -1024,20 +1024,20 @@ const CommercialRanking: React.FC = () => {
 
                           <td className="p-3.5">
                             <div className="flex items-center gap-2.5">
-                              <div className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-xs font-black text-white shrink-0">
+                              <div className="w-8 h-8 rounded-full bg-slate-50 border border-slate-200 flex items-center justify-center text-xs font-black text-slate-900 shrink-0">
                                 {c.nome.charAt(0)}
                               </div>
                               <div>
-                                <p className="text-xs font-bold text-white flex items-center gap-1.5">
+                                <p className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
                                   <span>{c.nome}</span>
                                   {!c.ativo && (
-                                    <span className="text-[9px] px-1.5 py-0.2 rounded bg-zinc-800 text-zinc-400 uppercase">
+                                    <span className="text-[9px] px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 uppercase">
                                       Inativo
                                     </span>
                                   )}
                                 </p>
                                 {c.pendentes48h > 0 && (
-                                  <span className="inline-flex items-center gap-1 text-[10px] text-rose-400 font-semibold mt-0.5">
+                                  <span className="inline-flex items-center gap-1 text-[10px] text-rose-600 font-semibold mt-0.5">
                                     <AlertTriangle size={10} /> {c.pendentes48h} parada(s) &gt;48h
                                   </span>
                                 )}
@@ -1045,30 +1045,30 @@ const CommercialRanking: React.FC = () => {
                             </div>
                           </td>
 
-                          <td className="p-3.5 text-center font-mono text-sm font-black text-white">{c.total}</td>
-                          <td className="p-3.5 text-center font-mono text-xs font-bold text-blue-400">{c.novas}</td>
-                          <td className="p-3.5 text-center font-mono text-xs font-bold text-amber-400">{c.negociacao}</td>
-                          <td className="p-3.5 text-center font-mono text-xs font-bold text-indigo-400">{c.proposta_enviada}</td>
-                          <td className="p-3.5 text-center font-mono text-xs font-black text-emerald-400">{c.convertidas}</td>
-                          <td className="p-3.5 text-center font-mono text-xs text-rose-400">{c.nao_convertidas}</td>
+                          <td className="p-3.5 text-center font-mono text-sm font-black text-slate-900">{c.total}</td>
+                          <td className="p-3.5 text-center font-mono text-xs font-bold text-blue-600">{c.novas}</td>
+                          <td className="p-3.5 text-center font-mono text-xs font-bold text-amber-600">{c.negociacao}</td>
+                          <td className="p-3.5 text-center font-mono text-xs font-bold text-indigo-600">{c.proposta_enviada}</td>
+                          <td className="p-3.5 text-center font-mono text-xs font-black text-emerald-600">{c.convertidas}</td>
+                          <td className="p-3.5 text-center font-mono text-xs text-rose-600">{c.nao_convertidas}</td>
 
                           <td className="p-3.5">
                             <div className="flex items-center gap-2">
-                              <div className="w-16 h-1.5 rounded-full bg-white/10 overflow-hidden">
+                              <div className="w-16 h-1.5 rounded-full bg-slate-100 overflow-hidden">
                                 <div
                                   className="h-full rounded-full bg-emerald-400"
                                   style={{ width: `${Math.min(100, c.taxaConversao)}%` }}
                                 />
                               </div>
-                              <span className="font-mono text-xs font-bold text-white">{c.taxaConversao}%</span>
+                              <span className="font-mono text-xs font-bold text-slate-900">{c.taxaConversao}%</span>
                             </div>
                           </td>
 
                           <td className="p-3.5 text-right">
-                            <div className="font-mono text-xs font-black text-emerald-400">
+                            <div className="font-mono text-xs font-black text-emerald-600">
                               {formatCurrency(c.valorConvertido)}
                             </div>
-                            <div className="text-[10px] text-zinc-500 font-mono">
+                            <div className="text-[10px] text-slate-500 font-mono">
                               Cotado: {formatCurrency(c.valorCotado)}
                             </div>
                           </td>
@@ -1082,8 +1082,8 @@ const CommercialRanking: React.FC = () => {
                               }}
                               className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider border inline-flex items-center gap-1 transition-all ${
                                 isSelected
-                                  ? 'bg-blue-500 text-white border-blue-400'
-                                  : 'bg-white/5 hover:bg-white/15 text-zinc-200 border-white/10'
+                                  ? 'bg-blue-500 text-white border-blue-600'
+                                  : 'bg-slate-50 hover:bg-slate-200/70 text-slate-800 border-slate-200'
                               }`}
                             >
                               <Eye size={12} />
@@ -1100,20 +1100,20 @@ const CommercialRanking: React.FC = () => {
           </div>
 
           {/* PAINEL DE DRILL-DOWN: HISTÓRICO & CRM DAS COTAÇÕES DO CONSULTOR SELECIONADO */}
-          <div ref={drillSectionRef} className="glass-panel rounded-2xl border border-white/10 bg-[#0b1224]/80 p-4 sm:p-6 space-y-4">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-white/5">
+          <div ref={drillSectionRef} className="glass-panel rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 space-y-4">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-200">
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h3 className="text-sm sm:text-base font-black text-white uppercase tracking-wider">
+                  <h3 className="text-sm sm:text-base font-black text-slate-900 uppercase tracking-wider">
                     {selectedConsultantObj
                       ? `Histórico & CRM — ${selectedConsultantObj.nome}`
                       : 'Todas as Cotações do Período'}
                   </h3>
-                  <span className="text-xs font-mono px-2 py-0.5 rounded-md bg-white/10 text-zinc-300">
+                  <span className="text-xs font-mono px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">
                     {drillQuotes.length} cotações
                   </span>
                 </div>
-                <p className="text-xs text-zinc-500 mt-0.5">
+                <p className="text-xs text-slate-500 mt-0.5">
                   Clique em qualquer cotação para editar estágio CRM/observações ou visualize e recompartilhe a proposta salva.
                 </p>
               </div>
@@ -1122,7 +1122,7 @@ const CommercialRanking: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setSelectedConsultantId(null)}
-                  className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 text-xs font-bold text-zinc-300 border border-white/10 flex items-center gap-1.5 self-start md:self-auto"
+                  className="px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-200/70 text-xs font-bold text-slate-700 border border-slate-200 flex items-center gap-1.5 self-start md:self-auto"
                 >
                   <X size={13} /> Mostrar todos os consultores
                 </button>
@@ -1132,13 +1132,13 @@ const CommercialRanking: React.FC = () => {
             {/* Busca & Filtro de Status do Drill-down */}
             <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
               <div className="relative flex-1 max-w-md">
-                <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" />
+                <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                 <input
                   type="text"
                   value={drillSearch}
                   onChange={(e) => setDrillSearch(e.target.value)}
                   placeholder="Buscar por cliente, placa, modelo ou consultor..."
-                  className="w-full bg-black/40 border border-white/10 rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder:text-zinc-600 focus:outline-none focus:border-white/30"
+                  className="w-full bg-slate-100/90 border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-xs text-slate-900 placeholder:text-slate-600 focus:outline-none focus:border-slate-300"
                 />
               </div>
 
@@ -1157,8 +1157,8 @@ const CommercialRanking: React.FC = () => {
                     onClick={() => setDrillStatus(tab.value)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all ${
                       drillStatus === tab.value
-                        ? 'bg-white/15 text-white border border-white/20'
-                        : 'text-zinc-500 hover:text-zinc-300 hover:bg-white/5 border border-transparent'
+                        ? 'bg-slate-100 text-slate-900 border border-slate-300'
+                        : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100 border border-transparent'
                     }`}
                   >
                     {tab.label}
@@ -1168,7 +1168,7 @@ const CommercialRanking: React.FC = () => {
             </div>
 
             {drillQuotes.length === 0 ? (
-              <div className="text-center py-10 text-xs text-zinc-500">
+              <div className="text-center py-10 text-xs text-slate-500">
                 Nenhuma cotação encontrada para este filtro no período.
               </div>
             ) : (
@@ -1179,33 +1179,33 @@ const CommercialRanking: React.FC = () => {
                     <div
                       key={quote.id}
                       onClick={() => setSelectedQuote(quote)}
-                      className="p-3.5 rounded-xl bg-black/30 border border-white/5 hover:border-white/15 hover:bg-white/[0.03] transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer"
+                      className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-slate-300 hover:bg-slate-100/80 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer"
                     >
                       <div className="min-w-0 flex-1 space-y-1">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-bold text-white text-xs sm:text-sm truncate">
+                          <span className="font-bold text-slate-900 text-xs sm:text-sm truncate">
                             {quote.cliente_nome || 'Cliente não informado'}
                           </span>
-                          <span className="font-mono text-[10px] text-zinc-500">
+                          <span className="font-mono text-[10px] text-slate-500">
                             #{quote.id.substring(0, 8).toUpperCase()}
                           </span>
                           {quote.consultants?.nome && (
-                            <span className="text-[10px] px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 font-semibold">
+                            <span className="text-[10px] px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 font-semibold">
                               {quote.consultants.nome}
                             </span>
                           )}
                         </div>
-                        <div className="flex items-center gap-2 flex-wrap text-xs text-zinc-400">
+                        <div className="flex items-center gap-2 flex-wrap text-xs text-slate-600">
                           {quote.placa && (
-                            <span className="font-mono bg-white/5 px-1.5 py-0.5 rounded border border-white/5 text-zinc-300 font-bold text-[11px]">
+                            <span className="font-mono bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200 text-slate-700 font-bold text-[11px]">
                               {quote.placa}
                             </span>
                           )}
                           <span className="truncate">{quote.modelo || 'Veículo'}</span>
-                          <span className="text-zinc-600">•</span>
-                          <span className="font-black text-emerald-400">{formatCurrency(quote.mensalidade)}/mês</span>
-                          <span className="text-zinc-600">•</span>
-                          <span className="text-[11px] font-mono text-zinc-500">
+                          <span className="text-slate-400">•</span>
+                          <span className="font-black text-emerald-600">{formatCurrency(quote.mensalidade)}/mês</span>
+                          <span className="text-slate-400">•</span>
+                          <span className="text-[11px] font-mono text-slate-500">
                             {new Date(quote.created_at).toLocaleString('pt-BR', {
                               day: '2-digit',
                               month: '2-digit',
@@ -1225,7 +1225,7 @@ const CommercialRanking: React.FC = () => {
                             e.stopPropagation();
                             setShareQuote(quote);
                           }}
-                          className="px-2.5 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-white/5 hover:bg-white/15 text-zinc-200 border border-white/10 flex items-center gap-1 transition-all"
+                          className="px-2.5 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-slate-50 hover:bg-slate-200/70 text-slate-800 border border-slate-200 flex items-center gap-1 transition-all"
                         >
                           <Share2 size={12} />
                           <span>Proposta</span>
@@ -1234,7 +1234,7 @@ const CommercialRanking: React.FC = () => {
                           <button
                             type="button"
                             onClick={(e) => handleQuickConvert(quote, e)}
-                            className="px-2.5 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500 hover:text-black border border-emerald-500/30 transition-all"
+                            className="px-2.5 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider bg-emerald-50 text-emerald-600 hover:bg-emerald-500 hover:text-white border border-emerald-200 transition-all"
                           >
                             Aprovar
                           </button>
@@ -1249,7 +1249,7 @@ const CommercialRanking: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setDrillVisibleCount((prev) => prev + 20)}
-                      className="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-white/10 hover:bg-white/20 text-white border border-white/15 flex items-center gap-1.5"
+                      className="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-slate-100 hover:bg-slate-200/70 text-slate-900 border border-slate-300 flex items-center gap-1.5"
                     >
                       <span>Carregar mais ({drillQuotes.length - drillVisibleCount} restantes)</span>
                       <ChevronRight size={14} />

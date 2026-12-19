@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Settings, MessageSquare, Check, Loader2 } from 'lucide-react';
@@ -68,16 +68,16 @@ export const EventStagesConfigModal: React.FC<Props> = ({
 
   return createPortal(
     <AnimatePresence>
-      <div className="fixed inset-0 z-[9999] flex items-end sm:items-center justify-center p-0 sm:p-6 bg-black/80 backdrop-blur-md">
+      <div className="fixed inset-0 z-[9999] flex items-end sm:items-center justify-center p-0 sm:p-6 bg-white backdrop-blur-md">
         <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 15 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 15 }}
-          className="relative w-full max-w-2xl max-h-[90dvh] flex flex-col rounded-t-3xl sm:rounded-3xl border border-white/10 bg-[#0B1120] text-white shadow-2xl overflow-hidden"
-          style={{ boxShadow: `0 25px 60px -15px rgba(0,0,0,0.8), 0 0 30px ${accentHex}15` }}
+          className="relative w-full max-w-2xl max-h-[90dvh] flex flex-col rounded-t-3xl sm:rounded-3xl border border-slate-200 bg-white text-slate-900 shadow-2xl overflow-hidden"
+          style={{ boxShadow: `0 25px 60px -15px rgba(15,23,42,0.12), 0 0 30px ${accentHex}15` }}
         >
           {/* Header */}
-          <div className="shrink-0 flex items-center justify-between px-4 sm:px-6 py-4 sm:py-5 border-b border-white/10 bg-white/[0.02]">
+          <div className="shrink-0 flex items-center justify-between px-4 sm:px-6 py-4 sm:py-5 border-b border-slate-200 bg-slate-50/80">
             <div className="flex items-center space-x-3">
               <div
                 className="p-2.5 rounded-2xl border"
@@ -86,8 +86,8 @@ export const EventStagesConfigModal: React.FC<Props> = ({
                 <Settings size={20} />
               </div>
               <div>
-                <h3 className="text-base font-bold text-white">Configuração de Etapas de Sinistro</h3>
-                <p className="text-xs text-zinc-400">
+                <h3 className="text-base font-bold text-slate-900">Configuração de Etapas de Sinistro</h3>
+                <p className="text-xs text-slate-600">
                   Gerencie a ordem, visibilidade e gatilhos de aviso pelo WhatsApp.
                 </p>
               </div>
@@ -95,7 +95,7 @@ export const EventStagesConfigModal: React.FC<Props> = ({
             <button
               type="button"
               onClick={onClose}
-              className="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-white/10 transition-colors"
+              className="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
             >
               <X size={20} />
             </button>
@@ -105,13 +105,13 @@ export const EventStagesConfigModal: React.FC<Props> = ({
           <div className="flex-1 min-h-0 p-4 sm:p-6 space-y-3 overflow-y-auto overscroll-contain styled-scrollbar">
             {loading ? (
               <div className="py-8 flex justify-center">
-                <Loader2 className="animate-spin text-zinc-400" size={24} />
+                <Loader2 className="animate-spin text-slate-600" size={24} />
               </div>
             ) : (
               etapas.map((et) => (
                 <div
                   key={et.id}
-                  className="p-3.5 rounded-2xl border border-white/5 bg-white/[0.02] flex items-center justify-between gap-3"
+                  className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/80 flex items-center justify-between gap-3"
                 >
                   <div className="flex items-center space-x-3">
                     <div
@@ -121,8 +121,8 @@ export const EventStagesConfigModal: React.FC<Props> = ({
                       {et.ordem}
                     </div>
                     <div>
-                      <p className="text-sm font-bold text-white">{et.nome}</p>
-                      <p className="text-[10px] text-zinc-400">Etapa padrão do fluxo Cote AI</p>
+                      <p className="text-sm font-bold text-slate-900">{et.nome}</p>
+                      <p className="text-[10px] text-slate-600">Etapa padrão do fluxo Cote AI</p>
                     </div>
                   </div>
 
@@ -134,8 +134,8 @@ export const EventStagesConfigModal: React.FC<Props> = ({
                       onClick={() => handleToggleWhatsapp(et)}
                       className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all ${
                         et.notificar_whatsapp
-                          ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
-                          : 'bg-white/5 border-white/10 text-zinc-500 hover:text-zinc-300'
+                          ? 'bg-emerald-50 border-emerald-200 text-emerald-600'
+                          : 'bg-slate-50 border-slate-200 text-slate-500 hover:text-slate-900'
                       }`}
                       title="Disparar aviso no WhatsApp ao mudar para esta etapa"
                     >
@@ -152,8 +152,8 @@ export const EventStagesConfigModal: React.FC<Props> = ({
                       onClick={() => handleToggleAtiva(et)}
                       className={`px-3 py-1.5 rounded-xl border text-xs font-bold transition-all ${
                         et.ativa
-                          ? 'bg-blue-500/10 border-blue-500/30 text-blue-400'
-                          : 'bg-zinc-800 border-white/5 text-zinc-500'
+                          ? 'bg-blue-50 border-blue-200 text-blue-600'
+                          : 'bg-slate-100 border-slate-200 text-slate-500'
                       }`}
                     >
                       {et.ativa ? 'Ativa' : 'Oculta'}
@@ -166,13 +166,13 @@ export const EventStagesConfigModal: React.FC<Props> = ({
 
           {/* Footer */}
           <div
-            className="shrink-0 px-4 sm:px-6 py-4 border-t border-white/10 bg-white/[0.01] flex justify-end"
+            className="shrink-0 px-4 sm:px-6 py-4 border-t border-slate-200 bg-slate-50/80 flex justify-end"
             style={{ paddingBottom: 'max(env(safe-area-inset-bottom), 1rem)' }}
           >
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-2 rounded-xl text-xs font-bold text-white shadow-md"
+              className="px-5 py-2 rounded-xl text-xs font-bold text-slate-900 shadow-md"
               style={{ backgroundColor: accentHex }}
             >
               Concluir

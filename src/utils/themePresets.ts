@@ -18,72 +18,72 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
     id: 'blue',
     name: 'Safira (Azul)',
     colors: {
-      primary: 'text-blue-500',
+      primary: 'text-blue-600',
       bg: 'bg-blue-600',
-      gradientFrom: 'from-blue-400',
-      border: 'border-blue-500/50',
-      shadow: 'rgba(59,130,246,0.25)', // Tailwind blue-500
-      glowHex: '#3b82f6',
+      gradientFrom: 'from-blue-500',
+      border: 'border-blue-500/40',
+      shadow: 'rgba(37,99,235,0.18)',
+      glowHex: '#2563eb',
     }
   },
   red: {
     id: 'red',
     name: 'Rubi (Vermelho)',
     colors: {
-      primary: 'text-red-500',
+      primary: 'text-red-600',
       bg: 'bg-red-600',
-      gradientFrom: 'from-red-400',
-      border: 'border-red-500/50',
-      shadow: 'rgba(239,68,68,0.25)', // Tailwind red-500
-      glowHex: '#ef4444',
+      gradientFrom: 'from-red-500',
+      border: 'border-red-500/40',
+      shadow: 'rgba(220,38,38,0.18)',
+      glowHex: '#dc2626',
     }
   },
   emerald: {
     id: 'emerald',
     name: 'Esmeralda (Verde)',
     colors: {
-      primary: 'text-emerald-500',
+      primary: 'text-emerald-600',
       bg: 'bg-emerald-600',
-      gradientFrom: 'from-emerald-400',
-      border: 'border-emerald-500/50',
-      shadow: 'rgba(16,185,129,0.25)', // Tailwind emerald-500
-      glowHex: '#10b981',
+      gradientFrom: 'from-emerald-500',
+      border: 'border-emerald-500/40',
+      shadow: 'rgba(5,150,105,0.18)',
+      glowHex: '#059669',
     }
   },
   violet: {
     id: 'violet',
     name: 'Ametista (Roxo)',
     colors: {
-      primary: 'text-violet-500',
+      primary: 'text-violet-600',
       bg: 'bg-violet-600',
-      gradientFrom: 'from-violet-400',
-      border: 'border-violet-500/50',
-      shadow: 'rgba(139,92,246,0.25)', // Tailwind violet-500
-      glowHex: '#8b5cf6',
+      gradientFrom: 'from-violet-500',
+      border: 'border-violet-500/40',
+      shadow: 'rgba(124,58,237,0.18)',
+      glowHex: '#7c3aed',
     }
   },
   amber: {
     id: 'amber',
     name: 'Topázio (Laranja/Ouro)',
     colors: {
-      primary: 'text-amber-500',
+      primary: 'text-amber-600',
       bg: 'bg-amber-600',
-      gradientFrom: 'from-amber-400',
-      border: 'border-amber-500/50',
-      shadow: 'rgba(245,158,11,0.25)', // Tailwind amber-500
-      glowHex: '#f59e0b',
+      gradientFrom: 'from-amber-500',
+      border: 'border-amber-500/40',
+      shadow: 'rgba(217,119,6,0.18)',
+      glowHex: '#d97706',
     }
   },
   slate: {
     id: 'slate',
     name: 'Ônix (Preto/Prata)',
     colors: {
-      primary: 'text-slate-400',
-      bg: 'bg-slate-700',
-      gradientFrom: 'from-slate-300',
-      border: 'border-slate-500/50',
-      shadow: 'rgba(148,163,184,0.25)', // Tailwind slate-400
-      glowHex: '#94a3b8',
+      primary: 'text-slate-700',
+      bg: 'bg-slate-800',
+      gradientFrom: 'from-slate-600',
+      border: 'border-slate-400/50',
+      shadow: 'rgba(71,85,105,0.18)',
+      glowHex: '#334155',
     }
   },
   viptruck: {
@@ -93,9 +93,9 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
       primary: 'text-red-600',
       bg: 'bg-red-600',
       gradientFrom: 'from-red-500',
-      border: 'border-red-600/50',
-      shadow: 'rgba(255, 0, 0, 0.25)',
-      glowHex: '#FF0000',
+      border: 'border-red-600/40',
+      shadow: 'rgba(220,38,38,0.20)',
+      glowHex: '#dc2626',
     }
   }
 };

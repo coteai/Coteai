@@ -14,7 +14,7 @@ const KpiCard = ({ title, value, sub, icon: Icon, delay }: any) => (
     animate={{ opacity: 1, y: 0 }}
     transition={{ delay, duration: 0.4 }}
     className="p-6 rounded-2xl flex flex-col relative overflow-hidden border"
-    style={{ background: 'rgba(10,10,30,0.8)', borderColor: `${DEV_ACCENT}20` }}
+    style={{ background: '#ffffff', borderColor: `${DEV_ACCENT}20` }}
   >
     <div className="absolute -right-6 -top-6 w-28 h-28 rounded-full blur-[60px] pointer-events-none" style={{ backgroundColor: `${DEV_ACCENT}15` }} />
     <div className="flex items-center justify-between mb-6 relative z-10">
@@ -23,7 +23,7 @@ const KpiCard = ({ title, value, sub, icon: Icon, delay }: any) => (
         <Icon size={16} />
       </div>
     </div>
-    <h3 className="text-3xl font-black text-white mb-1 relative z-10">{value}</h3>
+    <h3 className="text-3xl font-black text-slate-900 mb-1 relative z-10">{value}</h3>
     <p className="text-xs text-slate-500 relative z-10">{sub}</p>
   </motion.div>
 );
@@ -72,7 +72,7 @@ const DevDashboard = () => {
       {/* Header */}
       <div>
         <p className="text-xs font-black uppercase tracking-[0.18em] mb-2" style={{ color: `${DEV_ACCENT}90` }}>Cote AI — Master Console</p>
-        <h1 className="text-4xl font-black text-white uppercase tracking-tight">Visão Geral</h1>
+        <h1 className="text-4xl font-black text-slate-900 uppercase tracking-tight">Visão Geral</h1>
         <p className="text-slate-500 text-sm mt-1">Monitoramento global da plataforma.</p>
       </div>
 
@@ -90,12 +90,12 @@ const DevDashboard = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5 }}
         className="rounded-2xl p-8 border"
-        style={{ background: 'rgba(10,10,30,0.8)', borderColor: `${DEV_ACCENT}20` }}
+        style={{ background: '#ffffff', borderColor: `${DEV_ACCENT}20` }}
       >
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center space-x-3">
             <Activity size={18} style={{ color: DEV_ACCENT }} />
-            <h3 className="text-xs font-black uppercase tracking-[0.18em] text-slate-400">Associações Recentes</h3>
+            <h3 className="text-xs font-black uppercase tracking-[0.18em] text-slate-600">Associações Recentes</h3>
           </div>
           <button
             onClick={() => navigate('/dev/associations')}
@@ -111,7 +111,7 @@ const DevDashboard = () => {
           {recentAssociations.length === 0 ? (
             <p className="text-slate-600 text-sm text-center py-8">Nenhuma associação cadastrada ainda.</p>
           ) : recentAssociations.map((a, i) => (
-            <div key={a.id} className="flex items-center justify-between p-4 rounded-xl border transition-all cursor-pointer hover:border-indigo-500/30 hover:bg-indigo-500/5" style={{ borderColor: 'rgba(255,255,255,0.05)', background: 'rgba(0,0,0,0.2)' }}
+            <div key={a.id} className="flex items-center justify-between p-4 rounded-xl border transition-all cursor-pointer hover:border-indigo-200 hover:bg-indigo-50" style={{ borderColor: '#e2e8f0', background: '#f8fafc' }}
               onClick={() => navigate('/dev/associations')}
             >
               <div className="flex items-center space-x-4">
@@ -119,12 +119,12 @@ const DevDashboard = () => {
                   {a.nome?.charAt(0)}
                 </div>
                 <div>
-                  <p className="text-white font-bold text-sm">{a.nome}</p>
+                  <p className="text-slate-900 font-bold text-sm">{a.nome}</p>
                   <p className="text-xs text-slate-600">slug: {a.slug}</p>
                 </div>
               </div>
               <div className="flex items-center space-x-3">
-                <span className={`text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded-md border ${a.status === 'active' ? 'text-emerald-400 border-emerald-500/30 bg-emerald-500/10' : 'text-red-400 border-red-500/30 bg-red-500/10'}`}>
+                <span className={`text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded-md border ${a.status === 'active' ? 'text-emerald-600 border-emerald-200 bg-emerald-50' : 'text-red-600 border-red-200 bg-red-50'}`}>
                   {a.status === 'active' ? 'Ativo' : 'Suspenso'}
                 </span>
                 <Globe size={14} className="text-slate-600" />

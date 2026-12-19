@@ -167,12 +167,12 @@ const DevAssociations = () => {
       <div className="flex items-end justify-between">
         <div>
           <p className="text-xs font-black uppercase tracking-[0.18em] mb-2" style={{ color: `${DEV_ACCENT}90` }}>Gestão de Clientes</p>
-          <h1 className="text-4xl font-black text-white uppercase tracking-tight">Associações</h1>
+          <h1 className="text-4xl font-black text-slate-900 uppercase tracking-tight">Associações</h1>
           <p className="text-slate-500 text-sm mt-1">{associations.length} cliente(s) cadastrado(s) na plataforma.</p>
         </div>
         <button
           onClick={openCreate}
-          className="flex items-center space-x-2 px-5 py-3 rounded-xl font-black text-sm text-white transition-all hover:scale-105 active:scale-95 border"
+          className="flex items-center space-x-2 px-5 py-3 rounded-xl font-black text-sm text-slate-900 transition-all hover:scale-105 active:scale-95 border"
           style={{ backgroundColor: DEV_ACCENT, borderColor: `${DEV_ACCENT}60`, boxShadow: `0 0 20px ${DEV_ACCENT}30` }}
         >
           <Plus size={16} />
@@ -183,7 +183,7 @@ const DevAssociations = () => {
       {/* Success toast */}
       <AnimatePresence>
         {successMsg && (
-          <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex items-center space-x-3 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 rounded-xl px-5 py-3 text-sm font-bold">
+          <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex items-center space-x-3 bg-emerald-50 border border-emerald-200 text-emerald-600 rounded-xl px-5 py-3 text-sm font-bold">
             <CheckCircle2 size={16} />
             <span>{successMsg}</span>
           </motion.div>
@@ -198,9 +198,9 @@ const DevAssociations = () => {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Buscar por nome ou slug..."
-          className="w-full bg-black/40 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-white placeholder:text-slate-700 focus:outline-none transition-all text-sm max-w-sm"
+          className="w-full bg-slate-100/90 border border-slate-200 rounded-xl pl-10 pr-4 py-3 text-slate-900 placeholder:text-slate-700 focus:outline-none transition-all text-sm max-w-sm"
           onFocus={(e) => e.target.style.borderColor = `${DEV_ACCENT}50`}
-          onBlur={(e) => e.target.style.borderColor = 'rgba(255,255,255,0.1)'}
+          onBlur={(e) => e.target.style.borderColor = '#e2e8f0'}
         />
       </div>
 
@@ -210,7 +210,7 @@ const DevAssociations = () => {
           <Loader2 className="animate-spin w-8 h-8" style={{ color: DEV_ACCENT }} />
         </div>
       ) : (
-        <div className="rounded-2xl overflow-hidden border" style={{ borderColor: `${DEV_ACCENT}18`, background: 'rgba(10,10,30,0.8)' }}>
+        <div className="rounded-2xl overflow-hidden border" style={{ borderColor: `${DEV_ACCENT}18`, background: '#ffffff' }}>
           {filtered.length === 0 ? (
             <div className="text-center py-16 text-slate-600">
               <Building2 size={40} className="mx-auto mb-4 opacity-30" />
@@ -227,14 +227,14 @@ const DevAssociations = () => {
               </thead>
               <tbody>
                 {filtered.map((a, i) => (
-                  <tr key={a.id} className="border-b transition-colors hover:bg-white/[0.02]" style={{ borderColor: `${DEV_ACCENT}08` }}>
+                  <tr key={a.id} className="border-b transition-colors hover:bg-slate-100/80" style={{ borderColor: `${DEV_ACCENT}08` }}>
                     <td className="px-5 py-4">
                       <div className="flex items-center space-x-3">
                         <div className="w-8 h-8 rounded-lg flex items-center justify-center font-black text-sm border" style={{ backgroundColor: `${themeColor(a.tema_cor || 'blue')}15`, borderColor: `${themeColor(a.tema_cor || 'blue')}30`, color: themeColor(a.tema_cor || 'blue') }}>
                           {a.nome.charAt(0)}
                         </div>
                         <div>
-                          <p className="text-white font-bold text-sm">{a.nome}</p>
+                          <p className="text-slate-900 font-bold text-sm">{a.nome}</p>
                           {a.admin_email && <p className="text-xs text-slate-600">{a.admin_email}</p>}
                         </div>
                       </div>
@@ -247,31 +247,31 @@ const DevAssociations = () => {
                       </div>
                     </td>
                     <td className="px-5 py-4">
-                      <div className="flex items-center space-x-1 text-slate-400 text-sm">
+                      <div className="flex items-center space-x-1 text-slate-600 text-sm">
                         <Users size={13} />
                         <span>{consultantCounts[a.id] || 0}</span>
                       </div>
                     </td>
                     <td className="px-5 py-4">
-                      <div className="flex items-center space-x-1 text-slate-400 text-sm">
+                      <div className="flex items-center space-x-1 text-slate-600 text-sm">
                         <FileText size={13} />
                         <span>{quoteCounts[a.id] || 0}</span>
                       </div>
                     </td>
                     <td className="px-5 py-4">
-                      <span className={`text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded-md border ${a.status === 'active' ? 'text-emerald-400 border-emerald-500/30 bg-emerald-500/10' : 'text-red-400 border-red-500/30 bg-red-500/10'}`}>
+                      <span className={`text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded-md border ${a.status === 'active' ? 'text-emerald-600 border-emerald-200 bg-emerald-50' : 'text-red-600 border-red-200 bg-red-50'}`}>
                         {a.status === 'active' ? 'Ativo' : 'Suspenso'}
                       </span>
                     </td>
                     <td className="px-5 py-4">
                       <div className="flex items-center space-x-2">
-                        <button onClick={() => handleSeed(a.id, a.nome)} className={`p-1.5 rounded-lg transition-all text-slate-500 hover:text-indigo-400 hover:bg-indigo-500/10`} title="Popular Dados Demo">
+                        <button onClick={() => handleSeed(a.id, a.nome)} className={`p-1.5 rounded-lg transition-all text-slate-500 hover:text-indigo-600 hover:bg-indigo-50`} title="Popular Dados Demo">
                           {seedingId === a.id ? <Loader2 size={14} className="animate-spin" /> : <Database size={14} />}
                         </button>
-                        <button onClick={() => openEdit(a)} className="p-1.5 rounded-lg text-slate-500 hover:text-white hover:bg-white/5 transition-all" title="Editar">
+                        <button onClick={() => openEdit(a)} className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-all" title="Editar">
                           <Edit3 size={14} />
                         </button>
-                        <button onClick={() => toggleStatus(a)} className={`p-1.5 rounded-lg transition-all ${a.status === 'active' ? 'text-slate-500 hover:text-amber-400 hover:bg-amber-500/10' : 'text-emerald-500 hover:bg-emerald-500/10'}`} title={a.status === 'active' ? 'Suspender' : 'Reativar'}>
+                        <button onClick={() => toggleStatus(a)} className={`p-1.5 rounded-lg transition-all ${a.status === 'active' ? 'text-slate-500 hover:text-amber-600 hover:bg-amber-50' : 'text-emerald-500 hover:bg-emerald-50'}`} title={a.status === 'active' ? 'Suspender' : 'Reativar'}>
                           <Power size={14} />
                         </button>
                       </div>
@@ -292,7 +292,7 @@ const DevAssociations = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 flex items-center justify-center p-4"
-            style={{ background: 'rgba(0,0,0,0.8)', backdropFilter: 'blur(8px)' }}
+            style={{ background: 'rgba(15,23,42,0.12)', backdropFilter: 'blur(8px)' }}
             onClick={(e) => { if (e.target === e.currentTarget) setShowModal(false); }}
           >
             <motion.div
@@ -300,19 +300,19 @@ const DevAssociations = () => {
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.95, y: 20 }}
               className="w-full max-w-2xl rounded-3xl overflow-hidden border max-h-[90vh] overflow-y-auto"
-              style={{ background: '#0A0A1E', borderColor: `${DEV_ACCENT}30` }}
+              style={{ background: '#ffffff', borderColor: `${DEV_ACCENT}30` }}
             >
               <div className="h-px w-full" style={{ background: `linear-gradient(to right, transparent, ${DEV_ACCENT}70, transparent)` }} />
               <div className="p-8">
                 <div className="flex items-center justify-between mb-8">
-                  <h2 className="text-xl font-black text-white">{editTarget ? 'Editar Associação' : 'Nova Associação'}</h2>
-                  <button onClick={() => setShowModal(false)} className="text-slate-500 hover:text-white transition-colors p-1">
+                  <h2 className="text-xl font-black text-slate-900">{editTarget ? 'Editar Associação' : 'Nova Associação'}</h2>
+                  <button onClick={() => setShowModal(false)} className="text-slate-500 hover:text-slate-900 transition-colors p-1">
                     <X size={20} />
                   </button>
                 </div>
 
                 {errorMsg && (
-                  <div className="flex items-center space-x-3 bg-red-500/10 border border-red-500/30 text-red-400 rounded-xl px-4 py-3 text-sm mb-6">
+                  <div className="flex items-center space-x-3 bg-red-50 border border-red-200 text-red-600 rounded-xl px-4 py-3 text-sm mb-6">
                     <AlertTriangle size={16} />
                     <span>{errorMsg}</span>
                   </div>
@@ -337,9 +337,9 @@ const DevAssociations = () => {
                           onChange={(e) => setForm(f => ({ ...f, [key]: e.target.value }))}
                           placeholder={placeholder}
                           required={required}
-                          className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-slate-700 focus:outline-none text-sm transition-all"
+                          className="w-full bg-slate-100/90 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 placeholder:text-slate-700 focus:outline-none text-sm transition-all"
                           onFocus={(e) => e.target.style.borderColor = `${DEV_ACCENT}50`}
-                          onBlur={(e) => e.target.style.borderColor = 'rgba(255,255,255,0.1)'}
+                          onBlur={(e) => e.target.style.borderColor = '#e2e8f0'}
                         />
                       </div>
                     ))}
@@ -356,9 +356,9 @@ const DevAssociations = () => {
                           onClick={() => setForm(f => ({ ...f, tema_cor: t.id }))}
                           className="flex items-center space-x-2 px-3 py-2 rounded-lg border transition-all text-sm"
                           style={{
-                            borderColor: form.tema_cor === t.id ? t.hex : 'rgba(255,255,255,0.1)',
+                            borderColor: form.tema_cor === t.id ? t.hex : '#e2e8f0',
                             backgroundColor: form.tema_cor === t.id ? `${t.hex}15` : 'transparent',
-                            color: form.tema_cor === t.id ? t.hex : 'rgba(148,163,184,0.7)',
+                            color: form.tema_cor === t.id ? t.hex : '#64748b',
                           }}
                         >
                           <div className="w-3 h-3 rounded-full" style={{ backgroundColor: t.hex }} />
@@ -368,14 +368,14 @@ const DevAssociations = () => {
                     </div>
                   </div>
 
-                  <div className="flex justify-end space-x-3 pt-4 border-t border-white/5">
-                    <button type="button" onClick={() => setShowModal(false)} className="px-5 py-2.5 rounded-xl text-sm font-bold text-slate-400 hover:text-white transition-colors border border-white/10 hover:border-white/20">
+                  <div className="flex justify-end space-x-3 pt-4 border-t border-slate-200">
+                    <button type="button" onClick={() => setShowModal(false)} className="px-5 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors border border-slate-200 hover:border-slate-300">
                       Cancelar
                     </button>
                     <button
                       type="submit"
                       disabled={saving}
-                      className="px-6 py-2.5 rounded-xl text-sm font-black text-white flex items-center space-x-2 border transition-all"
+                      className="px-6 py-2.5 rounded-xl text-sm font-black text-slate-900 flex items-center space-x-2 border transition-all"
                       style={{ backgroundColor: DEV_ACCENT, borderColor: `${DEV_ACCENT}60`, opacity: saving ? 0.6 : 1 }}
                     >
                       {saving ? <Loader2 size={15} className="animate-spin" /> : <CheckCircle2 size={15} />}

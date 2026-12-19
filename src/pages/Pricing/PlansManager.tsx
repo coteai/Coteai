@@ -183,7 +183,7 @@ const PlansManager = ({ associationId, groupId, baseType = 'carro' }: { associat
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
-          <p className="text-zinc-400 text-sm">
+          <p className="text-slate-600 text-sm">
             Planos configurados para o grupo selecionado. Cada plano pode ter coberturas exclusivas.
           </p>
         </div>
@@ -194,13 +194,13 @@ const PlansManager = ({ associationId, groupId, baseType = 'carro' }: { associat
 
       {loading ? (
         <div className="flex items-center justify-center h-40">
-          <Loader2 size={36} className="animate-spin text-zinc-300" />
+          <Loader2 size={36} className="animate-spin text-slate-700" />
         </div>
       ) : plans.length === 0 ? (
         <div className="glass-panel p-16 text-center">
-          <ShieldCheck size={48} className="text-zinc-600 mx-auto mb-4" />
-          <h3 className="text-white font-bold text-xl mb-2">Nenhum plano criado</h3>
-          <p className="text-zinc-500 mb-6">Crie os planos desta categoria para que apareçam na Importação e no Gerador de Cotações.</p>
+          <ShieldCheck size={48} className="text-slate-400 mx-auto mb-4" />
+          <h3 className="text-slate-900 font-bold text-xl mb-2">Nenhum plano criado</h3>
+          <p className="text-slate-500 mb-6">Crie os planos desta categoria para que apareçam na Importação e no Gerador de Cotações.</p>
           <button onClick={openNew} className="premium-button flex items-center space-x-2 mx-auto">
             <Plus size={18} /> <span>Criar Primeiro Plano</span>
           </button>
@@ -213,35 +213,35 @@ const PlansManager = ({ associationId, groupId, baseType = 'carro' }: { associat
             >
               <div className="p-5 flex items-center justify-between">
                 <div className="flex items-center space-x-4">
-                  <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${plan.ativo ? 'bg-white/500/20 border border-white/500/40' : 'bg-white/5 border border-white/10'}`}>
-                    <ShieldCheck size={18} className={plan.ativo ? 'text-zinc-300' : 'text-zinc-600'} />
+                  <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${plan.ativo ? 'bg-blue-50 border border-blue-200' : 'bg-slate-50 border border-slate-200'}`}>
+                    <ShieldCheck size={18} className={plan.ativo ? 'text-blue-600' : 'text-slate-400'} />
                   </div>
                   <div>
                     <div className="flex items-center space-x-2">
-                      <h3 className="text-white font-black text-base">{plan.nome}</h3>
-                      {!plan.ativo && <span className="text-xs bg-red-500/20 text-red-400 border border-red-500/30 px-2 py-0.5 rounded font-bold">INATIVO</span>}
+                      <h3 className="text-slate-900 font-black text-base">{plan.nome}</h3>
+                      {!plan.ativo && <span className="text-xs bg-red-50 text-red-600 border border-red-200 px-2 py-0.5 rounded font-bold">INATIVO</span>}
                     </div>
-                    <p className="text-sm text-zinc-500">{plan.descricao || 'Sem descrição'}</p>
-                    <p className="text-xs text-zinc-600 mt-1">{plan.coberturas?.length || 0} cobertura(s)</p>
+                    <p className="text-sm text-slate-500">{plan.descricao || 'Sem descrição'}</p>
+                    <p className="text-xs text-slate-400 mt-1">{plan.coberturas?.length || 0} cobertura(s)</p>
                   </div>
                 </div>
 
                 <div className="flex items-center space-x-2">
                   <button onClick={() => setExpandedPlan(expandedPlan === plan.id ? null : plan.id!)}
-                    className="p-2 text-zinc-500 hover:text-white bg-white/5 rounded-lg hover:bg-white/10 transition-all">
+                    className="p-2 text-slate-500 hover:text-slate-900 bg-slate-50 rounded-lg hover:bg-slate-100 transition-all">
                     {expandedPlan === plan.id ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                   </button>
                   <button onClick={() => toggleActive(plan)}
-                    className={`p-2 rounded-lg transition-all ${plan.ativo ? 'text-zinc-300 bg-white/500/10 hover:bg-red-500/10 hover:text-red-400' : 'text-zinc-500 bg-white/5 hover:bg-white/500/10 hover:text-zinc-300'}`}
+                    className={`p-2 rounded-lg transition-all ${plan.ativo ? 'text-blue-600 bg-blue-50 hover:bg-red-50 hover:text-red-600' : 'text-slate-500 bg-slate-50 hover:bg-blue-50 hover:text-blue-600'}`}
                     title={plan.ativo ? 'Desativar' : 'Ativar'}>
                     <CheckCircle size={16} />
                   </button>
                   <button onClick={() => openEdit(plan)}
-                    className="p-2 text-zinc-300 bg-white/500/10 rounded-lg hover:bg-white/500/20 transition-all">
+                    className="p-2 text-blue-600 bg-blue-50 rounded-lg hover:bg-blue-100 transition-all">
                     <Edit3 size={16} />
                   </button>
                   <button onClick={() => handleDelete(plan.id!)}
-                    className="p-2 text-red-400 bg-red-500/10 rounded-lg hover:bg-red-500/20 transition-all">
+                    className="p-2 text-red-600 bg-red-50 rounded-lg hover:bg-red-50 transition-all">
                     <Trash2 size={16} />
                   </button>
                 </div>
@@ -251,14 +251,14 @@ const PlansManager = ({ associationId, groupId, baseType = 'carro' }: { associat
               <AnimatePresence>
                 {expandedPlan === plan.id && (
                   <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}
-                    className="border-t border-white/5 px-5 pb-5 pt-4 overflow-hidden">
+                    className="border-t border-slate-200 px-5 pb-5 pt-4 overflow-hidden">
                     {plan.coberturas?.length === 0 ? (
-                      <p className="text-zinc-600 text-sm">Nenhuma cobertura configurada neste plano.</p>
+                      <p className="text-slate-400 text-sm">Nenhuma cobertura configurada neste plano.</p>
                     ) : (
                       <div className="flex flex-wrap gap-2">
                         {(plan.coberturas as Coverage[]).map((cov) => (
-                          <span key={cov.key} className="flex items-center space-x-1.5 px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-sm text-zinc-300 font-medium">
-                            <CheckCircle size={13} className="text-zinc-300" />
+                          <span key={cov.key} className="flex items-center space-x-1.5 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-700 font-medium">
+                            <CheckCircle size={13} className="text-slate-700" />
                             <span>{getCoverageDisplay(cov)}</span>
                           </span>
                         ))}
@@ -276,18 +276,18 @@ const PlansManager = ({ associationId, groupId, baseType = 'carro' }: { associat
       <AnimatePresence>
         {editingPlan && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-white backdrop-blur-sm">
             <motion.div initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, y: 20 }}
-              className="bg-zinc-950 border border-white/10 shadow-[0_0_60px_rgba(34,211,238,0.1)] rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden relative">
+              className="bg-white border border-slate-200 shadow-[0_0_60px_rgba(34,211,238,0.1)] rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden relative">
               <div className="absolute top-0 w-full h-1 bg-gradient-to-r from-cyan-400 to-indigo-500"></div>
 
               {/* Header */}
-              <div className="p-6 border-b border-white/10 flex justify-between items-center shrink-0">
+              <div className="p-6 border-b border-slate-200 flex justify-between items-center shrink-0">
                 <div>
-                  <h3 className="text-lg font-black text-white">{editingPlan.id ? 'Editar Plano' : 'Novo Plano'}</h3>
-                  <p className="text-sm text-zinc-300 font-medium">Novo Plano</p>
+                  <h3 className="text-lg font-black text-slate-900">{editingPlan.id ? 'Editar Plano' : 'Novo Plano'}</h3>
+                  <p className="text-sm text-slate-700 font-medium">Novo Plano</p>
                 </div>
-                <button onClick={() => setEditingPlan(null)} className="p-2 text-zinc-400 hover:text-white bg-white/5 rounded-full hover:bg-red-500/20 transition-all">
+                <button onClick={() => setEditingPlan(null)} className="p-2 text-slate-600 hover:text-slate-900 bg-slate-50 rounded-full hover:bg-red-50 transition-all">
                   <X size={20} />
                 </button>
               </div>
@@ -295,7 +295,7 @@ const PlansManager = ({ associationId, groupId, baseType = 'carro' }: { associat
               {/* Body */}
               <div className="p-6 overflow-y-auto flex-1 space-y-6">
                 {error && (
-                  <div className="flex items-center space-x-2 bg-red-500/10 border border-red-500/30 text-red-400 rounded-xl px-4 py-3 text-sm">
+                  <div className="flex items-center space-x-2 bg-red-50 border border-red-200 text-red-600 rounded-xl px-4 py-3 text-sm">
                     <AlertCircle size={16} className="shrink-0" /><span>{error}</span>
                   </div>
                 )}
@@ -303,56 +303,56 @@ const PlansManager = ({ associationId, groupId, baseType = 'carro' }: { associat
                 {/* Nome, Descrição e Franquia */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-black text-zinc-500 uppercase tracking-widest mb-2">Nome do Plano *</label>
+                    <label className="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">Nome do Plano *</label>
                     <input type="text" value={editingPlan.nome}
                       onChange={e => setEditingPlan({ ...editingPlan, nome: e.target.value })}
                       placeholder="Ex: Moto VIP, Básico, Ouro..."
-                      className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/30 transition-colors"
+                      className="w-full bg-slate-100/90 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 focus:outline-none focus:border-slate-300 transition-colors"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-black text-zinc-500 uppercase tracking-widest mb-2">Descrição</label>
+                    <label className="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">Descrição</label>
                     <input type="text" value={editingPlan.descricao}
                       onChange={e => setEditingPlan({ ...editingPlan, descricao: e.target.value })}
                       placeholder="Ex: Proteção completa com assistência"
-                      className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/30 transition-colors"
+                      className="w-full bg-slate-100/90 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 focus:outline-none focus:border-slate-300 transition-colors"
                     />
                   </div>
                 </div>
 
                 {/* Franquia */}
-                <div className="flex items-end gap-4 p-4 rounded-xl bg-rose-500/5 border border-rose-500/20">
+                <div className="flex items-end gap-4 p-4 rounded-xl bg-rose-50 border border-rose-200">
                   <div className="flex-1">
-                    <label className="block text-xs font-black text-rose-400 uppercase tracking-widest mb-1">Franquia (%)</label>
-                    <p className="text-xs text-zinc-500 mb-2">Ao salvar, este valor será aplicado automaticamente em <span className="text-zinc-300 font-bold">todas</span> as faixas de preço deste plano na Matriz.</p>
+                    <label className="block text-xs font-black text-rose-600 uppercase tracking-widest mb-1">Franquia (%)</label>
+                    <p className="text-xs text-slate-500 mb-2">Ao salvar, este valor será aplicado automaticamente em <span className="text-slate-700 font-bold">todas</span> as faixas de preço deste plano na Matriz.</p>
                     <input
                       type="text"
                       inputMode="decimal"
                       value={editingPlan.franquia_percentual ?? ''}
                       onChange={e => setEditingPlan({ ...editingPlan, franquia_percentual: e.target.value })}
                       placeholder="Ex: 4 ou 8.5"
-                      className="w-40 bg-black/60 border border-rose-500/30 rounded-xl px-4 py-3 text-rose-300 font-mono font-bold focus:outline-none focus:border-rose-400 transition-colors text-center text-lg"
+                      className="w-40 bg-slate-100/90 border border-rose-200 rounded-xl px-4 py-3 text-rose-700 font-mono font-bold focus:outline-none focus:border-rose-400 transition-colors text-center text-lg"
                     />
                   </div>
                   <div className="text-right shrink-0">
-                    <span className="text-rose-300 font-black text-3xl">{editingPlan.franquia_percentual || '—'}<span className="text-lg text-rose-500">%</span></span>
+                    <span className="text-rose-700 font-black text-3xl">{editingPlan.franquia_percentual || '—'}<span className="text-lg text-rose-500">%</span></span>
                   </div>
                 </div>
 
                 {/* Coberturas */}
                 <div>
-                  <label className="block text-xs font-black text-zinc-500 uppercase tracking-widest mb-4">Coberturas Incluídas</label>
+                  <label className="block text-xs font-black text-slate-500 uppercase tracking-widest mb-4">Coberturas Incluídas</label>
                   <div className="space-y-2">
                     {COVERAGE_CATALOG.map((item) => {
                       const active = hasCoverage(item.key);
                       const covData = editingPlan.coberturas.find(c => c.key === item.key);
                       return (
-                        <div key={item.key} className={`flex items-center justify-between p-3 rounded-xl border transition-all ${active ? 'bg-white/500/5 border-white/500/30' : 'bg-white/[0.02] border-white/5 hover:border-white/15'}`}>
+                        <div key={item.key} className={`flex items-center justify-between p-3 rounded-xl border transition-all ${active ? 'bg-blue-50/70 border-blue-200' : 'bg-slate-50/80 border-slate-200 hover:border-slate-300'}`}>
                           <button onClick={() => toggleCoverage(item)} className="flex items-center space-x-3 flex-1 text-left">
-                            <div className={`w-5 h-5 rounded-md flex items-center justify-center border-2 transition-all shrink-0 ${active ? 'bg-white/500 border-white/500' : 'border-white/20'}`}>
-                              {active && <CheckCircle size={12} className="text-black" />}
+                            <div className={`w-5 h-5 rounded-md flex items-center justify-center border-2 transition-all shrink-0 ${active ? 'bg-blue-600 border-blue-600' : 'border-slate-300'}`}>
+                              {active && <CheckCircle size={12} className="text-white" />}
                             </div>
-                            <span className={`text-sm font-semibold ${active ? 'text-white' : 'text-zinc-400'}`}>{item.label}</span>
+                            <span className={`text-sm font-semibold ${active ? 'text-slate-900' : 'text-slate-600'}`}>{item.label}</span>
                           </button>
                           {active && item.hasParam && (
                             <div className="flex items-center space-x-2 ml-4 shrink-0 w-1/2">
@@ -361,9 +361,9 @@ const PlansManager = ({ associationId, groupId, baseType = 'carro' }: { associat
                                 value={covData?.param || ''}
                                 onChange={e => updateParam(item.key, e.target.value)}
                                 placeholder={item.placeholder}
-                                className="w-full bg-black/60 border border-white/10 rounded-lg px-3 py-1.5 text-white text-xs focus:outline-none focus:border-white/30 font-mono text-center"
+                                className="w-full bg-slate-100/90 border border-slate-200 rounded-lg px-3 py-1.5 text-slate-900 text-xs focus:outline-none focus:border-slate-300 font-mono text-center"
                               />
-                              {item.unit && <span className="text-zinc-500 text-xs font-bold uppercase">{item.unit}</span>}
+                              {item.unit && <span className="text-slate-500 text-xs font-bold uppercase">{item.unit}</span>}
                             </div>
                           )}
                         </div>
@@ -374,9 +374,9 @@ const PlansManager = ({ associationId, groupId, baseType = 'carro' }: { associat
               </div>
 
               {/* Footer */}
-              <div className="p-6 border-t border-white/10 bg-black/30 shrink-0 flex justify-between items-center">
+              <div className="p-6 border-t border-slate-200 bg-slate-50 shrink-0 flex justify-between items-center">
                 <div className="flex items-center space-x-3">
-                  <span className="text-zinc-500 text-sm">{editingPlan.coberturas.length} cobertura(s) selecionada(s)</span>
+                  <span className="text-slate-500 text-sm">{editingPlan.coberturas.length} cobertura(s) selecionada(s)</span>
                 </div>
                 <button onClick={handleSave} disabled={saving || !editingPlan.nome.trim()} className="premium-button flex items-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed">
                   {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}

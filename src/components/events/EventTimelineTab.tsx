@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Check, ChevronRight, Clock } from 'lucide-react';
 import type { Evento, EventoEtapaConfig, EventoHistorico } from '../../types/events';
 
@@ -45,13 +45,13 @@ export const EventTimelineTab: React.FC<Props> = ({
   return (
     <div className="space-y-6">
       {/* Stepper Visual */}
-      <div className="glass-card p-4 sm:p-6 rounded-2xl border border-white/5 bg-white/[0.02]">
+      <div className="glass-card p-4 sm:p-6 rounded-2xl border border-slate-200 bg-slate-50/80">
         <div className="flex items-center justify-between gap-2 mb-4 sm:mb-6">
-          <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-slate-600">
             Fluxo de Etapas do Sinistro
           </h4>
           {!readOnly && (
-            <span className="text-[10px] text-zinc-500">Toque para selecionar</span>
+            <span className="text-[10px] text-slate-500">Toque para selecionar</span>
           )}
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
@@ -67,24 +67,24 @@ export const EventTimelineTab: React.FC<Props> = ({
                 onClick={() => !readOnly && setSelectedEtapaId(et.id)}
                 className={`flex flex-col items-center p-3 rounded-xl border text-center transition-all ${
                   isCurrent
-                    ? 'border-blue-500 bg-blue-500/10 shadow-[0_0_15px_rgba(59,130,246,0.3)]'
+                    ? 'border-blue-500 bg-blue-50 shadow-[0_0_15px_rgba(59,130,246,0.3)]'
                     : isSelected
-                    ? 'border-amber-400/60 bg-amber-400/10 text-white'
+                    ? 'border-amber-400/60 bg-amber-400/10 text-slate-900'
                     : isPassed
-                    ? 'border-emerald-500/40 bg-emerald-500/5 text-zinc-300'
-                    : 'border-white/5 bg-white/[0.01] text-zinc-500 hover:border-white/15'
+                    ? 'border-emerald-200 bg-emerald-50 text-slate-700'
+                    : 'border-slate-200 bg-slate-50/80 text-slate-500 hover:border-slate-300'
                 } ${readOnly ? 'cursor-default' : 'cursor-pointer active:scale-95'}`}
                 style={isCurrent ? { borderColor: accentHex, backgroundColor: `${accentHex}15` } : {}}
               >
                 <div
                   className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold mb-2 ${
                     isCurrent
-                      ? 'bg-white text-black'
+                      ? 'bg-blue-600 text-white shadow-sm'
                       : isSelected
-                      ? 'bg-amber-400 text-black'
+                      ? 'bg-amber-400 text-white'
                       : isPassed
-                      ? 'bg-emerald-500/20 text-emerald-400'
-                      : 'bg-white/5 text-zinc-500'
+                      ? 'bg-emerald-50 text-emerald-600'
+                      : 'bg-slate-50 text-slate-500'
                   }`}
                 >
                   {isPassed && !isCurrent ? <Check size={14} /> : idx + 1}
@@ -98,18 +98,18 @@ export const EventTimelineTab: React.FC<Props> = ({
 
       {/* Avançar Etapa */}
       {!readOnly && (
-        <div className="glass-card p-4 sm:p-5 rounded-2xl border border-white/5 bg-white/[0.02] space-y-3">
-          <h4 className="text-xs font-bold uppercase tracking-wider text-white flex items-center space-x-2">
+        <div className="glass-card p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/80 space-y-3">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 flex items-center space-x-2">
             <ChevronRight size={16} style={{ color: accentHex }} />
             <span>Tramitar / Avançar para Nova Etapa</span>
           </h4>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="text-[11px] text-zinc-400 block mb-1">Selecionar Etapa:</label>
+              <label className="text-[11px] text-slate-600 block mb-1">Selecionar Etapa:</label>
               <select
                 value={selectedEtapaId}
                 onChange={(e) => setSelectedEtapaId(e.target.value)}
-                className="w-full bg-black/50 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+                className="w-full bg-slate-100/90 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none"
               >
                 {etapas.map((et) => (
                   <option key={et.id} value={et.id}>
@@ -119,20 +119,20 @@ export const EventTimelineTab: React.FC<Props> = ({
               </select>
             </div>
             <div className="sm:col-span-2">
-              <label className="text-[11px] text-zinc-400 block mb-1">Observação do Histórico:</label>
+              <label className="text-[11px] text-slate-600 block mb-1">Observação do Histórico:</label>
               <div className="flex flex-col sm:flex-row gap-2">
                 <input
                   type="text"
                   placeholder="Ex: Peças conferidas na oficina e veículo desmontado..."
                   value={observacao}
                   onChange={(e) => setObservacao(e.target.value)}
-                  className="flex-1 min-w-0 bg-black/50 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+                  className="flex-1 min-w-0 bg-slate-100/90 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none"
                 />
                 <button
                   type="button"
                   disabled={loading}
                   onClick={handleAdvance}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-white transition-all shadow-md shrink-0 disabled:opacity-50"
+                  className="px-4 py-2 rounded-xl text-xs font-bold text-slate-900 transition-all shadow-md shrink-0 disabled:opacity-50"
                   style={{ backgroundColor: accentHex }}
                 >
                   {loading ? 'Gravando...' : 'Avançar'}
@@ -145,31 +145,31 @@ export const EventTimelineTab: React.FC<Props> = ({
 
       {/* Histórico Cronológico */}
       <div className="space-y-3">
-        <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+        <h4 className="text-xs font-bold uppercase tracking-wider text-slate-600">
           Histórico Cronológico de Atualizações
         </h4>
         <div className="space-y-2">
           {historico.length === 0 ? (
-            <p className="text-xs text-zinc-500 py-4 text-center">Nenhum histórico registrado.</p>
+            <p className="text-xs text-slate-500 py-4 text-center">Nenhum histórico registrado.</p>
           ) : (
             historico.map((h) => (
               <div
                 key={h.id}
-                className="p-3.5 rounded-xl border border-white/5 bg-white/[0.015] flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
               >
                 <div className="flex items-start space-x-3">
-                  <div className="p-1.5 rounded-lg bg-white/5 text-zinc-300 mt-0.5">
+                  <div className="p-1.5 rounded-lg bg-slate-50 text-slate-700 mt-0.5">
                     <Clock size={14} />
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-white">
+                    <p className="text-xs font-bold text-slate-900">
                       {h.etapa?.nome || 'Atualização de Etapa'}{' '}
-                      <span className="text-[10px] text-zinc-400 font-normal">por {h.usuario_id || 'Sistema'}</span>
+                      <span className="text-[10px] text-slate-600 font-normal">por {h.usuario_id || 'Sistema'}</span>
                     </p>
-                    {h.observacao && <p className="text-xs text-zinc-300 mt-0.5">{h.observacao}</p>}
+                    {h.observacao && <p className="text-xs text-slate-700 mt-0.5">{h.observacao}</p>}
                   </div>
                 </div>
-                <span className="text-[10px] font-mono text-zinc-500 whitespace-nowrap">
+                <span className="text-[10px] font-mono text-slate-500 whitespace-nowrap">
                   {new Date(h.criado_em).toLocaleString('pt-BR')}
                 </span>
               </div>

@@ -324,7 +324,7 @@ const FinanceManager: React.FC = () => {
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
-            className="fixed top-16 right-6 z-50 px-4 py-3 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold shadow-2xl backdrop-blur-xl flex items-center gap-2"
+            className="fixed top-16 right-6 z-50 px-4 py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold shadow-2xl backdrop-blur-xl flex items-center gap-2"
           >
             <CheckCircle2 size={15} />
             <span>{toastMsg}</span>
@@ -335,8 +335,8 @@ const FinanceManager: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p className="premium-label mb-1 text-slate-400">Controladoria &amp; Caixa da Associação</p>
-          <h1 className="premium-title text-2xl md:text-4xl uppercase tracking-tighter text-white">
+          <p className="premium-label mb-1 text-slate-600">Controladoria &amp; Caixa da Associação</p>
+          <h1 className="premium-title text-2xl md:text-4xl uppercase tracking-tighter text-slate-900">
             Gestão Financeira
           </h1>
         </div>
@@ -345,7 +345,7 @@ const FinanceManager: React.FC = () => {
             type="button"
             onClick={loadFinanceData}
             disabled={loading}
-            className="px-4 py-2.5 rounded-xl glass-card border border-white/10 text-xs font-bold text-zinc-300 hover:text-white flex items-center gap-2"
+            className="px-4 py-2.5 rounded-xl glass-card border border-slate-200 text-xs font-bold text-slate-700 hover:text-slate-900 flex items-center gap-2"
           >
             <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
             <span>Atualizar</span>
@@ -369,52 +369,52 @@ const FinanceManager: React.FC = () => {
         <>
           {/* 4 KPI Cards Principais */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="glass-card p-5 border border-emerald-500/20 bg-emerald-500/[0.04]">
+            <div className="glass-card p-5 border border-emerald-200 bg-emerald-500/[0.04]">
               <div className="flex items-center justify-between mb-3">
-                <span className="premium-label text-emerald-400">Receita Realizada</span>
-                <ArrowUpRight size={17} className="text-emerald-400" />
+                <span className="premium-label text-emerald-600">Receita Realizada</span>
+                <ArrowUpRight size={17} className="text-emerald-600" />
               </div>
-              <p className="text-2xl font-black font-mono text-white">{formatCurrency(totalEntradasPagas)}</p>
-              <p className="text-xs text-zinc-400 mt-1">Mensalidades + adesões liquidadas</p>
+              <p className="text-2xl font-black font-mono text-slate-900">{formatCurrency(totalEntradasPagas)}</p>
+              <p className="text-xs text-slate-600 mt-1">Mensalidades + adesões liquidadas</p>
             </div>
 
-            <div className="glass-card p-5 border border-amber-500/20 bg-amber-500/[0.04]">
+            <div className="glass-card p-5 border border-amber-200 bg-amber-500/[0.04]">
               <div className="flex items-center justify-between mb-3">
-                <span className="premium-label text-amber-400">A Receber / Atrasado</span>
-                <Clock size={17} className="text-amber-400" />
+                <span className="premium-label text-amber-600">A Receber / Atrasado</span>
+                <Clock size={17} className="text-amber-600" />
               </div>
-              <p className="text-2xl font-black font-mono text-white">{formatCurrency(totalReceberAberto)}</p>
-              <p className="text-xs text-rose-400 mt-1 font-semibold">
+              <p className="text-2xl font-black font-mono text-slate-900">{formatCurrency(totalReceberAberto)}</p>
+              <p className="text-xs text-rose-600 mt-1 font-semibold">
                 {qtdAtrasadas} em atraso ({formatCurrency(totalAtrasado)})
               </p>
             </div>
 
-            <div className="glass-card p-5 border border-rose-500/20 bg-rose-500/[0.04]">
+            <div className="glass-card p-5 border border-rose-200 bg-rose-500/[0.04]">
               <div className="flex items-center justify-between mb-3">
-                <span className="premium-label text-rose-400">Saídas &amp; Sinistros</span>
-                <ArrowDownRight size={17} className="text-rose-400" />
+                <span className="premium-label text-rose-600">Saídas &amp; Sinistros</span>
+                <ArrowDownRight size={17} className="text-rose-600" />
               </div>
-              <p className="text-2xl font-black font-mono text-white">
+              <p className="text-2xl font-black font-mono text-slate-900">
                 {formatCurrency(totalCustosOperacao)}
               </p>
-              <p className="text-xs text-zinc-400 mt-1">
+              <p className="text-xs text-slate-600 mt-1">
                 Eventos aprovados: {formatCurrency(custoEventosAprovados)}
               </p>
             </div>
 
-            <div className="glass-card p-5 border border-blue-500/30 bg-blue-500/[0.06]">
+            <div className="glass-card p-5 border border-blue-200 bg-blue-500/[0.06]">
               <div className="flex items-center justify-between mb-3">
-                <span className="premium-label text-blue-400">Saldo Líquido Operacional</span>
-                <TrendingUp size={17} className="text-blue-400" />
+                <span className="premium-label text-blue-600">Saldo Líquido Operacional</span>
+                <TrendingUp size={17} className="text-blue-600" />
               </div>
-              <p className="text-2xl font-black font-mono text-white">{formatCurrency(saldoLiquido)}</p>
-              <p className="text-xs text-emerald-400 mt-1 font-bold">Margem líquida: {margemPct}%</p>
+              <p className="text-2xl font-black font-mono text-slate-900">{formatCurrency(saldoLiquido)}</p>
+              <p className="text-xs text-emerald-600 mt-1 font-bold">Margem líquida: {margemPct}%</p>
             </div>
           </div>
 
           {/* Sub-abas */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
-            <div className="flex flex-wrap gap-1.5 bg-black/40 p-1 rounded-xl border border-white/10">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+            <div className="flex flex-wrap gap-1.5 bg-slate-100/90 p-1 rounded-xl border border-slate-200">
               {[
                 { id: 'fluxo', label: 'Resumo Completo & Fluxo', icon: <Wallet size={14} /> },
                 { id: 'receber', label: `Contas a Receber (${mensalidades.length})`, icon: <CreditCard size={14} /> },
@@ -428,7 +428,7 @@ const FinanceManager: React.FC = () => {
                   className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
                     activeTab === tab.id
                       ? 'bg-blue-600 text-white shadow-md'
-                      : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                   }`}
                 >
                   {tab.icon}
@@ -439,13 +439,13 @@ const FinanceManager: React.FC = () => {
 
             {(activeTab === 'receber' || activeTab === 'pagar') && (
               <div className="relative w-full sm:w-64">
-                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" />
+                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                 <input
                   type="text"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder="Buscar por nome, placa ou descrição..."
-                  className="w-full bg-black/40 border border-white/10 rounded-xl pl-8 pr-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500/50"
+                  className="w-full bg-slate-100/90 border border-slate-200 rounded-xl pl-8 pr-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-500/50"
                 />
               </div>
             )}
@@ -457,85 +457,85 @@ const FinanceManager: React.FC = () => {
               {/* Bloco 1: DRE Gerencial Completa + Gráfico */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* DRE Gerencial Completa (5 colunas) */}
-                <div className="lg:col-span-5 glass-card p-6 border border-white/10 flex flex-col justify-between">
+                <div className="lg:col-span-5 glass-card p-6 border border-slate-200 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-1">
-                      <h3 className="text-base font-extrabold text-white">Resumo Completo da Operação (DRE)</h3>
-                      <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/30">
+                      <h3 className="text-base font-extrabold text-slate-900">Resumo Completo da Operação (DRE)</h3>
+                      <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
                         Consolidado
                       </span>
                     </div>
-                    <p className="text-xs text-zinc-400 mb-4">Demonstrativo de receitas, sinistros, comissões e resultado líquido</p>
+                    <p className="text-xs text-slate-600 mb-4">Demonstrativo de receitas, sinistros, comissões e resultado líquido</p>
 
                     <div className="space-y-2 text-xs">
-                      <div className="flex justify-between items-center py-2 border-b border-white/5">
-                        <span className="text-zinc-300 font-semibold">(+) Receita Bruta Faturada / Prevista</span>
-                        <span className="font-mono font-bold text-white">{formatCurrency(receitaBrutaPrevista)}</span>
+                      <div className="flex justify-between items-center py-2 border-b border-slate-200">
+                        <span className="text-slate-700 font-semibold">(+) Receita Bruta Faturada / Prevista</span>
+                        <span className="font-mono font-bold text-slate-900">{formatCurrency(receitaBrutaPrevista)}</span>
                       </div>
-                      <div className="flex justify-between items-center py-1.5 pl-3 text-zinc-400">
+                      <div className="flex justify-between items-center py-1.5 pl-3 text-slate-600">
                         <span>• Mensalidades Liquidadas (Lote SGA)</span>
-                        <span className="font-mono text-emerald-400">{formatCurrency(totalMensalidadesLote)}</span>
+                        <span className="font-mono text-emerald-600">{formatCurrency(totalMensalidadesLote)}</span>
                       </div>
-                      <div className="flex justify-between items-center py-1.5 pl-3 text-zinc-400">
+                      <div className="flex justify-between items-center py-1.5 pl-3 text-slate-600">
                         <span>• Adesões Comerciais</span>
-                        <span className="font-mono text-emerald-400">{formatCurrency(totalAdesoes)}</span>
+                        <span className="font-mono text-emerald-600">{formatCurrency(totalAdesoes)}</span>
                       </div>
-                      <div className="flex justify-between items-center py-1.5 pl-3 border-b border-white/5 text-amber-300/90">
+                      <div className="flex justify-between items-center py-1.5 pl-3 border-b border-slate-200 text-amber-700/90">
                         <span>(-) Em Aberto / Inadimplência da Carteira</span>
                         <span className="font-mono">-{formatCurrency(totalReceberAberto)}</span>
                       </div>
 
-                      <div className="flex justify-between items-center py-2 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
-                        <span className="text-emerald-300 font-bold">(=) Receita Líquida Realizada</span>
-                        <span className="font-mono font-black text-emerald-300">{formatCurrency(totalEntradasPagas)}</span>
+                      <div className="flex justify-between items-center py-2 px-3 rounded-lg bg-emerald-50 border border-emerald-200">
+                        <span className="text-emerald-700 font-bold">(=) Receita Líquida Realizada</span>
+                        <span className="font-mono font-black text-emerald-700">{formatCurrency(totalEntradasPagas)}</span>
                       </div>
 
-                      <div className="flex justify-between items-center py-1.5 pl-3 text-zinc-300">
+                      <div className="flex justify-between items-center py-1.5 pl-3 text-slate-700">
                         <span>(-) Sinistros, Oficinas &amp; Peças</span>
-                        <span className="font-mono text-rose-300">-{formatCurrency(totalSinistrosLancamentos)}</span>
+                        <span className="font-mono text-rose-700">-{formatCurrency(totalSinistrosLancamentos)}</span>
                       </div>
-                      <div className="flex justify-between items-center py-1.5 pl-3 text-zinc-300">
+                      <div className="flex justify-between items-center py-1.5 pl-3 text-slate-700">
                         <span>(-) Assistência 24h &amp; Rastreadores</span>
-                        <span className="font-mono text-rose-300">-{formatCurrency(totalAssistenciaRastreador)}</span>
+                        <span className="font-mono text-rose-700">-{formatCurrency(totalAssistenciaRastreador)}</span>
                       </div>
-                      <div className="flex justify-between items-center py-1.5 pl-3 text-zinc-300">
+                      <div className="flex justify-between items-center py-1.5 pl-3 text-slate-700">
                         <span>(-) Comissões Comerciais (Equipe)</span>
-                        <span className="font-mono text-rose-300">-{formatCurrency(totalComissoesGeradas)}</span>
+                        <span className="font-mono text-rose-700">-{formatCurrency(totalComissoesGeradas)}</span>
                       </div>
-                      <div className="flex justify-between items-center py-1.5 pl-3 border-b border-white/5 text-zinc-300">
+                      <div className="flex justify-between items-center py-1.5 pl-3 border-b border-slate-200 text-slate-700">
                         <span>(-) Despesas Administrativas &amp; Outras</span>
-                        <span className="font-mono text-rose-300">-{formatCurrency(totalDespesasAdm + outrasSaidas)}</span>
+                        <span className="font-mono text-rose-700">-{formatCurrency(totalDespesasAdm + outrasSaidas)}</span>
                       </div>
 
-                      <div className="flex justify-between items-center py-2.5 px-3 rounded-xl bg-blue-500/15 border border-blue-500/35 mt-2">
+                      <div className="flex justify-between items-center py-2.5 px-3 rounded-xl bg-blue-50 border border-blue-500/35 mt-2">
                         <div>
-                          <span className="text-white font-extrabold block">(=) Resultado Líquido Realizado</span>
-                          <span className="text-[10px] text-blue-300">Margem operacional: {margemPct}%</span>
+                          <span className="text-slate-900 font-extrabold block">(=) Resultado Líquido Realizado</span>
+                          <span className="text-[10px] text-blue-700">Margem operacional: {margemPct}%</span>
                         </div>
-                        <span className="font-mono text-base font-black text-white">{formatCurrency(saldoLiquido)}</span>
+                        <span className="font-mono text-base font-black text-slate-900">{formatCurrency(saldoLiquido)}</span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
-                    <span className="text-zinc-400">Projeção após recebimentos no prazo:</span>
-                    <span className="font-mono font-bold text-blue-300">{formatCurrency(saldoProjetado)}</span>
+                  <div className="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs">
+                    <span className="text-slate-600">Projeção após recebimentos no prazo:</span>
+                    <span className="font-mono font-bold text-blue-700">{formatCurrency(saldoProjetado)}</span>
                   </div>
                 </div>
 
                 {/* Gráfico Comparativo Mensal (7 colunas) */}
-                <div className="lg:col-span-7 glass-card p-6 border border-white/10 flex flex-col justify-between">
+                <div className="lg:col-span-7 glass-card p-6 border border-slate-200 flex flex-col justify-between">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
                     <div>
-                      <h3 className="text-base font-extrabold text-white">Evolução de Receitas vs. Saídas</h3>
-                      <p className="text-xs text-zinc-400">Histórico consolidado dos últimos meses e comportamento do caixa</p>
+                      <h3 className="text-base font-extrabold text-slate-900">Evolução de Receitas vs. Saídas</h3>
+                      <p className="text-xs text-slate-600">Histórico consolidado dos últimos meses e comportamento do caixa</p>
                     </div>
                     <div className="flex items-center gap-3 text-xs">
-                      <span className="px-2.5 py-1 rounded-lg bg-black/40 border border-white/10 text-zinc-300 font-mono">
-                        Sinistralidade Caixa: <strong className="text-blue-400">{indiceSinistralidadeCaixa}%</strong>
+                      <span className="px-2.5 py-1 rounded-lg bg-slate-100/90 border border-slate-200 text-slate-700 font-mono">
+                        Sinistralidade Caixa: <strong className="text-blue-600">{indiceSinistralidadeCaixa}%</strong>
                       </span>
-                      <span className="px-2.5 py-1 rounded-lg bg-black/40 border border-white/10 text-zinc-300 font-mono">
-                        Adimplência: <strong className="text-emerald-400">{taxaAdimplenciaCarteira}%</strong>
+                      <span className="px-2.5 py-1 rounded-lg bg-slate-100/90 border border-slate-200 text-slate-700 font-mono">
+                        Adimplência: <strong className="text-emerald-600">{taxaAdimplenciaCarteira}%</strong>
                       </span>
                     </div>
                   </div>
@@ -543,7 +543,7 @@ const FinanceManager: React.FC = () => {
                   <div className="h-[310px] w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={cashFlowChart}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.06)" vertical={false} />
                         <XAxis dataKey="mes" tick={{ fill: '#94A3B8', fontSize: 11 }} axisLine={false} tickLine={false} />
                         <YAxis
                           tick={{ fill: '#94A3B8', fontSize: 11 }}
@@ -553,10 +553,10 @@ const FinanceManager: React.FC = () => {
                         />
                         <Tooltip
                           contentStyle={{
-                            backgroundColor: '#0B1120',
-                            borderColor: 'rgba(255,255,255,0.12)',
+                            backgroundColor: '#ffffff',
+                            borderColor: '#e2e8f0',
                             borderRadius: '12px',
-                            color: '#fff',
+                            color: '#0f172a',
                             fontSize: '12px',
                           }}
                           formatter={(value: any) => formatCurrency(Number(value))}
@@ -575,24 +575,24 @@ const FinanceManager: React.FC = () => {
                 {/* 1. Carteira de Cobranças */}
                 <div
                   onClick={() => setActiveTab('receber')}
-                  className="glass-card p-5 border border-white/10 hover:border-blue-500/40 cursor-pointer transition-all"
+                  className="glass-card p-5 border border-slate-200 hover:border-blue-200 cursor-pointer transition-all"
                 >
                   <div className="flex items-center justify-between mb-3">
-                    <span className="premium-label text-blue-400">Carteira de Mensalidades</span>
-                    <span className="text-[11px] font-bold text-blue-400">Abrir aba →</span>
+                    <span className="premium-label text-blue-600">Carteira de Mensalidades</span>
+                    <span className="text-[11px] font-bold text-blue-600">Abrir aba →</span>
                   </div>
                   <div className="space-y-2 text-xs">
                     <div className="flex justify-between">
-                      <span className="text-zinc-400">Pagas ({qtdPagas})</span>
-                      <span className="font-mono font-bold text-emerald-400">{formatCurrency(totalMensalidadesPagasCarteira)}</span>
+                      <span className="text-slate-600">Pagas ({qtdPagas})</span>
+                      <span className="font-mono font-bold text-emerald-600">{formatCurrency(totalMensalidadesPagasCarteira)}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-zinc-400">Em Aberto no Prazo ({qtdAbertas})</span>
-                      <span className="font-mono font-bold text-amber-300">{formatCurrency(totalEmAbertoNoPrazo)}</span>
+                      <span className="text-slate-600">Em Aberto no Prazo ({qtdAbertas})</span>
+                      <span className="font-mono font-bold text-amber-700">{formatCurrency(totalEmAbertoNoPrazo)}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-zinc-400">Em Atraso ({qtdAtrasadas})</span>
-                      <span className="font-mono font-bold text-rose-400">{formatCurrency(totalAtrasado)}</span>
+                      <span className="text-slate-600">Em Atraso ({qtdAtrasadas})</span>
+                      <span className="font-mono font-bold text-rose-600">{formatCurrency(totalAtrasado)}</span>
                     </div>
                   </div>
                 </div>
@@ -600,24 +600,24 @@ const FinanceManager: React.FC = () => {
                 {/* 2. Compromissos & Pagamentos */}
                 <div
                   onClick={() => setActiveTab('pagar')}
-                  className="glass-card p-5 border border-white/10 hover:border-blue-500/40 cursor-pointer transition-all"
+                  className="glass-card p-5 border border-slate-200 hover:border-blue-200 cursor-pointer transition-all"
                 >
                   <div className="flex items-center justify-between mb-3">
-                    <span className="premium-label text-zinc-300">Contas a Pagar &amp; Eventos</span>
-                    <span className="text-[11px] font-bold text-blue-400">Abrir aba →</span>
+                    <span className="premium-label text-slate-700">Contas a Pagar &amp; Eventos</span>
+                    <span className="text-[11px] font-bold text-blue-600">Abrir aba →</span>
                   </div>
                   <div className="space-y-2 text-xs">
                     <div className="flex justify-between">
-                      <span className="text-zinc-400">Saídas Liquidadas</span>
-                      <span className="font-mono font-bold text-white">{formatCurrency(totalSaidasPagas)}</span>
+                      <span className="text-slate-600">Saídas Liquidadas</span>
+                      <span className="font-mono font-bold text-slate-900">{formatCurrency(totalSaidasPagas)}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-zinc-400">Saídas Pendentes</span>
-                      <span className="font-mono font-bold text-amber-300">{formatCurrency(totalSaidasPendentes)}</span>
+                      <span className="text-slate-600">Saídas Pendentes</span>
+                      <span className="font-mono font-bold text-amber-700">{formatCurrency(totalSaidasPendentes)}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-zinc-400">Eventos Aprovados ({eventos.length})</span>
-                      <span className="font-mono font-bold text-blue-300">{formatCurrency(custoEventosAprovados)}</span>
+                      <span className="text-slate-600">Eventos Aprovados ({eventos.length})</span>
+                      <span className="font-mono font-bold text-blue-700">{formatCurrency(custoEventosAprovados)}</span>
                     </div>
                   </div>
                 </div>
@@ -625,24 +625,24 @@ const FinanceManager: React.FC = () => {
                 {/* 3. Comissões da Força de Vendas */}
                 <div
                   onClick={() => setActiveTab('comissoes')}
-                  className="glass-card p-5 border border-white/10 hover:border-blue-500/40 cursor-pointer transition-all"
+                  className="glass-card p-5 border border-slate-200 hover:border-blue-200 cursor-pointer transition-all"
                 >
                   <div className="flex items-center justify-between mb-3">
-                    <span className="premium-label text-emerald-400">Comissões da Equipe</span>
-                    <span className="text-[11px] font-bold text-blue-400">Abrir aba →</span>
+                    <span className="premium-label text-emerald-600">Comissões da Equipe</span>
+                    <span className="text-[11px] font-bold text-blue-600">Abrir aba →</span>
                   </div>
                   <div className="space-y-2 text-xs">
                     <div className="flex justify-between">
-                      <span className="text-zinc-400">Total Gerado em Vendas</span>
-                      <span className="font-mono font-bold text-white">{formatCurrency(totalComissoesGeradas)}</span>
+                      <span className="text-slate-600">Total Gerado em Vendas</span>
+                      <span className="font-mono font-bold text-slate-900">{formatCurrency(totalComissoesGeradas)}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-zinc-400">Repasses Já Pagos</span>
-                      <span className="font-mono font-bold text-emerald-400">{formatCurrency(totalComissoesPagas)}</span>
+                      <span className="text-slate-600">Repasses Já Pagos</span>
+                      <span className="font-mono font-bold text-emerald-600">{formatCurrency(totalComissoesPagas)}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-zinc-400">Aguardando Liberação</span>
-                      <span className="font-mono font-bold text-amber-300">{formatCurrency(totalComissoesPendentes)}</span>
+                      <span className="text-slate-600">Aguardando Liberação</span>
+                      <span className="font-mono font-bold text-amber-700">{formatCurrency(totalComissoesPendentes)}</span>
                     </div>
                   </div>
                 </div>
@@ -666,8 +666,8 @@ const FinanceManager: React.FC = () => {
                     onClick={() => setReceberFilter(f.id as any)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all ${
                       receberFilter === f.id
-                        ? 'bg-blue-600/20 border-blue-500 text-blue-300'
-                        : 'bg-black/30 border-white/10 text-zinc-400 hover:text-white'
+                        ? 'bg-blue-600/20 border-blue-500 text-blue-700'
+                        : 'bg-slate-50 border-slate-200 text-slate-600 hover:text-slate-900'
                     }`}
                   >
                     {f.label}
@@ -677,7 +677,7 @@ const FinanceManager: React.FC = () => {
 
               <div className="glass-panel rounded-2xl overflow-hidden">
                 {/* Mobile compact list (tap to reveal details) */}
-                <div className="md:hidden divide-y divide-white/5">
+                <div className="md:hidden divide-y divide-slate-200">
                   {filteredMensalidades.map((m) => {
                     const key = `m-${m.id}`;
                     const isExpanded = expandedMobileId === key;
@@ -686,29 +686,29 @@ const FinanceManager: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setExpandedMobileId(isExpanded ? null : key)}
-                          className="w-full p-3.5 flex items-center justify-between gap-3 text-left hover:bg-white/[0.02]"
+                          className="w-full p-3.5 flex items-center justify-between gap-3 text-left hover:bg-slate-100/80"
                         >
                           <div className="min-w-0 flex-1">
-                            <p className="text-sm font-bold text-white truncate">{m.associado_nome}</p>
-                            <p className="text-[11px] text-zinc-400 truncate mt-0.5">
+                            <p className="text-sm font-bold text-slate-900 truncate">{m.associado_nome}</p>
+                            <p className="text-[11px] text-slate-600 truncate mt-0.5">
                               {m.veiculo_placa} • Venc. {new Date(m.data_vencimento + 'T12:00:00').toLocaleDateString('pt-BR')}
                             </p>
                           </div>
                           <div className="flex items-center gap-2 shrink-0">
                             <div className="text-right">
-                              <p className="font-mono text-xs font-bold text-white">{formatCurrency(m.valor)}</p>
+                              <p className="font-mono text-xs font-bold text-slate-900">{formatCurrency(m.valor)}</p>
                               <span className={`text-[10px] font-bold ${
-                                m.situacao === 'paga' ? 'text-emerald-400' : m.situacao === 'atrasada' ? 'text-rose-400' : 'text-amber-400'
+                                m.situacao === 'paga' ? 'text-emerald-600' : m.situacao === 'atrasada' ? 'text-rose-600' : 'text-amber-600'
                               }`}>
                                 {m.situacao === 'paga' ? 'Paga' : m.situacao === 'atrasada' ? 'Atrasada' : 'Em Aberto'}
                               </span>
                             </div>
-                            <ChevronDown size={15} className={`text-zinc-400 transition-transform ${isExpanded ? 'rotate-180 text-white' : ''}`} />
+                            <ChevronDown size={15} className={`text-slate-600 transition-transform ${isExpanded ? 'rotate-180 text-slate-900' : ''}`} />
                           </div>
                         </button>
                         {isExpanded && (
-                          <div className="px-3.5 pb-3.5 pt-2 bg-black/25 border-t border-white/5 space-y-2.5 text-xs">
-                            <div className="flex items-center justify-between text-zinc-400">
+                          <div className="px-3.5 pb-3.5 pt-2 bg-slate-50 border-t border-slate-200 space-y-2.5 text-xs">
+                            <div className="flex items-center justify-between text-slate-600">
                               <span className="font-mono">{m.id_externo} ({m.forma_pagamento || 'PIX/Boleto'})</span>
                               <span className="truncate ml-2">{m.veiculo_modelo}</span>
                             </div>
@@ -717,7 +717,7 @@ const FinanceManager: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={() => showToast(`Lembrete de pagamento enviado no WhatsApp para ${m.associado_nome}.`)}
-                                  className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-zinc-200 inline-flex items-center justify-center gap-1.5"
+                                  className="px-3 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-800 inline-flex items-center justify-center gap-1.5"
                                 >
                                   <MessageSquare size={13} />
                                   <span>Cobrar</span>
@@ -725,13 +725,13 @@ const FinanceManager: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={() => handleBaixaMensalidade(m)}
-                                  className="px-3 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-xs font-bold text-emerald-300"
+                                  className="px-3 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-200 text-xs font-bold text-emerald-700"
                                 >
                                   Dar Baixa
                                 </button>
                               </div>
                             ) : (
-                              <p className="text-[11px] text-zinc-400 font-mono">
+                              <p className="text-[11px] text-slate-600 font-mono">
                                 Pago em {m.data_pagamento ? new Date(m.data_pagamento + 'T12:00:00').toLocaleDateString('pt-BR') : '—'}
                               </p>
                             )}
@@ -747,40 +747,40 @@ const FinanceManager: React.FC = () => {
                   <table className="w-full text-left border-collapse min-w-[700px]">
                     <thead>
                       <tr>
-                        <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400">Cobrança</th>
-                        <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400">Associado / Veículo</th>
-                        <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400">Vencimento</th>
-                        <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400">Valor</th>
-                        <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400">Situação</th>
-                        <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400 text-right">Ações</th>
+                        <th className="p-3.5 bg-slate-50 border-b border-slate-200 text-[11px] font-black uppercase tracking-wider text-slate-600">Cobrança</th>
+                        <th className="p-3.5 bg-slate-50 border-b border-slate-200 text-[11px] font-black uppercase tracking-wider text-slate-600">Associado / Veículo</th>
+                        <th className="p-3.5 bg-slate-50 border-b border-slate-200 text-[11px] font-black uppercase tracking-wider text-slate-600">Vencimento</th>
+                        <th className="p-3.5 bg-slate-50 border-b border-slate-200 text-[11px] font-black uppercase tracking-wider text-slate-600">Valor</th>
+                        <th className="p-3.5 bg-slate-50 border-b border-slate-200 text-[11px] font-black uppercase tracking-wider text-slate-600">Situação</th>
+                        <th className="p-3.5 bg-slate-50 border-b border-slate-200 text-[11px] font-black uppercase tracking-wider text-slate-600 text-right">Ações</th>
                       </tr>
                     </thead>
                     <tbody>
                       {filteredMensalidades.map((m) => (
-                        <tr key={m.id} className="border-b border-white/5 hover:bg-white/[0.02]">
-                          <td className="p-3.5 font-mono text-xs text-zinc-400">
+                        <tr key={m.id} className="border-b border-slate-200 hover:bg-slate-100/80">
+                          <td className="p-3.5 font-mono text-xs text-slate-600">
                             {m.id_externo}
-                            <div className="text-[10px] text-zinc-500">{m.forma_pagamento || 'PIX/Boleto'}</div>
+                            <div className="text-[10px] text-slate-500">{m.forma_pagamento || 'PIX/Boleto'}</div>
                           </td>
                           <td className="p-3.5">
-                            <p className="text-sm font-bold text-white">{m.associado_nome}</p>
-                            <p className="text-xs text-zinc-400">{m.veiculo_placa} • {m.veiculo_modelo}</p>
+                            <p className="text-sm font-bold text-slate-900">{m.associado_nome}</p>
+                            <p className="text-xs text-slate-600">{m.veiculo_placa} • {m.veiculo_modelo}</p>
                           </td>
-                          <td className="p-3.5 font-mono text-xs text-zinc-300">
+                          <td className="p-3.5 font-mono text-xs text-slate-700">
                             {new Date(m.data_vencimento + 'T12:00:00').toLocaleDateString('pt-BR')}
                           </td>
-                          <td className="p-3.5 font-mono text-sm font-bold text-white">{formatCurrency(m.valor)}</td>
+                          <td className="p-3.5 font-mono text-sm font-bold text-slate-900">{formatCurrency(m.valor)}</td>
                           <td className="p-3.5">
                             {m.situacao === 'paga' ? (
-                              <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                              <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-600 border border-emerald-200">
                                 Paga
                               </span>
                             ) : m.situacao === 'atrasada' ? (
-                              <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30">
+                              <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-50 text-rose-600 border border-rose-200">
                                 Atrasada
                               </span>
                             ) : (
-                              <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                              <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-600 border border-amber-200">
                                 Em Aberto
                               </span>
                             )}
@@ -791,7 +791,7 @@ const FinanceManager: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={() => showToast(`Lembrete de pagamento enviado no WhatsApp para ${m.associado_nome}.`)}
-                                  className="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-zinc-300 inline-flex items-center gap-1"
+                                  className="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 inline-flex items-center gap-1"
                                 >
                                   <MessageSquare size={12} />
                                   <span>Cobrar</span>
@@ -799,13 +799,13 @@ const FinanceManager: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={() => handleBaixaMensalidade(m)}
-                                  className="px-2.5 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-xs font-bold text-emerald-300"
+                                  className="px-2.5 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-200 text-xs font-bold text-emerald-700"
                                 >
                                   Dar Baixa
                                 </button>
                               </div>
                             ) : (
-                              <span className="text-[11px] text-zinc-500 font-mono">
+                              <span className="text-[11px] text-slate-500 font-mono">
                                 Pago em {m.data_pagamento ? new Date(m.data_pagamento + 'T12:00:00').toLocaleDateString('pt-BR') : '—'}
                               </span>
                             )}
@@ -823,7 +823,7 @@ const FinanceManager: React.FC = () => {
           {activeTab === 'pagar' && (
             <div className="glass-panel rounded-2xl overflow-hidden">
               {/* Mobile compact list */}
-              <div className="md:hidden divide-y divide-white/5">
+              <div className="md:hidden divide-y divide-slate-200">
                 {filteredLancamentos.map((l) => {
                   const key = `l-${l.id}`;
                   const isExpanded = expandedMobileId === key;
@@ -832,35 +832,35 @@ const FinanceManager: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setExpandedMobileId(isExpanded ? null : key)}
-                        className="w-full p-3.5 flex items-center justify-between gap-3 text-left hover:bg-white/[0.02]"
+                        className="w-full p-3.5 flex items-center justify-between gap-3 text-left hover:bg-slate-100/80"
                       >
                         <div className="min-w-0 flex-1">
-                          <p className="text-sm font-bold text-white truncate">{l.descricao}</p>
-                          <p className="text-[11px] text-zinc-400 truncate mt-0.5">
+                          <p className="text-sm font-bold text-slate-900 truncate">{l.descricao}</p>
+                          <p className="text-[11px] text-slate-600 truncate mt-0.5">
                             {l.categoria} • {new Date(l.vencimento + 'T12:00:00').toLocaleDateString('pt-BR')}
                           </p>
                         </div>
                         <div className="flex items-center gap-2 shrink-0">
                           <div className="text-right">
-                            <p className={`font-mono text-xs font-bold ${l.tipo === 'entrada' ? 'text-emerald-400' : 'text-white'}`}>
+                            <p className={`font-mono text-xs font-bold ${l.tipo === 'entrada' ? 'text-emerald-600' : 'text-slate-900'}`}>
                               {l.tipo === 'entrada' ? '+' : '-'} {formatCurrency(l.valor)}
                             </p>
-                            <span className={`text-[10px] font-bold ${l.status === 'pago' ? 'text-emerald-400' : 'text-amber-400'}`}>
+                            <span className={`text-[10px] font-bold ${l.status === 'pago' ? 'text-emerald-600' : 'text-amber-600'}`}>
                               {l.status === 'pago' ? 'Liquidado' : 'Pendente'}
                             </span>
                           </div>
-                          <ChevronDown size={15} className={`text-zinc-400 transition-transform ${isExpanded ? 'rotate-180 text-white' : ''}`} />
+                          <ChevronDown size={15} className={`text-slate-600 transition-transform ${isExpanded ? 'rotate-180 text-slate-900' : ''}`} />
                         </div>
                       </button>
                       {isExpanded && (
-                        <div className="px-3.5 pb-3.5 pt-2 bg-black/25 border-t border-white/5 flex items-center justify-between gap-3 text-xs">
-                          <div className="text-zinc-400">
-                            <span className="font-semibold text-zinc-200">{l.tipo === 'entrada' ? 'Entrada' : 'Saída'}</span> • {l.centro_custo}
+                        <div className="px-3.5 pb-3.5 pt-2 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3 text-xs">
+                          <div className="text-slate-600">
+                            <span className="font-semibold text-slate-800">{l.tipo === 'entrada' ? 'Entrada' : 'Saída'}</span> • {l.centro_custo}
                           </div>
                           <button
                             type="button"
                             onClick={() => handleToggleLancamentoPago(l)}
-                            className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-zinc-200 shrink-0"
+                            className="px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-bold text-slate-800 shrink-0"
                           >
                             {l.status === 'pago' ? 'Reabrir' : 'Marcar Pago'}
                           </button>
@@ -875,44 +875,44 @@ const FinanceManager: React.FC = () => {
                 <table className="w-full text-left border-collapse min-w-[700px]">
                   <thead>
                     <tr>
-                      <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400">Tipo / Categoria</th>
-                      <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400">Descrição</th>
-                      <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400">Data</th>
-                      <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400">Valor</th>
-                      <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400">Status</th>
-                      <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400 text-right">Ação</th>
+                      <th className="p-3.5 bg-slate-50 border-b border-slate-200 text-[11px] font-black uppercase tracking-wider text-slate-600">Tipo / Categoria</th>
+                      <th className="p-3.5 bg-slate-50 border-b border-slate-200 text-[11px] font-black uppercase tracking-wider text-slate-600">Descrição</th>
+                      <th className="p-3.5 bg-slate-50 border-b border-slate-200 text-[11px] font-black uppercase tracking-wider text-slate-600">Data</th>
+                      <th className="p-3.5 bg-slate-50 border-b border-slate-200 text-[11px] font-black uppercase tracking-wider text-slate-600">Valor</th>
+                      <th className="p-3.5 bg-slate-50 border-b border-slate-200 text-[11px] font-black uppercase tracking-wider text-slate-600">Status</th>
+                      <th className="p-3.5 bg-slate-50 border-b border-slate-200 text-[11px] font-black uppercase tracking-wider text-slate-600 text-right">Ação</th>
                     </tr>
                   </thead>
                   <tbody>
                     {filteredLancamentos.map((l) => (
-                      <tr key={l.id} className="border-b border-white/5 hover:bg-white/[0.02]">
+                      <tr key={l.id} className="border-b border-slate-200 hover:bg-slate-100/80">
                         <td className="p-3.5">
                           <span className={`text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-md border ${
                             l.tipo === 'entrada'
-                              ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
-                              : 'bg-rose-500/10 text-rose-400 border-rose-500/30'
+                              ? 'bg-emerald-50 text-emerald-600 border-emerald-200'
+                              : 'bg-rose-50 text-rose-600 border-rose-200'
                           }`}>
                             {l.tipo === 'entrada' ? 'Entrada' : 'Saída'}
                           </span>
-                          <p className="text-xs text-zinc-300 font-semibold mt-1">{l.categoria}</p>
+                          <p className="text-xs text-slate-700 font-semibold mt-1">{l.categoria}</p>
                         </td>
                         <td className="p-3.5">
-                          <p className="text-sm font-semibold text-white">{l.descricao}</p>
-                          <p className="text-[11px] text-zinc-500">{l.centro_custo}</p>
+                          <p className="text-sm font-semibold text-slate-900">{l.descricao}</p>
+                          <p className="text-[11px] text-slate-500">{l.centro_custo}</p>
                         </td>
-                        <td className="p-3.5 font-mono text-xs text-zinc-300">
+                        <td className="p-3.5 font-mono text-xs text-slate-700">
                           {new Date(l.vencimento + 'T12:00:00').toLocaleDateString('pt-BR')}
                         </td>
-                        <td className={`p-3.5 font-mono text-sm font-bold ${l.tipo === 'entrada' ? 'text-emerald-400' : 'text-white'}`}>
+                        <td className={`p-3.5 font-mono text-sm font-bold ${l.tipo === 'entrada' ? 'text-emerald-600' : 'text-slate-900'}`}>
                           {l.tipo === 'entrada' ? '+' : '-'} {formatCurrency(l.valor)}
                         </td>
                         <td className="p-3.5">
                           {l.status === 'pago' ? (
-                            <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                            <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-600 border border-emerald-200">
                               Liquidado
                             </span>
                           ) : (
-                            <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                            <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-600 border border-amber-200">
                               Pendente
                             </span>
                           )}
@@ -921,7 +921,7 @@ const FinanceManager: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handleToggleLancamentoPago(l)}
-                            className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-zinc-200"
+                            className="px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-bold text-slate-800"
                           >
                             {l.status === 'pago' ? 'Reabrir' : 'Marcar Pago'}
                           </button>
@@ -937,13 +937,13 @@ const FinanceManager: React.FC = () => {
           {/* TAB 4: COMISSÕES DA EQUIPE */}
           {activeTab === 'comissoes' && (
             <div className="glass-panel rounded-2xl overflow-hidden">
-              <div className="p-4 border-b border-white/10 bg-blue-500/5 flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs text-slate-300">
+              <div className="p-4 border-b border-slate-200 bg-blue-50 flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs text-slate-700">
                   Cálculo automático baseado nas <strong>vendas convertidas</strong> no CRM (regra demonstração: 100% da 1ª mensalidade por adesão confirmada).
                 </p>
               </div>
               {/* Mobile compact list */}
-              <div className="md:hidden divide-y divide-white/5">
+              <div className="md:hidden divide-y divide-slate-200">
                 {commissionList.map((c) => {
                   const key = `c-${c.id}`;
                   const isExpanded = expandedMobileId === key;
@@ -952,37 +952,37 @@ const FinanceManager: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setExpandedMobileId(isExpanded ? null : key)}
-                        className="w-full p-3.5 flex items-center justify-between gap-3 text-left hover:bg-white/[0.02]"
+                        className="w-full p-3.5 flex items-center justify-between gap-3 text-left hover:bg-slate-100/80"
                       >
                         <div className="min-w-0 flex-1">
-                          <p className="text-sm font-bold text-white truncate">{c.nome}</p>
-                          <p className="text-[11px] text-zinc-400 font-mono mt-0.5">
-                            {c.totalCotacoes} cot. • <span className="text-emerald-400 font-bold">{c.vendasCount} vendas</span>
+                          <p className="text-sm font-bold text-slate-900 truncate">{c.nome}</p>
+                          <p className="text-[11px] text-slate-600 font-mono mt-0.5">
+                            {c.totalCotacoes} cot. • <span className="text-emerald-600 font-bold">{c.vendasCount} vendas</span>
                           </p>
                         </div>
                         <div className="flex items-center gap-2 shrink-0">
                           <div className="text-right">
-                            <p className="font-mono text-xs font-black text-white">{formatCurrency(c.comissaoTotal)}</p>
-                            <span className={`text-[10px] font-bold ${c.repasseStatus === 'pago' ? 'text-emerald-400' : 'text-amber-400'}`}>
+                            <p className="font-mono text-xs font-black text-slate-900">{formatCurrency(c.comissaoTotal)}</p>
+                            <span className={`text-[10px] font-bold ${c.repasseStatus === 'pago' ? 'text-emerald-600' : 'text-amber-600'}`}>
                               {c.repasseStatus === 'pago' ? 'Pago' : 'Aguardando'}
                             </span>
                           </div>
-                          <ChevronDown size={15} className={`text-zinc-400 transition-transform ${isExpanded ? 'rotate-180 text-white' : ''}`} />
+                          <ChevronDown size={15} className={`text-slate-600 transition-transform ${isExpanded ? 'rotate-180 text-slate-900' : ''}`} />
                         </div>
                       </button>
                       {isExpanded && (
-                        <div className="px-3.5 pb-3.5 pt-2 bg-black/25 border-t border-white/5 flex items-center justify-between gap-3 text-xs">
-                          <span className="text-zinc-400 font-mono truncate">{c.whatsapp || 'Sem WhatsApp'}</span>
+                        <div className="px-3.5 pb-3.5 pt-2 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3 text-xs">
+                          <span className="text-slate-600 font-mono truncate">{c.whatsapp || 'Sem WhatsApp'}</span>
                           {c.repasseStatus !== 'pago' && c.comissaoTotal > 0 ? (
                             <button
                               type="button"
                               onClick={() => handleLiberarRepasse(c.id, c.nome)}
-                              className="px-3 py-1.5 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-xs font-bold text-blue-300 shrink-0"
+                              className="px-3 py-1.5 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 border border-blue-200 text-xs font-bold text-blue-700 shrink-0"
                             >
                               Liberar Repasse
                             </button>
                           ) : (
-                            <span className="text-xs text-zinc-500 font-mono shrink-0">
+                            <span className="text-xs text-slate-500 font-mono shrink-0">
                               {c.pagoEm ? new Date(c.pagoEm).toLocaleDateString('pt-BR') : '—'}
                             </span>
                           )}
@@ -997,31 +997,31 @@ const FinanceManager: React.FC = () => {
                 <table className="w-full text-left border-collapse min-w-[650px]">
                   <thead>
                     <tr>
-                      <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400">Consultor</th>
-                      <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400 text-center">Cotações</th>
-                      <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400 text-center">Vendas Convertidas</th>
-                      <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400">Comissão Gerada</th>
-                      <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400">Status Repasse</th>
-                      <th className="p-3.5 bg-white/5 border-b border-white/5 text-[11px] font-black uppercase tracking-wider text-zinc-400 text-right">Ação</th>
+                      <th className="p-3.5 bg-slate-50 border-b border-slate-200 text-[11px] font-black uppercase tracking-wider text-slate-600">Consultor</th>
+                      <th className="p-3.5 bg-slate-50 border-b border-slate-200 text-[11px] font-black uppercase tracking-wider text-slate-600 text-center">Cotações</th>
+                      <th className="p-3.5 bg-slate-50 border-b border-slate-200 text-[11px] font-black uppercase tracking-wider text-slate-600 text-center">Vendas Convertidas</th>
+                      <th className="p-3.5 bg-slate-50 border-b border-slate-200 text-[11px] font-black uppercase tracking-wider text-slate-600">Comissão Gerada</th>
+                      <th className="p-3.5 bg-slate-50 border-b border-slate-200 text-[11px] font-black uppercase tracking-wider text-slate-600">Status Repasse</th>
+                      <th className="p-3.5 bg-slate-50 border-b border-slate-200 text-[11px] font-black uppercase tracking-wider text-slate-600 text-right">Ação</th>
                     </tr>
                   </thead>
                   <tbody>
                     {commissionList.map((c) => (
-                      <tr key={c.id} className="border-b border-white/5 hover:bg-white/[0.02]">
+                      <tr key={c.id} className="border-b border-slate-200 hover:bg-slate-100/80">
                         <td className="p-3.5">
-                          <p className="text-sm font-bold text-white">{c.nome}</p>
-                          <p className="text-xs text-zinc-500">{c.whatsapp}</p>
+                          <p className="text-sm font-bold text-slate-900">{c.nome}</p>
+                          <p className="text-xs text-slate-500">{c.whatsapp}</p>
                         </td>
-                        <td className="p-3.5 text-center font-mono text-sm text-zinc-300">{c.totalCotacoes}</td>
-                        <td className="p-3.5 text-center font-mono text-sm font-bold text-emerald-400">{c.vendasCount}</td>
-                        <td className="p-3.5 font-mono text-sm font-black text-white">{formatCurrency(c.comissaoTotal)}</td>
+                        <td className="p-3.5 text-center font-mono text-sm text-slate-700">{c.totalCotacoes}</td>
+                        <td className="p-3.5 text-center font-mono text-sm font-bold text-emerald-600">{c.vendasCount}</td>
+                        <td className="p-3.5 font-mono text-sm font-black text-slate-900">{formatCurrency(c.comissaoTotal)}</td>
                         <td className="p-3.5">
                           {c.repasseStatus === 'pago' ? (
-                            <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                            <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-600 border border-emerald-200">
                               Repasse Pago
                             </span>
                           ) : (
-                            <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                            <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-600 border border-amber-200">
                               Aguardando Liberação
                             </span>
                           )}
@@ -1031,12 +1031,12 @@ const FinanceManager: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => handleLiberarRepasse(c.id, c.nome)}
-                              className="px-3 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-xs font-bold text-blue-300"
+                              className="px-3 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 border border-blue-200 text-xs font-bold text-blue-700"
                             >
                               Liberar Repasse
                             </button>
                           ) : (
-                            <span className="text-xs text-zinc-500 font-mono">
+                            <span className="text-xs text-slate-500 font-mono">
                               {c.pagoEm ? new Date(c.pagoEm).toLocaleDateString('pt-BR') : '—'}
                             </span>
                           )}
@@ -1058,20 +1058,20 @@ const FinanceManager: React.FC = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-white backdrop-blur-sm"
           >
             <motion.div
               initial={{ scale: 0.95, y: 16 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.95, y: 16 }}
-              className="bg-zinc-950 border border-white/10 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl"
+              className="bg-white border border-slate-200 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl"
             >
-              <div className="p-5 border-b border-white/10 flex items-center justify-between">
-                <h3 className="text-lg font-black text-white">Novo Lançamento Financeiro</h3>
+              <div className="p-5 border-b border-slate-200 flex items-center justify-between">
+                <h3 className="text-lg font-black text-slate-900">Novo Lançamento Financeiro</h3>
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="p-1.5 rounded-full bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white"
+                  className="p-1.5 rounded-full bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-slate-900"
                 >
                   <X size={18} />
                 </button>
@@ -1083,8 +1083,8 @@ const FinanceManager: React.FC = () => {
                     onClick={() => setNovoLancamento({ ...novoLancamento, tipo: 'entrada', categoria: 'Mensalidades (Avulso)' })}
                     className={`py-2.5 rounded-xl text-xs font-bold border transition-all ${
                       novoLancamento.tipo === 'entrada'
-                        ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300'
-                        : 'bg-black/40 border-white/10 text-zinc-400'
+                        ? 'bg-emerald-50 border-emerald-500 text-emerald-700'
+                        : 'bg-slate-100/90 border-slate-200 text-slate-600'
                     }`}
                   >
                     + Entrada / Receita
@@ -1094,8 +1094,8 @@ const FinanceManager: React.FC = () => {
                     onClick={() => setNovoLancamento({ ...novoLancamento, tipo: 'saida', categoria: 'Sinistros & Oficinas' })}
                     className={`py-2.5 rounded-xl text-xs font-bold border transition-all ${
                       novoLancamento.tipo === 'saida'
-                        ? 'bg-rose-500/20 border-rose-500 text-rose-300'
-                        : 'bg-black/40 border-white/10 text-zinc-400'
+                        ? 'bg-rose-50 border-rose-500 text-rose-700'
+                        : 'bg-slate-100/90 border-slate-200 text-slate-600'
                     }`}
                   >
                     - Saída / Despesa
@@ -1103,28 +1103,28 @@ const FinanceManager: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Descrição *</label>
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">Descrição *</label>
                   <input
                     type="text"
                     value={novoLancamento.descricao}
                     onChange={(e) => setNovoLancamento({ ...novoLancamento, descricao: e.target.value })}
                     placeholder="Ex: Pagamento Oficina Credenciada ou Adesão Avulsa"
-                    className="w-full bg-black/50 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500"
+                    className="w-full bg-slate-100/90 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-blue-500"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Categoria</label>
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">Categoria</label>
                     <input
                       type="text"
                       value={novoLancamento.categoria}
                       onChange={(e) => setNovoLancamento({ ...novoLancamento, categoria: e.target.value })}
-                      className="w-full bg-black/50 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500"
+                      className="w-full bg-slate-100/90 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-blue-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Valor (R$) *</label>
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">Valor (R$) *</label>
                     <input
                       type="number"
                       min={1}
@@ -1132,27 +1132,27 @@ const FinanceManager: React.FC = () => {
                       value={novoLancamento.valor}
                       onChange={(e) => setNovoLancamento({ ...novoLancamento, valor: e.target.value })}
                       placeholder="Ex: 1500.00"
-                      className="w-full bg-black/50 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-blue-500"
+                      className="w-full bg-slate-100/90 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 font-mono focus:outline-none focus:border-blue-500"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Vencimento</label>
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">Vencimento</label>
                     <input
                       type="date"
                       value={novoLancamento.vencimento}
                       onChange={(e) => setNovoLancamento({ ...novoLancamento, vencimento: e.target.value })}
-                      className="w-full bg-black/50 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500"
+                      className="w-full bg-slate-100/90 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-blue-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Status</label>
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">Status</label>
                     <select
                       value={novoLancamento.status}
                       onChange={(e) => setNovoLancamento({ ...novoLancamento, status: e.target.value as any })}
-                      className="w-full bg-black/50 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500"
+                      className="w-full bg-slate-100/90 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-blue-500"
                     >
                       <option value="pendente">Pendente</option>
                       <option value="pago">Liquidado / Pago</option>
@@ -1160,11 +1160,11 @@ const FinanceManager: React.FC = () => {
                   </div>
                 </div>
               </div>
-              <div className="p-5 border-t border-white/10 bg-black/30 flex justify-end gap-3">
+              <div className="p-5 border-t border-slate-200 bg-slate-50 flex justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 text-xs font-bold text-zinc-400 hover:text-white"
+                  className="px-4 py-2 text-xs font-bold text-slate-600 hover:text-slate-900"
                 >
                   Cancelar
                 </button>

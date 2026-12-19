@@ -664,15 +664,15 @@ const QuoteGenerator = () => {
         <div
           className={`relative w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center border-2 transition-all duration-300 bg-[var(--color-surface)] ${
             isCurrent
-              ? 'border-white text-white scale-105 shadow-[0_0_16px_rgba(255,255,255,0.25)]'
+              ? 'border-slate-900 text-slate-900 scale-105 shadow-sm'
               : isDone
               ? `${theme.colors.border} ${theme.colors.primary}`
-              : 'border-white/10 text-zinc-600'
+              : 'border-slate-200 text-slate-400'
           }`}
           style={isDone ? { boxShadow: `0 0 12px ${theme.colors.shadow}` } : {}}
         >
           <div
-            className={`absolute inset-0 rounded-full ${isCurrent ? 'bg-white/5' : ''}`}
+            className={`absolute inset-0 rounded-full ${isCurrent ? 'bg-slate-50' : ''}`}
             style={isDone ? { backgroundColor: `${theme.colors.glowHex}1A` } : {}}
           />
           <div className="relative z-10">
@@ -685,7 +685,7 @@ const QuoteGenerator = () => {
         </div>
         <span
           className={`mt-1 sm:mt-1.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider ${
-            isCurrent ? 'text-white' : isDone ? theme.colors.primary : 'text-zinc-500'
+            isCurrent ? 'text-slate-900' : isDone ? theme.colors.primary : 'text-slate-500'
           }`}
         >
           {label}
@@ -702,16 +702,16 @@ const QuoteGenerator = () => {
           <h1 className="premium-title text-xl sm:text-2xl md:text-3xl uppercase tracking-tighter">
             Máquina de Cotação
           </h1>
-          <p className="text-xs sm:text-sm text-slate-400">
+          <p className="text-xs sm:text-sm text-slate-600">
             Gere propostas instantâneas com precisão FIPE total.
           </p>
         </div>
       </div>
 
       {/* Stepper Compacto & Proporcional */}
-      <div className="bg-[var(--color-surface)]/80 backdrop-blur-xl border border-white/5 rounded-xl sm:rounded-2xl px-4 sm:px-8 py-2 sm:py-2.5 relative shrink-0">
+      <div className="bg-[var(--color-surface)]/80 backdrop-blur-xl border border-slate-200 rounded-xl sm:rounded-2xl px-4 sm:px-8 py-2 sm:py-2.5 relative shrink-0">
         {/* Progress track */}
-        <div className="absolute top-[22px] sm:top-[26px] left-[10%] right-[10%] h-px bg-white/10 z-0" />
+        <div className="absolute top-[22px] sm:top-[26px] left-[10%] right-[10%] h-px bg-slate-100 z-0" />
         <div
           className="absolute top-[22px] sm:top-[26px] left-[10%] h-px z-0 transition-all duration-500"
           style={{
@@ -743,19 +743,19 @@ const QuoteGenerator = () => {
               <h2 className="premium-title text-xl sm:text-2xl md:text-3xl uppercase tracking-tighter mb-1">
                 Consulta de Veículo
               </h2>
-              <p className="text-xs sm:text-sm text-zinc-400 mb-3 sm:mb-5">
+              <p className="text-xs sm:text-sm text-slate-600 mb-3 sm:mb-5">
                 Selecione o tipo e informe a placa para busca FIPE instantânea.
               </p>
 
               {/* Segmented Type Selector */}
-              <div className="flex justify-center mb-4 sm:mb-5 bg-[#141f38]/80 p-1 sm:p-1.5 rounded-xl sm:rounded-2xl border border-white/5 mx-auto w-full max-w-md">
+              <div className="flex justify-center mb-4 sm:mb-5 bg-slate-50 p-1 sm:p-1.5 rounded-xl sm:rounded-2xl border border-slate-200 mx-auto w-full max-w-md">
                 <button
                   type="button"
                   onClick={() => setFormData({ ...formData, tipo_veiculo: 'carro' })}
                   className={`flex-1 flex items-center justify-center gap-1.5 sm:gap-2 py-2 sm:py-2.5 px-2 rounded-lg sm:rounded-xl transition-all ${
                     formData.tipo_veiculo === 'carro'
-                      ? `text-white border ${theme.colors.border}`
-                      : 'text-zinc-400 hover:text-zinc-200'
+                      ? `text-slate-900 border ${theme.colors.border}`
+                      : 'text-slate-600 hover:text-slate-900'
                   }`}
                   style={
                     formData.tipo_veiculo === 'carro'
@@ -771,8 +771,8 @@ const QuoteGenerator = () => {
                   onClick={() => setFormData({ ...formData, tipo_veiculo: 'moto' })}
                   className={`flex-1 flex items-center justify-center gap-1.5 sm:gap-2 py-2 sm:py-2.5 px-2 rounded-lg sm:rounded-xl transition-all ${
                     formData.tipo_veiculo === 'moto'
-                      ? `text-white border ${theme.colors.border}`
-                      : 'text-zinc-400 hover:text-zinc-200'
+                      ? `text-slate-900 border ${theme.colors.border}`
+                      : 'text-slate-600 hover:text-slate-900'
                   }`}
                   style={
                     formData.tipo_veiculo === 'moto'
@@ -788,8 +788,8 @@ const QuoteGenerator = () => {
                   onClick={() => setFormData({ ...formData, tipo_veiculo: 'caminhao' })}
                   className={`flex-1 flex items-center justify-center gap-1.5 sm:gap-2 py-2 sm:py-2.5 px-2 rounded-lg sm:rounded-xl transition-all ${
                     formData.tipo_veiculo === 'caminhao'
-                      ? `text-white border ${theme.colors.border}`
-                      : 'text-zinc-400 hover:text-zinc-200'
+                      ? `text-slate-900 border ${theme.colors.border}`
+                      : 'text-slate-600 hover:text-slate-900'
                   }`}
                   style={
                     formData.tipo_veiculo === 'caminhao'
@@ -807,7 +807,7 @@ const QuoteGenerator = () => {
                   {/* Grid Responsivo: Placa + UF lado a lado */}
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-3 text-left">
                     <div className="sm:col-span-8 flex flex-col">
-                      <label className="block text-[11px] font-black text-zinc-400 uppercase tracking-widest mb-1">
+                      <label className="block text-[11px] font-black text-slate-600 uppercase tracking-widest mb-1">
                         Placa
                       </label>
                       <div className="relative">
@@ -818,7 +818,7 @@ const QuoteGenerator = () => {
                           type="text"
                           value={formData.placa}
                           onChange={(e) => setFormData({ ...formData, placa: e.target.value.toUpperCase() })}
-                          className="w-full h-12 sm:h-14 bg-[#141f38] border-2 border-white/10 rounded-xl pl-6 pr-2 text-2xl sm:text-3xl text-center text-white focus:outline-none focus:border-blue-400 font-bold tracking-[0.2em] shadow-[0_0_20px_rgba(59,130,246,0.05)] font-mono uppercase"
+                          className="w-full h-12 sm:h-14 bg-slate-50 border-2 border-slate-200 rounded-xl pl-6 pr-2 text-2xl sm:text-3xl text-center text-slate-900 focus:outline-none focus:border-blue-400 font-bold tracking-[0.2em] shadow-[0_0_20px_rgba(59,130,246,0.05)] font-mono uppercase"
                           placeholder="AAA0A00"
                           maxLength={7}
                         />
@@ -826,13 +826,13 @@ const QuoteGenerator = () => {
                     </div>
 
                     <div className="sm:col-span-4 flex flex-col">
-                      <label className="block text-[11px] font-black text-zinc-400 uppercase tracking-widest mb-1">
+                      <label className="block text-[11px] font-black text-slate-600 uppercase tracking-widest mb-1">
                         Estado (UF)
                       </label>
                       <select
                         value={formData.uf || ''}
                         onChange={(e) => setFormData({ ...formData, uf: e.target.value })}
-                        className="w-full h-12 sm:h-14 bg-[#141f38] border-2 border-white/10 rounded-xl px-3 text-sm sm:text-base text-white font-bold focus:outline-none focus:border-blue-400 transition-colors appearance-none cursor-pointer"
+                        className="w-full h-12 sm:h-14 bg-slate-50 border-2 border-slate-200 rounded-xl px-3 text-sm sm:text-base text-slate-900 font-bold focus:outline-none focus:border-blue-400 transition-colors appearance-none cursor-pointer"
                       >
                         <option value="">UF...</option>
                         {[
@@ -851,10 +851,10 @@ const QuoteGenerator = () => {
                   <button
                     onClick={handleFipeSearch}
                     disabled={formData.placa.length < 7 || !formData.uf || loading}
-                    className={`w-full flex justify-center items-center h-12 sm:h-13 rounded-xl text-white font-black uppercase tracking-widest transition-all text-xs sm:text-sm ${
+                    className={`w-full flex justify-center items-center h-12 sm:h-13 rounded-xl text-slate-900 font-black uppercase tracking-widest transition-all text-xs sm:text-sm ${
                       formData.placa.length >= 7 && formData.uf
                         ? theme.colors.bg
-                        : 'bg-white/5 text-zinc-600 cursor-not-allowed'
+                        : 'bg-slate-50 text-slate-400 cursor-not-allowed'
                     }`}
                     style={
                       formData.placa.length >= 7 && formData.uf
@@ -880,8 +880,8 @@ const QuoteGenerator = () => {
                   onClick={() => { setManualMode(!manualMode); setError(''); }}
                   className={`flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full border transition-all ${
                     manualMode
-                      ? 'bg-amber-500/15 border-amber-500/50 text-amber-400'
-                      : 'bg-white/5 border-white/10 text-zinc-500 hover:text-zinc-300 hover:border-white/20'
+                      ? 'bg-amber-50 border-amber-500/50 text-amber-600'
+                      : 'bg-slate-50 border-slate-200 text-slate-500 hover:text-slate-900 hover:border-slate-300'
                   }`}
                 >
                   <FlaskConical size={12} />
@@ -891,16 +891,16 @@ const QuoteGenerator = () => {
 
               {/* Formulário Manual Responsivo */}
               {manualMode && (
-                <div className="mt-3 mx-auto w-full max-w-md space-y-2.5 bg-amber-500/5 border border-amber-500/20 rounded-xl p-3.5 sm:p-4 text-left">
+                <div className="mt-3 mx-auto w-full max-w-md space-y-2.5 bg-amber-50 border border-amber-200 rounded-xl p-3.5 sm:p-4 text-left">
                   <div className="flex items-center gap-2 mb-1">
-                    <FlaskConical size={13} className="text-amber-400" />
-                    <p className="text-[11px] text-amber-300 font-bold uppercase tracking-widest">
+                    <FlaskConical size={13} className="text-amber-600" />
+                    <p className="text-[11px] text-amber-700 font-bold uppercase tracking-widest">
                       Cotação de Teste — Sem Placa Real
                     </p>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
-                      <label className="block text-[10px] font-black text-zinc-400 uppercase tracking-widest mb-1">
+                      <label className="block text-[10px] font-black text-slate-600 uppercase tracking-widest mb-1">
                         Modelo / Descrição
                       </label>
                       <input
@@ -908,15 +908,15 @@ const QuoteGenerator = () => {
                         value={manualModelo}
                         onChange={(e) => setManualModelo(e.target.value)}
                         placeholder="Ex: Toyota Corolla 2023"
-                        className="w-full bg-black/60 border border-white/10 rounded-xl px-3 py-2 text-xs sm:text-sm text-white font-bold focus:outline-none focus:border-amber-400 transition-colors"
+                        className="w-full bg-slate-100/90 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-900 font-bold focus:outline-none focus:border-amber-400 transition-colors"
                       />
                     </div>
                     <div>
-                      <label className="block text-[10px] font-black text-zinc-400 uppercase tracking-widest mb-1">
+                      <label className="block text-[10px] font-black text-slate-600 uppercase tracking-widest mb-1">
                         Valor FIPE (R$)
                       </label>
                       <div className="relative">
-                        <DollarSign size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-zinc-500" />
+                        <DollarSign size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500" />
                         <input
                           type="number"
                           min={1000}
@@ -925,7 +925,7 @@ const QuoteGenerator = () => {
                           value={manualFipe}
                           onChange={(e) => setManualFipe(e.target.value)}
                           placeholder="Ex: 85000"
-                          className="w-full bg-black/60 border border-white/10 rounded-xl pl-8 pr-3 py-2 text-xs sm:text-sm text-white font-mono font-bold focus:outline-none focus:border-amber-400 transition-colors"
+                          className="w-full bg-slate-100/90 border border-slate-200 rounded-xl pl-8 pr-3 py-2 text-xs sm:text-sm text-slate-900 font-mono font-bold focus:outline-none focus:border-amber-400 transition-colors"
                         />
                       </div>
                     </div>
@@ -949,7 +949,7 @@ const QuoteGenerator = () => {
               )}
 
               {error && (
-                <div className="mt-4 flex items-center justify-center space-x-2 text-red-400 text-xs sm:text-sm font-medium">
+                <div className="mt-4 flex items-center justify-center space-x-2 text-red-600 text-xs sm:text-sm font-medium">
                   <AlertCircle size={15} /> <span>{error}</span>
                 </div>
               )}
@@ -966,17 +966,17 @@ const QuoteGenerator = () => {
               exit={{ opacity: 0, x: -20 }}
               className="p-3 sm:p-5 md:p-6 flex-1 flex flex-col max-w-5xl mx-auto w-full min-h-0"
             >
-              <div className="flex justify-between items-center mb-3 pb-2 border-b border-white/5 shrink-0">
+              <div className="flex justify-between items-center mb-3 pb-2 border-b border-slate-200 shrink-0">
                 <div>
                   <h2 className="premium-title text-lg sm:text-2xl uppercase tracking-tighter mb-0.5">
                     Selecione a versão correta
                   </h2>
-                  <p className="text-zinc-400 text-xs sm:text-sm">
+                  <p className="text-slate-600 text-xs sm:text-sm">
                     Variantes encontradas para a placa{' '}
-                    <strong className="text-white bg-white/10 px-2 py-0.5 rounded font-mono">
+                    <strong className="text-slate-900 bg-slate-100 px-2 py-0.5 rounded font-mono">
                       {formData.placa}
                     </strong>{' '}
-                    <span className="ml-1 text-zinc-300 text-[11px] font-bold uppercase tracking-wider bg-white/5 px-2 py-0.5 rounded-full">
+                    <span className="ml-1 text-slate-700 text-[11px] font-bold uppercase tracking-wider bg-slate-50 px-2 py-0.5 rounded-full">
                       {fipeVariants.length} encontradas
                     </span>
                   </p>
@@ -984,14 +984,14 @@ const QuoteGenerator = () => {
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="text-zinc-300 text-xs sm:text-sm hover:underline font-bold bg-white/5 px-3 py-1.5 rounded-lg border border-white/10 transition-colors shrink-0"
+                  className="text-slate-700 text-xs sm:text-sm hover:underline font-bold bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 transition-colors shrink-0"
                 >
                   Voltar
                 </button>
               </div>
 
               {error && (
-                <div className="flex items-center space-x-2 bg-red-500/10 border border-red-500/30 text-red-400 rounded-xl px-3.5 py-2 mb-3 text-xs sm:text-sm font-medium shrink-0">
+                <div className="flex items-center space-x-2 bg-red-50 border border-red-200 text-red-600 rounded-xl px-3.5 py-2 mb-3 text-xs sm:text-sm font-medium shrink-0">
                   <AlertCircle size={16} className="shrink-0" />
                   <span>{error}</span>
                 </div>
@@ -1004,7 +1004,7 @@ const QuoteGenerator = () => {
                     key={v.id}
                     onClick={() => selectVariantAndShowGroups(v)}
                     disabled={loading}
-                    className="w-full bg-white/[0.02] hover:bg-white/5 border border-white/5 hover:border-white/20 rounded-xl p-3 sm:p-3.5 flex items-center justify-between gap-3 text-left group transition-all"
+                    className="w-full bg-slate-50/80 hover:bg-slate-100 border border-slate-200 hover:border-slate-300 rounded-xl p-3 sm:p-3.5 flex items-center justify-between gap-3 text-left group transition-all"
                   >
                     <div className="flex items-center min-w-0">
                       <div
@@ -1016,27 +1016,27 @@ const QuoteGenerator = () => {
                         }}
                       >
                         {formData.tipo_veiculo === 'moto' ? (
-                          <Bike className="text-white" size={16} />
+                          <Bike className="text-slate-900" size={16} />
                         ) : formData.tipo_veiculo === 'caminhao' ? (
-                          <Truck className="text-white" size={16} />
+                          <Truck className="text-slate-900" size={16} />
                         ) : (
-                          <Car className="text-white" size={16} />
+                          <Car className="text-slate-900" size={16} />
                         )}
                       </div>
                       <div className="min-w-0">
-                        <h3 className="text-xs sm:text-sm font-bold text-zinc-300 group-hover:text-white transition-colors uppercase leading-snug line-clamp-2">
+                        <h3 className="text-xs sm:text-sm font-bold text-slate-700 group-hover:text-slate-900 transition-colors uppercase leading-snug line-clamp-2">
                           {v.modelo}
                         </h3>
-                        <p className="text-[10px] text-zinc-400 font-mono bg-white/5 inline-block px-1.5 py-0.5 rounded mt-1 border border-white/5">
+                        <p className="text-[10px] text-slate-600 font-mono bg-slate-50 inline-block px-1.5 py-0.5 rounded mt-1 border border-slate-200">
                           Cód. {v.codigo_fipe}
                         </p>
                       </div>
                     </div>
                     <div className="text-right shrink-0 pl-2">
-                      <p className="text-[9px] text-zinc-500 font-black uppercase tracking-wider mb-0.5">
+                      <p className="text-[9px] text-slate-500 font-black uppercase tracking-wider mb-0.5">
                         FIPE Hoje
                       </p>
-                      <span className="text-sm sm:text-base font-black text-white">
+                      <span className="text-sm sm:text-base font-black text-slate-900">
                         {formatCurrency(v.fipe)}
                       </span>
                     </div>
@@ -1055,26 +1055,26 @@ const QuoteGenerator = () => {
               exit={{ opacity: 0, x: -20 }}
               className="p-3 sm:p-5 md:p-6 flex-1 flex flex-col max-w-4xl mx-auto w-full min-h-0"
             >
-              <div className="flex justify-between items-center mb-3 pb-2 border-b border-white/5 shrink-0">
+              <div className="flex justify-between items-center mb-3 pb-2 border-b border-slate-200 shrink-0">
                 <div>
                   <h2 className="premium-title text-lg sm:text-2xl uppercase tracking-tighter mb-0.5">
                     Categoria Tarifária
                   </h2>
-                  <p className="text-zinc-400 text-xs sm:text-sm">
-                    Qual categoria se enquadra o <strong className="text-white">{formData.modelo}</strong>?
+                  <p className="text-slate-600 text-xs sm:text-sm">
+                    Qual categoria se enquadra o <strong className="text-slate-900">{formData.modelo}</strong>?
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="text-zinc-300 text-xs sm:text-sm hover:underline font-bold bg-white/5 px-3 py-1.5 rounded-lg border border-white/10 transition-colors shrink-0"
+                  className="text-slate-700 text-xs sm:text-sm hover:underline font-bold bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 transition-colors shrink-0"
                 >
                   Voltar
                 </button>
               </div>
 
               {error && (
-                <div className="flex items-center space-x-2 bg-red-500/10 border border-red-500/30 text-red-400 rounded-xl px-3.5 py-2 mb-3 text-xs sm:text-sm font-medium shrink-0">
+                <div className="flex items-center space-x-2 bg-red-50 border border-red-200 text-red-600 rounded-xl px-3.5 py-2 mb-3 text-xs sm:text-sm font-medium shrink-0">
                   <AlertCircle size={16} className="shrink-0" />
                   <span>{error}</span>
                 </div>
@@ -1088,7 +1088,7 @@ const QuoteGenerator = () => {
                       key={group.id}
                       onClick={() => fetchPricingForGroup(selectedVariant, group.id)}
                       disabled={loading}
-                      className="w-full bg-white/[0.02] hover:bg-white/5 border border-white/5 hover:border-white/20 rounded-xl p-4 flex items-center justify-between text-left group transition-all disabled:opacity-50"
+                      className="w-full bg-slate-50/80 hover:bg-slate-100 border border-slate-200 hover:border-slate-300 rounded-xl p-4 flex items-center justify-between text-left group transition-all disabled:opacity-50"
                     >
                       <div className="flex items-center min-w-0">
                         <div
@@ -1100,24 +1100,24 @@ const QuoteGenerator = () => {
                           }}
                         >
                           {group.base_type === 'carro' ? (
-                            <Car size={22} className="text-white" />
+                            <Car size={22} className="text-slate-900" />
                           ) : group.base_type === 'moto' ? (
-                            <Bike size={22} className="text-white" />
+                            <Bike size={22} className="text-slate-900" />
                           ) : (
-                            <Truck size={22} className="text-white" />
+                            <Truck size={22} className="text-slate-900" />
                           )}
                         </div>
                         <div className="min-w-0">
-                          <h3 className="text-sm sm:text-base font-black text-zinc-300 group-hover:text-white transition-colors">
+                          <h3 className="text-sm sm:text-base font-black text-slate-700 group-hover:text-slate-900 transition-colors">
                             {group.nome}
                           </h3>
-                          <p className="text-[10px] text-zinc-400 font-bold bg-white/5 inline-block px-2 py-0.5 rounded mt-1 border border-white/5">
+                          <p className="text-[10px] text-slate-600 font-bold bg-slate-50 inline-block px-2 py-0.5 rounded mt-1 border border-slate-200">
                             Selecionar categoria
                           </p>
                         </div>
                       </div>
                       {loading && selectedGroupId === group.id && (
-                        <Loader2 className="animate-spin text-white ml-2" size={18} />
+                        <Loader2 className="animate-spin text-slate-900 ml-2" size={18} />
                       )}
                     </button>
                   ))}
@@ -1136,17 +1136,17 @@ const QuoteGenerator = () => {
               className="p-3 sm:p-5 md:p-6 w-full flex flex-col flex-1"
             >
               {/* Header com dados do veículo */}
-              <div className="flex justify-between items-center mb-4 pb-3 border-b border-white/5 shrink-0 gap-2">
+              <div className="flex justify-between items-center mb-4 pb-3 border-b border-slate-200 shrink-0 gap-2">
                 <div className="min-w-0 flex-1">
                   <h2 className="premium-title text-lg sm:text-2xl uppercase tracking-tighter">
                     Planos Disponíveis
                   </h2>
-                  <p className="text-zinc-400 flex flex-wrap items-center mt-0.5 text-xs sm:text-sm">
-                    <CheckCircle2 className="text-white mr-1.5 w-3.5 h-3.5 shrink-0" />
+                  <p className="text-slate-600 flex flex-wrap items-center mt-0.5 text-xs sm:text-sm">
+                    <CheckCircle2 className="text-slate-900 mr-1.5 w-3.5 h-3.5 shrink-0" />
                     <span className="font-medium mr-2 truncate max-w-[220px] sm:max-w-none">
                       {formData.modelo}
                     </span>
-                    <span className="bg-black/40 px-2 py-0.5 rounded text-xs border border-white/5">
+                    <span className="bg-slate-100/90 px-2 py-0.5 rounded text-xs border border-slate-200">
                       FIPE: {formatCurrency(formData.fipe)}
                     </span>
                   </p>
@@ -1154,7 +1154,7 @@ const QuoteGenerator = () => {
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="text-zinc-300 text-xs sm:text-sm hover:underline font-bold bg-white/5 px-3 py-1.5 rounded-lg border border-white/10 shrink-0 transition-colors"
+                  className="text-slate-700 text-xs sm:text-sm hover:underline font-bold bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 shrink-0 transition-colors"
                 >
                   Trocar Versão
                 </button>
@@ -1178,7 +1178,7 @@ const QuoteGenerator = () => {
                   return (
                     <div
                       key={planPrice.id}
-                      className="relative flex flex-col h-auto min-h-fit p-4 sm:p-5 rounded-2xl transition-all border border-zinc-800 bg-[#121212] hover:border-zinc-700 shadow-xl"
+                      className="relative flex flex-col h-auto min-h-fit p-4 sm:p-5 rounded-2xl transition-all border border-slate-200 bg-slate-50 hover:border-slate-300 shadow-xl"
                       style={
                         isVip
                           ? { borderColor: theme.colors.glowHex, boxShadow: `0 0 30px ${theme.colors.shadow}` }
@@ -1186,25 +1186,25 @@ const QuoteGenerator = () => {
                       }
                     >
                       {/* Top Header com Nome, Tag e Botão de Edição Imediato */}
-                      <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3 mb-3 relative z-10">
+                      <div className="flex items-center justify-between gap-2 border-b border-slate-200 pb-3 mb-3 relative z-10">
                         <div className="flex items-center gap-2 flex-wrap min-w-0">
                           <h3
                             className={`text-lg sm:text-xl font-black uppercase tracking-wider truncate ${
-                              isVip ? theme.colors.primary : 'text-white'
+                              isVip ? theme.colors.primary : 'text-slate-900'
                             }`}
                           >
                             {planPrice.plans?.nome}
                           </h3>
                           {isVip && (
                             <span
-                              className="text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full text-white"
+                              className="text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full text-slate-900"
                               style={{ backgroundColor: theme.colors.glowHex, boxShadow: `0 0 10px ${theme.colors.shadow}` }}
                             >
                               Recomendado
                             </span>
                           )}
                           {hasEdits && (
-                            <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                            <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">
                               Editado
                             </span>
                           )}
@@ -1214,30 +1214,30 @@ const QuoteGenerator = () => {
                         <button
                           type="button"
                           onClick={() => openEditModal(planPrice.id, planPrice.plans?.coberturas || [])}
-                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 bg-white/5 hover:bg-white/15 text-zinc-300 hover:text-white border border-white/10 group"
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 bg-slate-50 hover:bg-slate-200/70 text-slate-700 hover:text-slate-900 border border-slate-200 group"
                           title="Editar valores e coberturas deste plano"
                         >
-                          <Pencil size={12} className="text-zinc-400 group-hover:text-white transition-colors" />
+                          <Pencil size={12} className="text-slate-600 group-hover:text-slate-900 transition-colors" />
                           <span>Editar</span>
                         </button>
                       </div>
 
                       {/* Valor Mensal */}
                       <div className="mb-3 relative z-10 text-center py-1">
-                        <span className="text-3xl sm:text-4xl font-black text-white">
+                        <span className="text-3xl sm:text-4xl font-black text-slate-900">
                           {formatCurrency(mensalidadeVal)}
-                          <span className="text-xs text-zinc-500 font-medium">/mês</span>
+                          <span className="text-xs text-slate-500 font-medium">/mês</span>
                         </span>
 
                         {/* Franquia & Cobertura */}
-                        <div className="grid grid-cols-2 gap-2 mt-3 bg-black/60 p-2.5 rounded-xl border border-white/5 text-left">
+                        <div className="grid grid-cols-2 gap-2 mt-3 bg-slate-100/90 p-2.5 rounded-xl border border-slate-200 text-left">
                           <div>
-                            <span className="text-[10px] text-zinc-400 font-bold block uppercase mb-0.5">Franquia</span>
-                            <span className="font-bold text-xs sm:text-sm text-white">{franquiaVal}%</span>
+                            <span className="text-[10px] text-slate-600 font-bold block uppercase mb-0.5">Franquia</span>
+                            <span className="font-bold text-xs sm:text-sm text-slate-900">{franquiaVal}%</span>
                           </div>
                           <div className="text-right">
-                            <span className="text-[10px] text-zinc-400 font-bold block uppercase mb-0.5">Cobertura Máx.</span>
-                            <span className="font-bold text-xs sm:text-sm text-white">
+                            <span className="text-[10px] text-slate-600 font-bold block uppercase mb-0.5">Cobertura Máx.</span>
+                            <span className="font-bold text-xs sm:text-sm text-slate-900">
                               {formatCurrency(coberturaVal)}
                             </span>
                           </div>
@@ -1245,22 +1245,22 @@ const QuoteGenerator = () => {
                       </div>
 
                       {/* Adesão */}
-                      <div className="mb-3 bg-black/40 border border-white/5 rounded-xl p-2.5">
+                      <div className="mb-3 bg-slate-100/90 border border-slate-200 rounded-xl p-2.5">
                         <div className="flex justify-between items-center text-xs">
-                          <span className="text-[10px] text-zinc-400 font-bold uppercase">Taxa de Adesão</span>
-                          <span className="font-bold text-white text-xs">{formatCurrency(adesaoVal)}</span>
+                          <span className="text-[10px] text-slate-600 font-bold uppercase">Taxa de Adesão</span>
+                          <span className="font-bold text-slate-900 text-xs">{formatCurrency(adesaoVal)}</span>
                         </div>
                       </div>
 
                       {/* Seção de Benefícios */}
-                      <div className="mb-2 pb-1.5 border-b border-white/5">
-                        <p className="text-[9px] text-zinc-400 font-black tracking-widest uppercase">
+                      <div className="mb-2 pb-1.5 border-b border-slate-200">
+                        <p className="text-[9px] text-slate-600 font-black tracking-widest uppercase">
                           BENEFÍCIOS ({coberturas.length})
                         </p>
                       </div>
 
                       {/* Lista de Benefícios */}
-                      <ul className="space-y-1.5 text-zinc-300 relative z-10 text-[11px] font-medium flex-1">
+                      <ul className="space-y-1.5 text-slate-700 relative z-10 text-[11px] font-medium flex-1">
                         {coberturas.map((c, i) => (
                           <li key={i} className="flex items-start">
                             <CheckCircle2
@@ -1313,7 +1313,7 @@ const QuoteGenerator = () => {
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.2 }}
                         onClick={() => setActiveEditPlanId(null)}
-                        className="fixed inset-0 z-[9999] bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+                        className="fixed inset-0 z-[9999] bg-white backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
                       >
                         <motion.div
                           key="edit-modal-dialog"
@@ -1322,19 +1322,19 @@ const QuoteGenerator = () => {
                           exit={{ y: 60, opacity: 0, scale: 0.96 }}
                           transition={{ type: 'spring', damping: 25, stiffness: 300 }}
                           onClick={(e) => e.stopPropagation()}
-                          className="relative w-full max-w-lg bg-[#0E1629] border border-white/15 rounded-t-3xl sm:rounded-2xl shadow-2xl flex flex-col max-h-[85vh] overflow-hidden"
+                          className="relative w-full max-w-lg bg-white border border-slate-300 rounded-t-3xl sm:rounded-2xl shadow-2xl flex flex-col max-h-[85vh] overflow-hidden"
                         >
                           {/* Cabeçalho Fixo */}
-                          <div className="flex items-center justify-between px-5 py-4 border-b border-white/10 shrink-0 bg-[#0E1629]">
+                          <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 shrink-0 bg-white">
                             <div className="flex items-center gap-2.5">
-                              <div className="w-8 h-8 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+                              <div className="w-8 h-8 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600">
                                 <Pencil size={15} />
                               </div>
                               <div>
-                                <h3 className="text-base font-bold text-white flex items-center gap-2">
+                                <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
                                   Editando {planName}
                                 </h3>
-                                <p className="text-[11px] text-zinc-400">
+                                <p className="text-[11px] text-slate-600">
                                   Ajuste valores, franquia e benefícios deste plano
                                 </p>
                               </div>
@@ -1342,7 +1342,7 @@ const QuoteGenerator = () => {
                             <button
                               type="button"
                               onClick={() => setActiveEditPlanId(null)}
-                              className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 text-zinc-400 hover:text-white flex items-center justify-center transition-colors"
+                              className="w-8 h-8 rounded-full bg-slate-50 hover:bg-slate-200/70 text-slate-600 hover:text-slate-900 flex items-center justify-center transition-colors"
                               title="Fechar"
                             >
                               <X size={16} />
@@ -1350,11 +1350,11 @@ const QuoteGenerator = () => {
                           </div>
 
                           {/* Campos de Valores (Seção Superior Fixa) */}
-                          <div className="p-4 sm:p-5 border-b border-white/10 bg-black/30 shrink-0 space-y-3">
+                          <div className="p-4 sm:p-5 border-b border-slate-200 bg-slate-50 shrink-0 space-y-3">
                             <div className="grid grid-cols-2 gap-3">
                               {/* Mensalidade */}
                               <div>
-                                <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block mb-1">
                                   Mensalidade (R$)
                                 </label>
                                 <div className="relative">
@@ -1363,15 +1363,15 @@ const QuoteGenerator = () => {
                                     inputMode="decimal"
                                     value={currentMensalidade}
                                     onChange={(e) => setEditedMensalidade(prev => ({ ...prev, [targetPlan.id]: e.target.value }))}
-                                    className="w-full bg-zinc-900 border border-white/10 rounded-xl px-3 py-2 text-sm text-white font-bold focus:outline-none focus:border-blue-500 transition-colors pr-10"
+                                    className="w-full bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-sm text-white font-bold focus:outline-none focus:border-blue-500 transition-colors pr-10"
                                   />
-                                  <span className="absolute right-3 top-2.5 text-[10px] text-zinc-500">/mês</span>
+                                  <span className="absolute right-3 top-2.5 text-[10px] text-slate-500">/mês</span>
                                 </div>
                               </div>
 
                               {/* Adesão */}
                               <div>
-                                <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block mb-1">
                                   Taxa de Adesão (R$)
                                 </label>
                                 <input
@@ -1379,13 +1379,13 @@ const QuoteGenerator = () => {
                                   inputMode="decimal"
                                   value={currentAdesao}
                                   onChange={(e) => setEditedAdesao(prev => ({ ...prev, [targetPlan.id]: e.target.value }))}
-                                  className="w-full bg-zinc-900 border border-white/10 rounded-xl px-3 py-2 text-sm text-white font-bold focus:outline-none focus:border-blue-500 transition-colors"
+                                  className="w-full bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-sm text-white font-bold focus:outline-none focus:border-blue-500 transition-colors"
                                 />
                               </div>
 
                               {/* Franquia */}
                               <div>
-                                <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block mb-1">
                                   Franquia (%)
                                 </label>
                                 <div className="relative">
@@ -1394,15 +1394,15 @@ const QuoteGenerator = () => {
                                     inputMode="decimal"
                                     value={currentFranquia}
                                     onChange={(e) => setEditedFranquia(prev => ({ ...prev, [targetPlan.id]: e.target.value }))}
-                                    className="w-full bg-zinc-900 border border-white/10 rounded-xl px-3 py-2 text-sm text-white font-bold focus:outline-none focus:border-blue-500 transition-colors pr-7"
+                                    className="w-full bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-sm text-white font-bold focus:outline-none focus:border-blue-500 transition-colors pr-7"
                                   />
-                                  <span className="absolute right-3 top-2.5 text-[10px] text-zinc-500">%</span>
+                                  <span className="absolute right-3 top-2.5 text-[10px] text-slate-500">%</span>
                                 </div>
                               </div>
 
                               {/* Cobertura Máxima */}
                               <div>
-                                <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block mb-1">
                                   Cobertura Máxima (R$)
                                 </label>
                                 <input
@@ -1410,7 +1410,7 @@ const QuoteGenerator = () => {
                                   inputMode="decimal"
                                   value={currentCobertura}
                                   onChange={(e) => setEditedCobertura(prev => ({ ...prev, [targetPlan.id]: e.target.value }))}
-                                  className="w-full bg-zinc-900 border border-white/10 rounded-xl px-3 py-2 text-sm text-white font-bold focus:outline-none focus:border-blue-500 transition-colors"
+                                  className="w-full bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-sm text-white font-bold focus:outline-none focus:border-blue-500 transition-colors"
                                 />
                               </div>
                             </div>
@@ -1419,10 +1419,10 @@ const QuoteGenerator = () => {
                           {/* Lista de Benefícios (Scroll Interno Isolado - NÃO VAZA) */}
                           <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3 min-h-[160px]">
                             <div className="flex items-center justify-between">
-                              <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider">
+                              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">
                                 Benefícios & Coberturas ({targetCoberturas.length})
                               </span>
-                              <span className="text-[10px] text-zinc-500">
+                              <span className="text-[10px] text-slate-500">
                                 Edite os detalhes ou exclua
                               </span>
                             </div>
@@ -1432,10 +1432,10 @@ const QuoteGenerator = () => {
                               {targetCoberturas.map((cob, idx) => (
                                 <div
                                   key={idx}
-                                  className="flex items-center gap-2 bg-zinc-900/80 border border-white/5 p-2 rounded-xl text-xs"
+                                  className="flex items-center gap-2 bg-slate-100 border border-slate-200 p-2 rounded-xl text-xs"
                                 >
                                   <div className="w-2 h-2 rounded-full bg-emerald-400 shrink-0 ml-1" />
-                                  <span className="font-semibold text-white shrink-0 min-w-[100px]">
+                                  <span className="font-semibold text-slate-900 shrink-0 min-w-[100px]">
                                     {cob.label}
                                   </span>
                                   <input
@@ -1443,12 +1443,12 @@ const QuoteGenerator = () => {
                                     placeholder="Detalhes (ex: 500km, R$ 50k, 100% FIPE)"
                                     value={cob.param || ''}
                                     onChange={(e) => updateBenefit(targetPlan.id, idx, 'param', e.target.value)}
-                                    className="flex-1 bg-black/40 border border-white/10 rounded-lg px-2.5 py-1 text-xs text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-blue-500"
+                                    className="flex-1 bg-slate-100/90 border border-slate-200 rounded-lg px-2.5 py-1 text-xs text-slate-800 placeholder-zinc-600 focus:outline-none focus:border-blue-500"
                                   />
                                   <button
                                     type="button"
                                     onClick={() => removeBenefit(targetPlan.id, idx)}
-                                    className="p-1 rounded-lg text-zinc-500 hover:text-red-400 hover:bg-red-500/10 transition-colors shrink-0"
+                                    className="p-1 rounded-lg text-slate-500 hover:text-red-600 hover:bg-red-50 transition-colors shrink-0"
                                     title="Remover cobertura"
                                   >
                                     <X size={14} />
@@ -1458,9 +1458,9 @@ const QuoteGenerator = () => {
                             </div>
 
                             {/* Formulário Inline: Adicionar Nova Cobertura */}
-                            <div className="pt-2 border-t border-white/5">
-                              <p className="text-[11px] font-bold text-zinc-400 mb-2 flex items-center gap-1.5">
-                                <Plus size={13} className="text-blue-400" />
+                            <div className="pt-2 border-t border-slate-200">
+                              <p className="text-[11px] font-bold text-slate-600 mb-2 flex items-center gap-1.5">
+                                <Plus size={13} className="text-blue-600" />
                                 Adicionar nova cobertura
                               </p>
                               <div className="flex gap-2">
@@ -1475,7 +1475,7 @@ const QuoteGenerator = () => {
                                       addBenefit(targetPlan.id);
                                     }
                                   }}
-                                  className="flex-1 bg-zinc-900 border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-blue-500"
+                                  className="flex-1 bg-slate-100 border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-blue-500"
                                 />
                                 <input
                                   type="text"
@@ -1488,7 +1488,7 @@ const QuoteGenerator = () => {
                                       addBenefit(targetPlan.id);
                                     }
                                   }}
-                                  className="w-1/3 bg-zinc-900 border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-blue-500"
+                                  className="w-1/3 bg-slate-100 border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-blue-500"
                                 />
                                 <button
                                   type="button"
@@ -1503,11 +1503,11 @@ const QuoteGenerator = () => {
                           </div>
 
                           {/* Rodapé Fixo */}
-                          <div className="px-5 py-3.5 border-t border-white/10 bg-[#0E1629] shrink-0 flex items-center justify-between gap-3">
+                          <div className="px-5 py-3.5 border-t border-slate-200 bg-white shrink-0 flex items-center justify-between gap-3">
                             <button
                               type="button"
                               onClick={() => restoreBenefits(targetPlan.id, targetPlan.plans?.coberturas || [])}
-                              className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-white bg-white/5 hover:bg-white/10 transition-colors"
+                              className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 bg-slate-50 hover:bg-slate-100 transition-colors"
                             >
                               <RotateCcw size={12} />
                               <span>Restaurar originais</span>
@@ -1516,7 +1516,7 @@ const QuoteGenerator = () => {
                             <button
                               type="button"
                               onClick={() => setActiveEditPlanId(null)}
-                              className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 shadow-lg shadow-blue-500/20 transition-all flex items-center gap-1.5"
+                              className="px-5 py-2 rounded-xl text-xs font-bold text-slate-900 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 shadow-lg shadow-blue-500/20 transition-all flex items-center gap-1.5"
                             >
                               <CheckCircle2 size={13} />
                               <span>Salvar alterações</span>
@@ -1531,9 +1531,9 @@ const QuoteGenerator = () => {
               )}
               {/* Botão de Ação: Sticky na base sem forçar corte nos cards */}
                             {/* Identificação do Cliente (Opcional) */}
-              <div className="bg-black/20 border border-white/5 rounded-xl p-3 mb-3 text-left">
-                <p className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                  <User size={13} className="text-zinc-500" /> Identificação do Cliente (Opcional)
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 mb-3 text-left">
+                <p className="text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                  <User size={13} className="text-slate-500" /> Identificação do Cliente (Opcional)
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <input
@@ -1541,23 +1541,23 @@ const QuoteGenerator = () => {
                     value={formData.cliente_nome || ''}
                     onChange={(e) => setFormData({ ...formData, cliente_nome: e.target.value })}
                     placeholder="Nome do Cliente (opcional)"
-                    className="bg-black/40 border border-white/10 rounded-lg px-3 py-1.5 text-xs text-white placeholder:text-zinc-600 focus:outline-none focus:border-white/30"
+                    className="bg-slate-100/90 border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-600 focus:outline-none focus:border-slate-300"
                   />
                   <input
                     type="text"
                     value={formData.cliente_whatsapp || ''}
                     onChange={(e) => setFormData({ ...formData, cliente_whatsapp: e.target.value })}
                     placeholder="WhatsApp do Cliente (opcional)"
-                    className="bg-black/40 border border-white/10 rounded-lg px-3 py-1.5 text-xs text-white placeholder:text-zinc-600 focus:outline-none focus:border-white/30"
+                    className="bg-slate-100/90 border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-600 focus:outline-none focus:border-slate-300"
                   />
                 </div>
               </div>
-              <div className="sticky bottom-0 z-20 pt-3 pb-2 bg-[var(--color-surface)]/95 backdrop-blur-xl border-t border-white/10 mt-auto">
+              <div className="sticky bottom-0 z-20 pt-3 pb-2 bg-[var(--color-surface)]/95 backdrop-blur-xl border-t border-slate-200 mt-auto">
                 <button
                   type="button"
                   onClick={() => saveQuoteMulti()}
                   disabled={saving}
-                  className={`w-full py-3 sm:py-3.5 rounded-xl font-black uppercase tracking-widest text-xs sm:text-sm transition-all text-white disabled:opacity-60 flex justify-center items-center ${theme.colors.bg}`}
+                  className={`w-full py-3 sm:py-3.5 rounded-xl font-black uppercase tracking-widest text-xs sm:text-sm transition-all text-slate-900 disabled:opacity-60 flex justify-center items-center ${theme.colors.bg}`}
                   style={{ boxShadow: `0 0 20px ${theme.colors.shadow}` }}
                 >
                   {saving ? <Loader2 className="animate-spin" size={18} /> : 'GERAR PROPOSTA'}
@@ -1576,16 +1576,16 @@ const QuoteGenerator = () => {
               className="p-3 sm:p-5 md:p-6 flex-1 flex flex-col h-full min-h-0 overflow-y-auto styled-scrollbar"
             >
               {/* Top Bar: Status e Botão Nova Cotação */}
-              <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-white/10 shrink-0">
+              <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-200 shrink-0">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-full flex items-center justify-center border border-emerald-500/40 bg-emerald-500/10 text-emerald-400">
+                  <div className="w-8 h-8 rounded-full flex items-center justify-center border border-emerald-200 bg-emerald-50 text-emerald-600">
                     <CheckCircle2 size={18} />
                   </div>
                   <div>
                     <h2 className="premium-title text-base sm:text-xl uppercase tracking-tight">
                       Proposta Gerada com Sucesso!
                     </h2>
-                    <p className="text-[11px] sm:text-xs text-zinc-400">
+                    <p className="text-[11px] sm:text-xs text-slate-600">
                       Pronta para envio ao cliente ou download em PDF.
                     </p>
                   </div>
@@ -1593,7 +1593,7 @@ const QuoteGenerator = () => {
                 <button
                   type="button"
                   onClick={resetFlow}
-                  className="text-zinc-400 hover:text-white text-xs font-bold bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-lg border border-white/10 transition-colors uppercase tracking-wider flex items-center gap-1.5 shrink-0"
+                  className="text-slate-600 hover:text-slate-900 text-xs font-bold bg-slate-50 hover:bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200 transition-colors uppercase tracking-wider flex items-center gap-1.5 shrink-0"
                 >
                   <RotateCcw size={13} />
                   <span className="hidden sm:inline">Nova Cotação</span>
@@ -1856,37 +1856,37 @@ const QuoteGenerator = () => {
                 {/* COLUNA ESQUERDA: Resumo da Proposta + Ações Imediatas (WhatsApp, Compartilhar, PDF) */}
                 <div className="lg:col-span-5 flex flex-col gap-3 shrink-0">
                   {/* Card de Resumo da Proposta */}
-                  <div className="bg-black/40 border border-white/10 rounded-xl sm:rounded-2xl p-4 sm:p-5 text-left relative overflow-hidden shadow-lg">
-                    <div className="flex justify-between items-center mb-3 pb-2 border-b border-white/10">
+                  <div className="bg-slate-100/90 border border-slate-200 rounded-xl sm:rounded-2xl p-4 sm:p-5 text-left relative overflow-hidden shadow-lg">
+                    <div className="flex justify-between items-center mb-3 pb-2 border-b border-slate-200">
                       <div className="flex items-center space-x-2">
                         <div className="h-3.5 w-1 bg-blue-500 rounded-full" />
-                        <span className="text-white font-black tracking-widest text-xs uppercase">
+                        <span className="text-slate-900 font-black tracking-widest text-xs uppercase">
                           Resumo da Cotação
                         </span>
                       </div>
-                      <span className="text-zinc-500 text-[11px] font-mono">
+                      <span className="text-slate-500 text-[11px] font-mono">
                         {new Date().toLocaleDateString('pt-BR')}
                       </span>
                     </div>
 
                     <div className="mb-3">
-                      <p className="text-[10px] text-blue-400/80 uppercase font-black tracking-widest">
+                      <p className="text-[10px] text-blue-600/80 uppercase font-black tracking-widest">
                         Veículo Selecionado
                       </p>
-                      <p className="text-white font-bold text-sm sm:text-base uppercase truncate">
+                      <p className="text-slate-900 font-bold text-sm sm:text-base uppercase truncate">
                         {formData.modelo}
                       </p>
                       <div className="flex items-center gap-2 mt-1 flex-wrap">
-                        <span className="text-[11px] text-zinc-400 font-mono bg-white/5 px-2 py-0.5 rounded border border-white/5">
+                        <span className="text-[11px] text-slate-600 font-mono bg-slate-50 px-2 py-0.5 rounded border border-slate-200">
                           Placa: {formData.placa !== 'TESTE' ? formData.placa : '—'}
                         </span>
-                        <span className="text-[11px] text-emerald-400 font-semibold bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                        <span className="text-[11px] text-emerald-600 font-semibold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
                           FIPE: {formatCurrency(formData.fipe)}
                         </span>
                       </div>
                     </div>
 
-                    <p className="text-[10px] text-zinc-500 uppercase font-black tracking-widest mb-2">
+                    <p className="text-[10px] text-slate-500 uppercase font-black tracking-widest mb-2">
                       Opções de Planos
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2">
@@ -1900,24 +1900,24 @@ const QuoteGenerator = () => {
                             key={planPrice.id}
                             className={`p-2.5 sm:p-3 rounded-xl border ${
                               isVip
-                                ? 'border-blue-500/30 bg-blue-500/10 shadow-[0_0_15px_rgba(37,99,235,0.1)]'
-                                : 'border-white/10 bg-white/5'
+                                ? 'border-blue-200 bg-blue-50 shadow-[0_0_15px_rgba(37,99,235,0.1)]'
+                                : 'border-slate-200 bg-slate-50'
                             }`}
                           >
                             <p
                               className={`font-black uppercase text-xs mb-0.5 flex items-center ${
-                                isVip ? 'text-blue-400' : 'text-white'
+                                isVip ? 'text-blue-600' : 'text-slate-900'
                               }`}
                             >
                               {isVip && <Zap size={12} className="mr-1 inline" />} {planPrice.plans?.nome}
                             </p>
-                            <p className="text-base sm:text-lg text-white font-black">
+                            <p className="text-base sm:text-lg text-slate-900 font-black">
                               {formatCurrency(mensalidade)}
-                              <span className="text-[10px] font-normal text-zinc-500">/mês</span>
+                              <span className="text-[10px] font-normal text-slate-500">/mês</span>
                             </p>
-                            <div className="flex justify-between items-center text-[10px] text-zinc-400 mt-1 pt-1 border-t border-white/5">
-                              <span>Franquia: <strong className="text-zinc-200">{franquia}%</strong></span>
-                              <span>Cob: <strong className="text-zinc-200">{formatCurrency(cobertura)}</strong></span>
+                            <div className="flex justify-between items-center text-[10px] text-slate-600 mt-1 pt-1 border-t border-slate-200">
+                              <span>Franquia: <strong className="text-slate-800">{franquia}%</strong></span>
+                              <span>Cob: <strong className="text-slate-800">{formatCurrency(cobertura)}</strong></span>
                             </div>
                           </div>
                         );
@@ -1940,14 +1940,14 @@ const QuoteGenerator = () => {
                       type="button"
                       onClick={handleNativeShare}
                       disabled={isGeneratingPDF}
-                      className={`flex flex-col items-center justify-center bg-white/5 hover:bg-blue-600 hover:border-blue-600 hover:text-white text-zinc-300 border border-white/10 py-2.5 sm:py-3 rounded-xl font-bold transition-all group ${
+                      className={`flex flex-col items-center justify-center bg-slate-50 hover:bg-blue-600 hover:border-blue-600 hover:text-white text-slate-700 border border-slate-200 py-2.5 sm:py-3 rounded-xl font-bold transition-all group ${
                         isGeneratingPDF ? 'opacity-50 cursor-not-allowed' : ''
                       }`}
                     >
                       {isGeneratingPDF ? (
                         <Loader2 className="w-5 h-5 mb-1 animate-spin" />
                       ) : (
-                        <Share2 className="w-5 h-5 mb-1 text-zinc-400 group-hover:text-white" />
+                        <Share2 className="w-5 h-5 mb-1 text-slate-600 group-hover:text-slate-900" />
                       )}
                       <span className="text-[10px] uppercase tracking-wider font-black">Enviar PDF</span>
                     </button>
@@ -1956,14 +1956,14 @@ const QuoteGenerator = () => {
                       type="button"
                       onClick={() => handleDownloadPDF()}
                       disabled={isGeneratingPDF}
-                      className={`flex flex-col items-center justify-center bg-white/5 hover:bg-white hover:text-black hover:border-white text-zinc-300 border border-white/10 py-2.5 sm:py-3 rounded-xl font-bold transition-all group ${
+                      className={`flex flex-col items-center justify-center bg-slate-50 hover:bg-slate-900 hover:text-white hover:border-slate-900 text-slate-700 border border-slate-200 py-2.5 sm:py-3 rounded-xl font-bold transition-all group ${
                         isGeneratingPDF ? 'opacity-50 cursor-not-allowed' : ''
                       }`}
                     >
                       {isGeneratingPDF ? (
                         <Loader2 className="w-5 h-5 mb-1 animate-spin" />
                       ) : (
-                        <Download className="w-5 h-5 mb-1 text-zinc-400 group-hover:text-black" />
+                        <Download className="w-5 h-5 mb-1 text-slate-600 group-hover:text-white" />
                       )}
                       <span className="text-[10px] uppercase tracking-wider font-black">PDF Direto</span>
                     </button>
@@ -1972,7 +1972,7 @@ const QuoteGenerator = () => {
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 hover:text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
+                    className="w-full py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 hover:text-slate-900 text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
                   >
                     <Copy size={14} />
                     <span>Copiar Texto da Proposta</span>

@@ -9,7 +9,7 @@ const ConsultorGuard = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-[var(--color-background)] flex items-center justify-center">
-        <Loader2 size={32} className="animate-spin text-zinc-500" />
+        <Loader2 size={32} className="animate-spin text-slate-500" />
       </div>
     );
   }

@@ -70,7 +70,7 @@ const ConsultorLayout = () => {
           style={{ background: `linear-gradient(to right, transparent, ${accentHex}60, transparent)` }}
         />
         <div>
-          <div className="p-8 flex items-center justify-start border-b border-white/5">
+          <div className="p-8 flex items-center justify-start border-b border-slate-200/80">
             <Logo size="lg" />
           </div>
           <div className="px-4 mb-4 mt-4">
@@ -78,14 +78,14 @@ const ConsultorLayout = () => {
               to="/consultor/cotacao"
               className={({ isActive }) =>
                 `group flex items-center justify-center space-x-2 w-full py-3 px-4 rounded-xl font-black transition-all ${
-                  isActive ? `${bgClass} text-white` : 'bg-white text-black hover:bg-zinc-200 shadow-[0_0_15px_rgba(255,255,255,0.1)]'
+                  isActive ? `${bgClass} text-white` : 'bg-slate-900 text-white hover:bg-slate-800 shadow-sm'
                 }`
               }
-              style={location.pathname === '/consultor/cotacao' ? { boxShadow: `0 0 20px ${accentShadow}` } : {}}
+              style={location.pathname === '/consultor/cotacao' ? { boxShadow: `0 4px 16px ${accentShadow}` } : {}}
             >
-              {({ isActive }) => (
+              {() => (
                 <>
-                  <Zap size={18} className={isActive ? 'fill-white text-white' : 'fill-black text-black'} />
+                  <Zap size={18} className="fill-white text-white" />
                   <span>Nova Cotação</span>
                 </>
               )}
@@ -97,11 +97,21 @@ const ConsultorLayout = () => {
                 {({ isActive }) => (
                   <div
                     className={`mx-4 px-4 py-3 rounded-xl transition-all duration-300 flex items-center space-x-3 group border ${
-                      isActive ? 'bg-white/5 text-white' : 'text-slate-400 hover:bg-white/5 hover:text-white border-transparent'
+                      isActive
+                        ? 'text-slate-900 shadow-2xs'
+                        : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 border-transparent'
                     }`}
-                    style={isActive ? { borderColor: `${accentHex}33`, boxShadow: `0 0 20px ${accentShadow}` } : {}}
+                    style={
+                      isActive
+                        ? {
+                            backgroundColor: `${accentHex}12`,
+                            borderColor: `${accentHex}35`,
+                            color: accentHex,
+                          }
+                        : {}
+                    }
                   >
-                    <div className={`${isActive ? theme.colors.primary : 'text-slate-500 group-hover:text-slate-300'}`}>
+                    <div className={`${isActive ? theme.colors.primary : 'text-slate-400 group-hover:text-slate-700'}`}>
                       {item.icon}
                     </div>
                     <span className="font-sans font-semibold text-sm tracking-wide">{item.name}</span>
@@ -111,22 +121,22 @@ const ConsultorLayout = () => {
             ))}
           </nav>
         </div>
-        <div className="p-6 border-t border-white/5">
+        <div className="p-6 border-t border-slate-200/80 bg-slate-50/80">
           <div className="flex items-center space-x-3 mb-4">
             <div
               className="w-9 h-9 rounded-full flex items-center justify-center font-black text-sm border shrink-0"
-              style={{ backgroundColor: `${accentHex}18`, borderColor: `${accentHex}40`, color: accentHex }}
+              style={{ backgroundColor: `${accentHex}15`, borderColor: `${accentHex}35`, color: accentHex }}
             >
               {consultor?.nome?.charAt(0) ?? '?'}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-bold text-white truncate">{consultor?.nome}</p>
-              <p className="text-xs text-zinc-600 truncate">Consultor</p>
+              <p className="text-sm font-bold text-slate-900 truncate">{consultor?.nome}</p>
+              <p className="text-xs text-slate-500 truncate">Consultor</p>
             </div>
           </div>
           <button
             onClick={handleLogout}
-            className="flex items-center space-x-2 text-zinc-600 hover:text-red-400 transition-all text-xs font-bold uppercase tracking-widest group"
+            className="flex items-center space-x-2 text-slate-500 hover:text-red-600 transition-all text-xs font-bold uppercase tracking-widest group"
           >
             <LogOut size={14} className="group-hover:translate-x-0.5 transition-transform" />
             <span>Sair</span>
@@ -142,7 +152,7 @@ const ConsultorLayout = () => {
         <header className="h-14 md:h-16 mb-4 flex items-center justify-between px-4 md:px-8 glass-panel rounded-2xl relative overflow-hidden shrink-0">
           <div
             className="absolute top-0 left-0 w-full h-full pointer-events-none"
-            style={{ background: `linear-gradient(to right, ${accentHex}10, transparent, ${accentHex}10)` }}
+            style={{ background: `linear-gradient(to right, ${accentHex}08, transparent, ${accentHex}08)` }}
           />
           <div className="flex items-center space-x-3 relative z-10">
             <Logo className="md:hidden" size="md" />
@@ -150,7 +160,7 @@ const ConsultorLayout = () => {
               <h2 className="text-xl premium-title uppercase">{associationData?.nome || 'Cote AI'}</h2>
               <span
                 className="text-xs font-black uppercase tracking-widest px-2.5 py-1 rounded-lg border"
-                style={{ color: accentHex, borderColor: `${accentHex}40`, backgroundColor: `${accentHex}12` }}
+                style={{ color: accentHex, borderColor: `${accentHex}35`, backgroundColor: `${accentHex}12` }}
               >
                 Consultor
               </span>
@@ -161,38 +171,38 @@ const ConsultorLayout = () => {
             <button
               type="button"
               onClick={() => setAssistantOpen(true)}
-              className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl border font-bold text-xs uppercase tracking-wider transition-all hover:scale-105 active:scale-95 shadow-md"
+              className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl border font-bold text-xs uppercase tracking-wider transition-all hover:scale-105 active:scale-95 shadow-xs"
               style={{
-                backgroundColor: `${accentHex}18`,
-                borderColor: `${accentHex}50`,
+                backgroundColor: `${accentHex}12`,
+                borderColor: `${accentHex}35`,
                 color: accentHex,
               }}
               title="Abrir Cote AI"
             >
               <Sparkles size={14} className="animate-pulse" />
               <span className="font-extrabold text-[11px] sm:text-xs">Cote AI</span>
-              <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-400 font-bold border border-emerald-500/30">
+              <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-emerald-50 text-emerald-700 font-bold border border-emerald-200">
                 IA
               </span>
             </button>
 
             <InstallAppButton accentColor={accentHex} />
-            <button className="relative p-2 text-zinc-500 hover:text-white transition-colors">
+            <button className="relative p-2 text-slate-500 hover:text-slate-900 transition-colors">
               <Bell size={20} />
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full border-2 border-[#0E1629]" style={{ backgroundColor: accentHex }} />
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full border-2 border-white" style={{ backgroundColor: accentHex }} />
             </button>
-            <div className="flex items-center space-x-3 pl-3 border-l border-white/10">
+            <div className="flex items-center space-x-3 pl-3 border-l border-slate-200">
               <div className="text-right hidden sm:block">
-                <p className="text-sm font-bold text-white">{consultor?.nome}</p>
-                <p className="text-xs text-zinc-500">Consultor</p>
+                <p className="text-sm font-bold text-slate-900">{consultor?.nome}</p>
+                <p className="text-xs text-slate-500">Consultor</p>
               </div>
               <div
                 className="w-8 h-8 rounded-full flex items-center justify-center font-black text-sm border shrink-0"
-                style={{ backgroundColor: `${accentHex}18`, borderColor: `${accentHex}40`, color: accentHex }}
+                style={{ backgroundColor: `${accentHex}15`, borderColor: `${accentHex}35`, color: accentHex }}
               >
                 {consultor?.nome?.charAt(0) ?? '?'}
               </div>
-              <button onClick={handleLogout} className="hidden md:flex ml-1 p-1.5 text-zinc-500 hover:text-red-400 transition-colors rounded-lg hover:bg-white/5" title="Sair">
+              <button onClick={handleLogout} className="hidden md:flex ml-1 p-1.5 text-slate-400 hover:text-red-600 transition-colors rounded-lg hover:bg-slate-100" title="Sair">
                 <LogOut size={16} />
               </button>
             </div>
@@ -214,20 +224,20 @@ const ConsultorLayout = () => {
         {moreMenuOpen && (
           <div
             ref={moreMenuRef}
-            className="absolute bottom-full right-4 mb-2 glass-panel rounded-2xl overflow-hidden border border-white/10 w-52"
-            style={{ boxShadow: `0 -8px 40px rgba(0,0,0,0.5)` }}
+            className="absolute bottom-full right-4 mb-2 bg-white rounded-2xl overflow-hidden border border-slate-200 w-52"
+            style={{ boxShadow: `0 -8px 30px rgba(15,23,42,0.12)` }}
           >
-            <div className="flex items-center justify-between px-4 py-3 border-b border-white/5">
-              <span className="text-xs font-bold uppercase tracking-widest text-zinc-400">Menu</span>
-              <button onClick={() => setMoreMenuOpen(false)} className="text-zinc-500 hover:text-white transition-colors"><X size={14} /></button>
+            <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100">
+              <span className="text-xs font-bold uppercase tracking-widest text-slate-500">Menu</span>
+              <button onClick={() => setMoreMenuOpen(false)} className="text-slate-400 hover:text-slate-900 transition-colors"><X size={14} /></button>
             </div>
             {moreItems.map((item) => (
               <NavLink
                 key={item.name}
                 to={item.path}
                 onClick={() => setMoreMenuOpen(false)}
-                className="flex items-center space-x-3 px-4 py-3 hover:bg-white/5 transition-colors"
-                style={location.pathname === item.path ? { color: accentHex } : { color: '#94a3b8' }}
+                className="flex items-center space-x-3 px-4 py-3 hover:bg-slate-50 transition-colors"
+                style={location.pathname === item.path ? { color: accentHex } : { color: '#475569' }}
               >
                 {item.icon}
                 <span className="text-sm font-semibold">{item.name}</span>
@@ -235,7 +245,7 @@ const ConsultorLayout = () => {
             ))}
             <button
               onClick={() => { handleLogout(); setMoreMenuOpen(false); }}
-              className="flex items-center space-x-3 px-4 py-3 text-zinc-500 hover:text-red-400 transition-colors w-full border-t border-white/5"
+              className="flex items-center space-x-3 px-4 py-3 text-slate-500 hover:text-red-600 hover:bg-red-50/60 transition-colors w-full border-t border-slate-100"
             >
               <LogOut size={18} />
               <span className="text-sm font-semibold">Sair</span>
@@ -245,11 +255,11 @@ const ConsultorLayout = () => {
 
         {/* Bar */}
         <div
-          className="flex items-end justify-around px-2 pt-2"
+          className="flex items-end justify-around px-2 pt-2 shadow-[0_-4px_20px_rgba(15,23,42,0.06)]"
           style={{
-            background: 'rgba(10, 15, 28, 0.97)',
+            background: 'rgba(255, 255, 255, 0.96)',
             backdropFilter: 'blur(24px)',
-            borderTop: '1px solid rgba(255,255,255,0.06)',
+            borderTop: '1px solid rgba(15,23,42,0.08)',
             paddingBottom: 'max(env(safe-area-inset-bottom), 10px)',
           }}
         >
@@ -260,7 +270,7 @@ const ConsultorLayout = () => {
               to={item.path}
               end={item.end}
               className="flex flex-col items-center justify-center py-2 px-3 transition-all flex-1"
-              style={({ isActive }) => isActive ? { color: accentHex } : { color: '#71717a' }}
+              style={({ isActive }) => isActive ? { color: accentHex } : { color: '#64748b' }}
             >
               {item.icon}
               <span className="text-[9px] font-bold mt-1 uppercase tracking-wider">{item.name}</span>
@@ -274,8 +284,8 @@ const ConsultorLayout = () => {
               className="flex items-center justify-center w-16 h-16 rounded-full text-white border-4 transition-transform active:scale-90"
               style={{
                 backgroundColor: accentHex,
-                borderColor: 'rgba(10,15,28,1)',
-                boxShadow: `0 4px 24px ${accentShadow}, 0 0 0 1px ${accentHex}30`,
+                borderColor: '#ffffff',
+                boxShadow: `0 6px 20px ${accentShadow}, 0 0 0 1px ${accentHex}30`,
               }}
             >
               <Zap size={26} className="fill-white" />
@@ -291,7 +301,7 @@ const ConsultorLayout = () => {
               key={item.name}
               to={item.path}
               className="flex flex-col items-center justify-center py-2 px-3 transition-all flex-1"
-              style={({ isActive }) => isActive ? { color: accentHex } : { color: '#71717a' }}
+              style={({ isActive }) => isActive ? { color: accentHex } : { color: '#64748b' }}
             >
               {item.icon}
               <span className="text-[9px] font-bold mt-1 uppercase tracking-wider">{item.name}</span>
@@ -302,7 +312,7 @@ const ConsultorLayout = () => {
           <button
             onClick={() => setMoreMenuOpen((v) => !v)}
             className="flex flex-col items-center justify-center py-2 px-3 transition-all flex-1"
-            style={{ color: moreMenuOpen ? accentHex : '#71717a' }}
+            style={{ color: moreMenuOpen ? accentHex : '#64748b' }}
           >
             <MoreHorizontal size={22} />
             <span className="text-[9px] font-bold mt-1 uppercase tracking-wider">Mais</span>

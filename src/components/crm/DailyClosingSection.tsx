@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   CheckCircle2, Clock, Send, XCircle, Sparkles, AlertCircle, ChevronRight, Check
@@ -55,7 +55,7 @@ export const DailyClosingSection: React.FC<DailyClosingSectionProps> = ({
   };
 
   return (
-    <div className="glass-card p-4 sm:p-6 rounded-2xl border border-white/10 relative overflow-hidden bg-gradient-to-br from-[#0c1427] to-[#070b16]">
+    <div className="glass-card p-4 sm:p-6 rounded-2xl border border-slate-200 relative overflow-hidden bg-gradient-to-br from-white to-white">
       {/* Glow de destaque sutil */}
       <div
         className="absolute top-0 right-0 w-80 h-80 rounded-full blur-[100px] pointer-events-none opacity-15"
@@ -63,38 +63,38 @@ export const DailyClosingSection: React.FC<DailyClosingSectionProps> = ({
       />
 
       {/* Header do Fechamento */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-white/5 relative z-10">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-200 relative z-10">
         <div>
           <div className="flex items-center space-x-2">
             <span
               className="w-2.5 h-2.5 rounded-full animate-pulse"
               style={{ backgroundColor: accentHex }}
             />
-            <h3 className="text-base sm:text-lg font-black text-white uppercase tracking-tight">
+            <h3 className="text-base sm:text-lg font-black text-slate-900 uppercase tracking-tight">
               Fechamento do Dia
             </h3>
-            <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-white/10 text-zinc-300">
+            <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">
               Rotina Noturna / Fim do Turno
             </span>
           </div>
-          <p className="text-xs text-zinc-400 mt-1">
+          <p className="text-xs text-slate-600 mt-1">
             Atualize o status das suas cotações rapidamente com apenas 1 clique.
           </p>
         </div>
 
         {/* Badge do total aguardando */}
-        <div className="flex items-center space-x-2 bg-black/40 border border-white/10 px-3.5 py-1.5 rounded-xl self-start sm:self-auto">
+        <div className="flex items-center space-x-2 bg-slate-100/90 border border-slate-200 px-3.5 py-1.5 rounded-xl self-start sm:self-auto">
           {pendingQuotes.length > 0 ? (
             <>
-              <Clock size={14} className="text-amber-400" />
-              <span className="text-xs font-bold text-white">
-                <strong className="text-amber-400 font-black">{pendingQuotes.length}</strong> {pendingQuotes.length === 1 ? 'cotação aguardando' : 'cotações aguardando'} atualização
+              <Clock size={14} className="text-amber-600" />
+              <span className="text-xs font-bold text-slate-900">
+                <strong className="text-amber-600 font-black">{pendingQuotes.length}</strong> {pendingQuotes.length === 1 ? 'cotação aguardando' : 'cotações aguardando'} atualização
               </span>
             </>
           ) : (
             <>
-              <CheckCircle2 size={14} className="text-emerald-400" />
-              <span className="text-xs font-bold text-emerald-400">
+              <CheckCircle2 size={14} className="text-emerald-600" />
+              <span className="text-xs font-bold text-emerald-600">
                 Tudo em dia! Nenhuma cotação pendente
               </span>
             </>
@@ -105,11 +105,11 @@ export const DailyClosingSection: React.FC<DailyClosingSectionProps> = ({
       {/* Lista de Cotações para Fechamento Rápido */}
       {pendingQuotes.length === 0 ? (
         <div className="text-center py-8 relative z-10">
-          <div className="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto mb-3">
+          <div className="w-12 h-12 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto mb-3">
             <Check size={24} />
           </div>
-          <p className="text-sm font-bold text-white">Excelente! Fechamento do dia concluído.</p>
-          <p className="text-xs text-zinc-500 mt-1">
+          <p className="text-sm font-bold text-slate-900">Excelente! Fechamento do dia concluído.</p>
+          <p className="text-xs text-slate-500 mt-1">
             Todas as suas cotações foram atualizadas ou convertidas com sucesso.
           </p>
         </div>
@@ -131,19 +131,19 @@ export const DailyClosingSection: React.FC<DailyClosingSectionProps> = ({
                   exit={{ opacity: 0, scale: 0.95 }}
                   className={`p-3.5 sm:p-4 rounded-xl border transition-all ${
                     isSuccess
-                      ? 'bg-emerald-500/10 border-emerald-500/40 shadow-[0_0_20px_rgba(16,185,129,0.2)]'
-                      : 'bg-black/30 border-white/5 hover:border-white/10'
+                      ? 'bg-emerald-50 border-emerald-200 shadow-[0_0_20px_rgba(16,185,129,0.2)]'
+                      : 'bg-slate-50 border-slate-200 hover:border-slate-200'
                   }`}
                 >
                   <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                     {/* Informações da Cotação: Cliente, Veículo, Valor, Status Atual */}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center space-x-2 flex-wrap gap-y-1">
-                        <span className="font-bold text-white text-sm truncate">
+                        <span className="font-bold text-slate-900 text-sm truncate">
                           {quote.cliente_nome || 'Cliente sem nome'}
                         </span>
                         {quote.cliente_whatsapp && (
-                          <span className="text-[11px] text-zinc-400 font-mono bg-white/5 px-2 py-0.5 rounded border border-white/5">
+                          <span className="text-[11px] text-slate-600 font-mono bg-slate-50 px-2 py-0.5 rounded border border-slate-200">
                             {quote.cliente_whatsapp}
                           </span>
                         )}
@@ -154,20 +154,20 @@ export const DailyClosingSection: React.FC<DailyClosingSectionProps> = ({
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-2 mt-1 text-xs text-zinc-400 flex-wrap">
+                      <div className="flex items-center gap-2 mt-1 text-xs text-slate-600 flex-wrap">
                         {quote.placa && (
-                          <span className="font-mono bg-white/5 px-1.5 py-0.5 rounded text-zinc-300 font-bold border border-white/5 text-[11px]">
+                          <span className="font-mono bg-slate-50 px-1.5 py-0.5 rounded text-slate-700 font-bold border border-slate-200 text-[11px]">
                             {quote.placa}
                           </span>
                         )}
                         <span className="truncate">{quote.modelo || 'Veículo não informado'}</span>
-                        <span className="text-zinc-600">•</span>
-                        <span className="font-bold text-emerald-400">
+                        <span className="text-slate-400">•</span>
+                        <span className="font-bold text-emerald-600">
                           {formatCurrency(quote.mensalidade)}
-                          <span className="text-[10px] text-zinc-500 font-normal">/mês</span>
+                          <span className="text-[10px] text-slate-500 font-normal">/mês</span>
                         </span>
-                        <span className="text-zinc-600">•</span>
-                        <span className="text-zinc-500 text-[11px]">
+                        <span className="text-slate-400">•</span>
+                        <span className="text-slate-500 text-[11px]">
                           {quote.plano_selecionado || 'Cotação'}
                         </span>
                       </div>
@@ -181,7 +181,7 @@ export const DailyClosingSection: React.FC<DailyClosingSectionProps> = ({
                           type="button"
                           disabled={isUpdating}
                           onClick={() => handleQuickStatusChange(quote, 'negociacao')}
-                          className="px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-300 hover:bg-amber-500 hover:text-black transition-all active:scale-95 disabled:opacity-50"
+                          className="px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider rounded-lg border border-amber-200 bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white transition-all active:scale-95 disabled:opacity-50"
                         >
                           Em negociação
                         </button>
@@ -193,7 +193,7 @@ export const DailyClosingSection: React.FC<DailyClosingSectionProps> = ({
                           type="button"
                           disabled={isUpdating}
                           onClick={() => handleQuickStatusChange(quote, 'proposta_enviada')}
-                          className="px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider rounded-lg border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 hover:bg-indigo-600 hover:text-white transition-all active:scale-95 disabled:opacity-50"
+                          className="px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider rounded-lg border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-600 hover:text-white transition-all active:scale-95 disabled:opacity-50"
                         >
                           Proposta enviada
                         </button>
@@ -204,7 +204,7 @@ export const DailyClosingSection: React.FC<DailyClosingSectionProps> = ({
                         type="button"
                         disabled={isUpdating}
                         onClick={() => handleQuickStatusChange(quote, 'convertida')}
-                        className="px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider rounded-lg border border-emerald-500/40 bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500 hover:text-black hover:border-emerald-400 transition-all active:scale-95 disabled:opacity-50 font-black shadow-[0_0_10px_rgba(16,185,129,0.15)]"
+                        className="px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-600 hover:bg-emerald-500 hover:text-white hover:border-emerald-400 transition-all active:scale-95 disabled:opacity-50 font-black shadow-[0_0_10px_rgba(16,185,129,0.15)]"
                       >
                         ✓ Convertida
                       </button>
@@ -214,7 +214,7 @@ export const DailyClosingSection: React.FC<DailyClosingSectionProps> = ({
                         type="button"
                         disabled={isUpdating}
                         onClick={() => handleQuickStatusChange(quote, 'nao_convertida')}
-                        className="px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider rounded-lg border border-rose-500/20 bg-rose-500/10 text-rose-400 hover:bg-rose-500 hover:text-white transition-all active:scale-95 disabled:opacity-50"
+                        className="px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider rounded-lg border border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-500 hover:text-white transition-all active:scale-95 disabled:opacity-50"
                       >
                         ✕ Não convertida
                       </button>
@@ -226,8 +226,8 @@ export const DailyClosingSection: React.FC<DailyClosingSectionProps> = ({
           </AnimatePresence>
 
           {pendingQuotes.length > 6 && (
-            <p className="text-center text-xs text-zinc-500 pt-2">
-              Mostrando as 6 primeiras de <strong className="text-white">{pendingQuotes.length}</strong> cotações pendentes.
+            <p className="text-center text-xs text-slate-500 pt-2">
+              Mostrando as 6 primeiras de <strong className="text-slate-900">{pendingQuotes.length}</strong> cotações pendentes.
             </p>
           )}
         </div>

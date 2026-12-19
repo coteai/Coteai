@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { AlertTriangle, Wrench, TrendingUp, Sparkles, User, Phone, ChevronDown, ChevronUp } from 'lucide-react';
 import type { VehicleIntelligence, IntelligenceStatus } from '@/hooks/useVehicleIntelligence';
@@ -46,16 +46,16 @@ const AiBadge = () => (
 );
 
 const SkeletonCard = () => (
-  <div className="bg-[#0B132B]/90 border border-white/10 rounded-2xl p-5 flex flex-col gap-3 animate-pulse">
+  <div className="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-3 animate-pulse">
     <div className="flex items-center justify-between mb-1">
-      <div className="h-4 w-36 bg-white/10 rounded-full" />
-      <div className="h-4 w-24 bg-white/5 rounded-full" />
+      <div className="h-4 w-36 bg-slate-100 rounded-full" />
+      <div className="h-4 w-24 bg-slate-50 rounded-full" />
     </div>
-    <div className="h-3.5 w-full bg-white/5 rounded-full" />
-    <div className="h-3.5 w-4/5 bg-white/5 rounded-full" />
+    <div className="h-3.5 w-full bg-slate-50 rounded-full" />
+    <div className="h-3.5 w-4/5 bg-slate-50 rounded-full" />
     <div className="grid grid-cols-2 gap-2.5 mt-2">
-      <div className="h-14 bg-white/5 rounded-xl" />
-      <div className="h-14 bg-white/5 rounded-xl" />
+      <div className="h-14 bg-slate-50 rounded-xl" />
+      <div className="h-14 bg-slate-50 rounded-xl" />
     </div>
   </div>
 );
@@ -67,43 +67,43 @@ function RouboFurtoCard({ data }: { data: VehicleIntelligence['roubo_furto'] }) 
   const rankingTxt = data.ranking_nacional_texto || (data.ranking_nacional ? `#${data.ranking_nacional}º no ranking dos mais roubados no Brasil` : 'Entre os mais visados do país');
 
   return (
-    <div className="bg-[#0B132B]/95 border border-red-500/35 rounded-2xl p-4 sm:p-5 shadow-[0_0_25px_rgba(239,68,68,0.06)] flex flex-col gap-3 transition-all duration-300">
+    <div className="bg-white border border-red-500/35 rounded-2xl p-4 sm:p-5 shadow-[0_0_25px_rgba(239,68,68,0.06)] flex flex-col gap-3 transition-all duration-300">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <AlertTriangle size={18} className="text-red-400 shrink-0" />
-          <span className="text-sm font-bold text-red-400 tracking-wide uppercase">Roubo / Furto</span>
+          <AlertTriangle size={18} className="text-red-600 shrink-0" />
+          <span className="text-sm font-bold text-red-600 tracking-wide uppercase">Roubo / Furto</span>
         </div>
         <AiBadge />
       </div>
 
       {/* Justificativa */}
       {data.justificativa && (
-        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
           {data.justificativa}
         </p>
       )}
 
       {/* 2x2 Grid */}
       <div className="grid grid-cols-2 gap-2 sm:gap-2.5 mt-1">
-        <div className="bg-[#131E38]/80 border border-white/5 rounded-xl p-3 flex flex-col justify-center">
+        <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col justify-center">
           <div className="text-[10px] font-bold uppercase tracking-wider text-sky-400/80 mb-0.5">NÍVEL</div>
-          <div className="text-sm sm:text-base font-black text-white uppercase">{nivelStr}</div>
+          <div className="text-sm sm:text-base font-black text-slate-900 uppercase">{nivelStr}</div>
         </div>
 
-        <div className="bg-[#131E38]/80 border border-white/5 rounded-xl p-3 flex flex-col justify-center">
+        <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col justify-center">
           <div className="text-[10px] font-bold uppercase tracking-wider text-sky-400/80 mb-0.5">RECUPERAÇÃO</div>
-          <div className="text-base sm:text-lg font-black text-white">{data.recuperacao_pct}%</div>
+          <div className="text-base sm:text-lg font-black text-slate-900">{data.recuperacao_pct}%</div>
         </div>
 
-        <div className="bg-[#131E38]/80 border border-white/5 rounded-xl p-3 flex flex-col justify-center">
+        <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col justify-center">
           <div className="text-[10px] font-bold uppercase tracking-wider text-sky-400/80 mb-0.5">NUNCA RECUPERADOS</div>
-          <div className="text-base sm:text-lg font-black text-white">{data.nunca_recuperados_pct}%</div>
+          <div className="text-base sm:text-lg font-black text-slate-900">{data.nunca_recuperados_pct}%</div>
         </div>
 
-        <div className="bg-[#131E38]/80 border border-white/5 rounded-xl p-3 flex flex-col justify-center">
+        <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col justify-center">
           <div className="text-[10px] font-bold uppercase tracking-wider text-sky-400/80 mb-0.5">RANKING</div>
-          <div className="text-xs sm:text-sm font-bold text-white leading-tight">{rankingTxt}</div>
+          <div className="text-xs sm:text-sm font-bold text-slate-900 leading-tight">{rankingTxt}</div>
         </div>
       </div>
     </div>
@@ -116,7 +116,7 @@ function ColisaoPecasCard({ data }: { data: VehicleIntelligence['colisao_pecas']
   const total = data.reduce((acc, p) => acc + (p.valor_estimado ?? 0), 0);
 
   return (
-    <div className="bg-[#0B132B]/95 border border-yellow-500/35 rounded-2xl p-4 sm:p-5 shadow-[0_0_25px_rgba(234,179,8,0.06)] flex flex-col gap-3 transition-all duration-300">
+    <div className="bg-white border border-yellow-500/35 rounded-2xl p-4 sm:p-5 shadow-[0_0_25px_rgba(234,179,8,0.06)] flex flex-col gap-3 transition-all duration-300">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
@@ -129,12 +129,12 @@ function ColisaoPecasCard({ data }: { data: VehicleIntelligence['colisao_pecas']
       {/* Lista de Peças */}
       <div className="flex flex-col mt-1">
         {data.map((item, i) => (
-          <div key={i} className="flex items-center justify-between py-2 border-b border-white/5 last:border-0 gap-2">
+          <div key={i} className="flex items-center justify-between py-2 border-b border-slate-200 last:border-0 gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
               <span className="text-sm shrink-0">{getPecaEmoji(item.peca, item.emoji)}</span>
-              <span className="text-xs sm:text-sm text-slate-200 font-medium truncate">{item.peca}</span>
+              <span className="text-xs sm:text-sm text-slate-800 font-medium truncate">{item.peca}</span>
             </div>
-            <span className="text-xs sm:text-sm font-bold text-white font-mono shrink-0">
+            <span className="text-xs sm:text-sm font-bold text-slate-900 font-mono shrink-0">
               {formatCurrency(item.valor_estimado)}
             </span>
           </div>
@@ -142,9 +142,9 @@ function ColisaoPecasCard({ data }: { data: VehicleIntelligence['colisao_pecas']
       </div>
 
       {/* Total estimado */}
-      <div className="flex items-center justify-between pt-3 border-t border-white/10 mt-1">
+      <div className="flex items-center justify-between pt-3 border-t border-slate-200 mt-1">
         <span className="text-xs sm:text-sm font-bold text-sky-300 uppercase tracking-wide">Total estimado</span>
-        <span className="text-base sm:text-lg font-black text-white font-mono">{formatCurrency(total)}</span>
+        <span className="text-base sm:text-lg font-black text-slate-900 font-mono">{formatCurrency(total)}</span>
       </div>
     </div>
   );
@@ -154,7 +154,7 @@ function ColisaoPecasCard({ data }: { data: VehicleIntelligence['colisao_pecas']
 
 function ProblemasMecanicosCard({ data }: { data: VehicleIntelligence['problemas_mecanicos'] }) {
   return (
-    <div className="bg-[#0B132B]/95 border border-sky-500/35 rounded-2xl p-4 sm:p-5 shadow-[0_0_25px_rgba(14,165,233,0.06)] flex flex-col gap-3 transition-all duration-300">
+    <div className="bg-white border border-sky-500/35 rounded-2xl p-4 sm:p-5 shadow-[0_0_25px_rgba(14,165,233,0.06)] flex flex-col gap-3 transition-all duration-300">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
@@ -167,14 +167,14 @@ function ProblemasMecanicosCard({ data }: { data: VehicleIntelligence['problemas
       {/* Lista de Problemas */}
       <div className="flex flex-col mt-1">
         {data.map((item, i) => (
-          <div key={i} className="py-2.5 border-b border-white/5 last:border-0 flex items-start justify-between gap-3">
+          <div key={i} className="py-2.5 border-b border-slate-200 last:border-0 flex items-start justify-between gap-3">
             <div className="flex flex-col flex-1 min-w-0">
-              <span className="text-xs sm:text-sm font-bold text-white leading-snug">{item.problema}</span>
+              <span className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">{item.problema}</span>
               <span className="text-[11px] text-sky-400 font-medium mt-0.5">
                 • {getKmFaixa(item)}
               </span>
             </div>
-            <span className="text-xs sm:text-sm font-bold text-white font-mono shrink-0 pt-0.5">
+            <span className="text-xs sm:text-sm font-bold text-slate-900 font-mono shrink-0 pt-0.5">
               {formatCurrency(item.valor_estimado)}
             </span>
           </div>
@@ -193,43 +193,43 @@ function RevendaCard({ data }: { data: VehicleIntelligence['revenda'] }) {
   const depStr = data.depreciacao_anual_pct ? `${data.depreciacao_anual_pct}%` : '8.5%';
 
   return (
-    <div className="bg-[#0B132B]/95 border border-emerald-500/35 rounded-2xl p-4 sm:p-5 shadow-[0_0_25px_rgba(16,185,129,0.06)] flex flex-col gap-3 transition-all duration-300">
+    <div className="bg-white border border-emerald-500/35 rounded-2xl p-4 sm:p-5 shadow-[0_0_25px_rgba(16,185,129,0.06)] flex flex-col gap-3 transition-all duration-300">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <TrendingUp size={18} className="text-emerald-400 shrink-0" />
-          <span className="text-sm font-bold text-emerald-400 tracking-wide uppercase">Revenda</span>
+          <TrendingUp size={18} className="text-emerald-600 shrink-0" />
+          <span className="text-sm font-bold text-emerald-600 tracking-wide uppercase">Revenda</span>
         </div>
         <AiBadge />
       </div>
 
       {/* Justificativa */}
       {data.justificativa && (
-        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
           {data.justificativa}
         </p>
       )}
 
       {/* 2x2 Grid */}
       <div className="grid grid-cols-2 gap-2 sm:gap-2.5 mt-1">
-        <div className="bg-[#131E38]/80 border border-white/5 rounded-xl p-3 flex flex-col justify-center">
+        <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col justify-center">
           <div className="text-[10px] font-bold uppercase tracking-wider text-sky-400/80 mb-0.5">SCORE</div>
-          <div className="text-base sm:text-lg font-black text-white">{scoreStr}</div>
+          <div className="text-base sm:text-lg font-black text-slate-900">{scoreStr}</div>
         </div>
 
-        <div className="bg-[#131E38]/80 border border-white/5 rounded-xl p-3 flex flex-col justify-center">
+        <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col justify-center">
           <div className="text-[10px] font-bold uppercase tracking-wider text-sky-400/80 mb-0.5">DEMANDA</div>
-          <div className="text-sm sm:text-base font-black text-white">{demandaStr}</div>
+          <div className="text-sm sm:text-base font-black text-slate-900">{demandaStr}</div>
         </div>
 
-        <div className="bg-[#131E38]/80 border border-white/5 rounded-xl p-3 flex flex-col justify-center">
+        <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col justify-center">
           <div className="text-[10px] font-bold uppercase tracking-wider text-sky-400/80 mb-0.5">DIAS P/ VENDER</div>
-          <div className="text-sm sm:text-base font-black text-white">{diasStr}</div>
+          <div className="text-sm sm:text-base font-black text-slate-900">{diasStr}</div>
         </div>
 
-        <div className="bg-[#131E38]/80 border border-white/5 rounded-xl p-3 flex flex-col justify-center">
+        <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col justify-center">
           <div className="text-[10px] font-bold uppercase tracking-wider text-sky-400/80 mb-0.5">DEPRECIAÇÃO ANUAL</div>
-          <div className="text-sm sm:text-base font-black text-white">{depStr}</div>
+          <div className="text-sm sm:text-base font-black text-slate-900">{depStr}</div>
         </div>
       </div>
     </div>
@@ -242,16 +242,16 @@ function ConsultorCard({ consultor }: { consultor?: { nome?: string; telefone?: 
   if (!consultor?.nome && !consultor?.telefone) return null;
 
   return (
-    <div className="bg-[#0B132B]/95 border border-blue-500/25 rounded-2xl p-4 shadow-[0_0_20px_rgba(59,130,246,0.05)] flex flex-col gap-2">
+    <div className="bg-white border border-blue-200 rounded-2xl p-4 shadow-[0_0_20px_rgba(59,130,246,0.05)] flex flex-col gap-2">
       <span className="text-[10px] font-bold uppercase tracking-wider text-sky-400">Seu consultor</span>
       {consultor.nome && (
-        <div className="flex items-center gap-2 text-sm font-bold text-white">
+        <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
           <User size={15} className="text-sky-400" />
           <span>{consultor.nome}</span>
         </div>
       )}
       {consultor.telefone && (
-        <div className="flex items-center gap-2 text-xs text-slate-300">
+        <div className="flex items-center gap-2 text-xs text-slate-700">
           <Phone size={14} className="text-sky-400" />
           <span>{consultor.telefone}</span>
         </div>
@@ -304,7 +304,7 @@ export const VehicleIntelligenceSection: React.FC<Props> = ({
       >
         <div className="flex items-center gap-2">
           <div className="h-4 w-1 bg-sky-400 rounded-full shadow-[0_0_10px_rgba(56,189,248,0.8)]" />
-          <span className="text-white font-black tracking-wider text-xs sm:text-sm uppercase">
+          <span className="text-slate-900 font-black tracking-wider text-xs sm:text-sm uppercase">
             Inteligência do Veículo
           </span>
         </div>
@@ -313,7 +313,7 @@ export const VehicleIntelligenceSection: React.FC<Props> = ({
           {collapsible && (
             <button
               type="button"
-              className="text-zinc-400 hover:text-white p-0.5 rounded transition-colors"
+              className="text-slate-600 hover:text-slate-900 p-0.5 rounded transition-colors"
               aria-label={isOpen ? 'Recolher análise' : 'Expandir análise'}
             >
               {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}

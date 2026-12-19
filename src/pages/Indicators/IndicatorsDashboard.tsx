@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import {
   TrendingUp, TrendingDown, Users, DollarSign, ShieldAlert,
@@ -70,36 +70,36 @@ const IndicatorsDashboard: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="premium-title text-2xl md:text-3xl uppercase tracking-tighter text-white flex items-center space-x-3">
+          <h1 className="premium-title text-2xl md:text-3xl uppercase tracking-tighter text-slate-900 flex items-center space-x-3">
             <TrendingUp size={28} style={{ color: accentHex }} />
             <span>Indicadores Comerciais & Operacionais</span>
           </h1>
-          <p className="text-zinc-400 text-xs sm:text-sm mt-1">
+          <p className="text-slate-600 text-xs sm:text-sm mt-1">
             Métricas estratégicas da base, rentabilidade, churn e índice de qualidade.
           </p>
         </div>
 
         {/* Filtro Período */}
         <div className="flex items-center space-x-2">
-          <div className="flex items-center space-x-1.5 bg-black/40 border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white">
-            <Calendar size={14} className="text-zinc-400" />
+          <div className="flex items-center space-x-1.5 bg-slate-100/90 border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-slate-900">
+            <Calendar size={14} className="text-slate-600" />
             <select
               value={periodo}
               onChange={(e) => setPeriodo(e.target.value)}
-              className="bg-transparent focus:outline-none cursor-pointer text-white"
+              className="bg-transparent focus:outline-none cursor-pointer text-slate-900"
             >
-              <option value="este_mes" className="bg-[#0B1120]">Mês Atual (Outubro)</option>
-              <option value="mes_passado" className="bg-[#0B1120]">Mês Anterior (Setembro)</option>
-              <option value="ultimos_3_meses" className="bg-[#0B1120]">Últimos 3 Meses</option>
-              <option value="ultimos_6_meses" className="bg-[#0B1120]">Últimos 6 Meses</option>
-              <option value="ano_atual" className="bg-[#0B1120]">Ano Atual (2026)</option>
+              <option value="este_mes" className="bg-white">Mês Atual (Outubro)</option>
+              <option value="mes_passado" className="bg-white">Mês Anterior (Setembro)</option>
+              <option value="ultimos_3_meses" className="bg-white">Últimos 3 Meses</option>
+              <option value="ultimos_6_meses" className="bg-white">Últimos 6 Meses</option>
+              <option value="ano_atual" className="bg-white">Ano Atual (2026)</option>
             </select>
           </div>
 
           <button
             type="button"
             onClick={loadData}
-            className="p-2 rounded-xl border border-white/10 bg-white/5 text-zinc-400 hover:text-white transition-colors"
+            className="p-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:text-slate-900 transition-colors"
             title="Atualizar Indicadores"
           >
             <RefreshCw size={15} className={loading ? 'animate-spin' : ''} />
@@ -110,172 +110,172 @@ const IndicatorsDashboard: React.FC = () => {
       {/* Grid com os 8 Indicadores */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* 1. Entradas no Mês */}
-        <div className="glass-card p-5 rounded-2xl border border-white/5 bg-white/[0.02] relative group">
-          <div className="flex items-center justify-between text-zinc-400 text-xs font-bold uppercase mb-2">
+        <div className="glass-card p-5 rounded-2xl border border-slate-200 bg-slate-50/80 relative group">
+          <div className="flex items-center justify-between text-slate-600 text-xs font-bold uppercase mb-2">
             <span>Entradas no Mês</span>
-            <UserCheck size={18} className="text-emerald-400" />
+            <UserCheck size={18} className="text-emerald-600" />
           </div>
-          <h3 className="text-2xl font-black text-white font-mono">
+          <h3 className="text-2xl font-black text-slate-900 font-mono">
             {indicadores?.entradas_mes || 0}
           </h3>
-          <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/5 text-[11px]">
-            <span className="text-emerald-400 font-bold flex items-center space-x-0.5">
+          <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-200 text-[11px]">
+            <span className="text-emerald-600 font-bold flex items-center space-x-0.5">
               <TrendingUp size={12} />
               <span>+{indicadores?.variacao_entradas || 14.3}%</span>
             </span>
-            <span className="text-zinc-500">vs. mês anterior</span>
+            <span className="text-slate-500">vs. mês anterior</span>
           </div>
-          <p className="text-[10px] text-zinc-500 mt-1 italic">
+          <p className="text-[10px] text-slate-500 mt-1 italic">
             Novos associados com adesão no mês
           </p>
         </div>
 
         {/* 2. Receita Recebida */}
-        <div className="glass-card p-5 rounded-2xl border border-white/5 bg-white/[0.02] relative group">
-          <div className="flex items-center justify-between text-zinc-400 text-xs font-bold uppercase mb-2">
+        <div className="glass-card p-5 rounded-2xl border border-slate-200 bg-slate-50/80 relative group">
+          <div className="flex items-center justify-between text-slate-600 text-xs font-bold uppercase mb-2">
             <span>Receita Recebida</span>
             <DollarSign size={18} style={{ color: accentHex }} />
           </div>
-          <h3 className="text-2xl font-black text-white font-mono">
+          <h3 className="text-2xl font-black text-slate-900 font-mono">
             {formatCurrency(indicadores?.receita_mes || 0)}
           </h3>
-          <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/5 text-[11px]">
-            <span className="text-emerald-400 font-bold flex items-center space-x-0.5">
+          <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-200 text-[11px]">
+            <span className="text-emerald-600 font-bold flex items-center space-x-0.5">
               <TrendingUp size={12} />
               <span>+{indicadores?.variacao_receita || 8.6}%</span>
             </span>
-            <span className="text-zinc-500">vs. mês anterior</span>
+            <span className="text-slate-500">vs. mês anterior</span>
           </div>
-          <p className="text-[10px] text-zinc-500 mt-1 italic">
+          <p className="text-[10px] text-slate-500 mt-1 italic">
             Mensalidades efetivamente quitadas
           </p>
         </div>
 
         {/* 3. Ticket Médio */}
-        <div className="glass-card p-5 rounded-2xl border border-white/5 bg-white/[0.02] relative group">
-          <div className="flex items-center justify-between text-zinc-400 text-xs font-bold uppercase mb-2">
+        <div className="glass-card p-5 rounded-2xl border border-slate-200 bg-slate-50/80 relative group">
+          <div className="flex items-center justify-between text-slate-600 text-xs font-bold uppercase mb-2">
             <span>Ticket Médio</span>
-            <Percent size={18} className="text-purple-400" />
+            <Percent size={18} className="text-purple-600" />
           </div>
-          <h3 className="text-2xl font-black text-white font-mono">
+          <h3 className="text-2xl font-black text-slate-900 font-mono">
             R$ {Number(indicadores?.ticket_medio || 0).toFixed(2)}
           </h3>
-          <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/5 text-[11px]">
-            <span className="text-purple-400 font-bold flex items-center space-x-0.5">
+          <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-200 text-[11px]">
+            <span className="text-purple-600 font-bold flex items-center space-x-0.5">
               <TrendingUp size={12} />
               <span>+{indicadores?.variacao_ticket_medio || 2.1}%</span>
             </span>
-            <span className="text-zinc-500">vs. mês anterior</span>
+            <span className="text-slate-500">vs. mês anterior</span>
           </div>
-          <p className="text-[10px] text-zinc-500 mt-1 italic">
+          <p className="text-[10px] text-slate-500 mt-1 italic">
             Receita ÷ associados adimplentes
           </p>
         </div>
 
         {/* 4. Churn Mensal */}
-        <div className="glass-card p-5 rounded-2xl border border-white/5 bg-white/[0.02] relative group">
-          <div className="flex items-center justify-between text-zinc-400 text-xs font-bold uppercase mb-2">
+        <div className="glass-card p-5 rounded-2xl border border-slate-200 bg-slate-50/80 relative group">
+          <div className="flex items-center justify-between text-slate-600 text-xs font-bold uppercase mb-2">
             <span>Taxa de Churn</span>
-            <UserMinus size={18} className="text-rose-400" />
+            <UserMinus size={18} className="text-rose-600" />
           </div>
-          <h3 className="text-2xl font-black text-rose-400 font-mono">
+          <h3 className="text-2xl font-black text-rose-600 font-mono">
             {formatPercent(indicadores?.taxa_churn || 0)}
           </h3>
-          <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/5 text-[11px]">
-            <span className="text-emerald-400 font-bold flex items-center space-x-0.5">
+          <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-200 text-[11px]">
+            <span className="text-emerald-600 font-bold flex items-center space-x-0.5">
               <TrendingDown size={12} />
               <span>{indicadores?.variacao_churn || -0.32}%</span>
             </span>
-            <span className="text-zinc-500">vs. mês anterior (queda é positiva)</span>
+            <span className="text-slate-500">vs. mês anterior (queda é positiva)</span>
           </div>
-          <p className="text-[10px] text-zinc-500 mt-1 italic">
+          <p className="text-[10px] text-slate-500 mt-1 italic">
             Cancelados ÷ base ativa inicial
           </p>
         </div>
 
         {/* 5. Inadimplência */}
-        <div className="glass-card p-5 rounded-2xl border border-white/5 bg-white/[0.02] relative group">
-          <div className="flex items-center justify-between text-zinc-400 text-xs font-bold uppercase mb-2">
+        <div className="glass-card p-5 rounded-2xl border border-slate-200 bg-slate-50/80 relative group">
+          <div className="flex items-center justify-between text-slate-600 text-xs font-bold uppercase mb-2">
             <span>Inadimplência</span>
-            <AlertTriangle size={18} className="text-amber-400" />
+            <AlertTriangle size={18} className="text-amber-600" />
           </div>
-          <h3 className="text-2xl font-black text-amber-400 font-mono">
+          <h3 className="text-2xl font-black text-amber-600 font-mono">
             {formatPercent(indicadores?.taxa_inadimplencia || 0)}
           </h3>
-          <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/5 text-[11px]">
-            <span className="text-emerald-400 font-bold flex items-center space-x-0.5">
+          <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-200 text-[11px]">
+            <span className="text-emerald-600 font-bold flex items-center space-x-0.5">
               <TrendingDown size={12} />
               <span>{indicadores?.variacao_inadimplencia || -0.65}%</span>
             </span>
-            <span className="text-zinc-500">vs. mês anterior</span>
+            <span className="text-slate-500">vs. mês anterior</span>
           </div>
-          <p className="text-[10px] text-zinc-500 mt-1 italic">
+          <p className="text-[10px] text-slate-500 mt-1 italic">
             Valor em atraso ÷ valor faturado
           </p>
         </div>
 
         {/* 6. Sinistralidade */}
-        <div className="glass-card p-5 rounded-2xl border border-white/5 bg-white/[0.02] relative group">
-          <div className="flex items-center justify-between text-zinc-400 text-xs font-bold uppercase mb-2">
+        <div className="glass-card p-5 rounded-2xl border border-slate-200 bg-slate-50/80 relative group">
+          <div className="flex items-center justify-between text-slate-600 text-xs font-bold uppercase mb-2">
             <span>Sinistralidade</span>
-            <ShieldAlert size={18} className="text-cyan-400" />
+            <ShieldAlert size={18} className="text-cyan-600" />
           </div>
-          <h3 className="text-2xl font-black text-cyan-400 font-mono">
+          <h3 className="text-2xl font-black text-cyan-600 font-mono">
             {formatPercent(indicadores?.taxa_sinistralidade || 0)}
           </h3>
-          <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/5 text-[11px]">
-            <span className="text-emerald-400 font-bold flex items-center space-x-0.5">
+          <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-200 text-[11px]">
+            <span className="text-emerald-600 font-bold flex items-center space-x-0.5">
               <TrendingDown size={12} />
               <span>{indicadores?.variacao_sinistralidade || -3.8}%</span>
             </span>
-            <span className="text-zinc-500">Meta: abaixo de 55%</span>
+            <span className="text-slate-500">Meta: abaixo de 55%</span>
           </div>
-          <p className="text-[10px] text-zinc-500 mt-1 italic">
+          <p className="text-[10px] text-slate-500 mt-1 italic">
             Custo dos eventos ÷ receita recebida
           </p>
         </div>
 
         {/* 7. Rentabilidade da Base */}
-        <div className="glass-card p-5 rounded-2xl border border-white/5 bg-white/[0.02] relative group">
-          <div className="flex items-center justify-between text-zinc-400 text-xs font-bold uppercase mb-2">
+        <div className="glass-card p-5 rounded-2xl border border-slate-200 bg-slate-50/80 relative group">
+          <div className="flex items-center justify-between text-slate-600 text-xs font-bold uppercase mb-2">
             <span>Rentabilidade Líquida</span>
-            <DollarSign size={18} className="text-emerald-400" />
+            <DollarSign size={18} className="text-emerald-600" />
           </div>
-          <h3 className="text-xl sm:text-2xl font-black text-emerald-400 font-mono">
+          <h3 className="text-xl sm:text-2xl font-black text-emerald-600 font-mono">
             {formatCurrency(indicadores?.rentabilidade_base || 0)}
           </h3>
-          <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/5 text-[11px]">
-            <span className="text-emerald-400 font-bold flex items-center space-x-0.5">
+          <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-200 text-[11px]">
+            <span className="text-emerald-600 font-bold flex items-center space-x-0.5">
               <TrendingUp size={12} />
               <span>+{indicadores?.variacao_rentabilidade || 12.4}%</span>
             </span>
-            <span className="text-zinc-500">vs. mês anterior</span>
+            <span className="text-slate-500">vs. mês anterior</span>
           </div>
-          <p className="text-[10px] text-zinc-500 mt-1 italic">
+          <p className="text-[10px] text-slate-500 mt-1 italic">
             Receita total − custo dos eventos
           </p>
         </div>
 
         {/* 8. Qualidade da Base */}
-        <div className="glass-card p-5 rounded-2xl border border-white/5 bg-white/[0.02] relative group">
-          <div className="flex items-center justify-between text-zinc-400 text-xs font-bold uppercase mb-2">
+        <div className="glass-card p-5 rounded-2xl border border-slate-200 bg-slate-50/80 relative group">
+          <div className="flex items-center justify-between text-slate-600 text-xs font-bold uppercase mb-2">
             <span>Qualidade da Base</span>
-            <Award size={18} className="text-amber-400" />
+            <Award size={18} className="text-amber-600" />
           </div>
           <div className="flex items-baseline space-x-2">
-            <h3 className="text-3xl font-black text-white font-mono">
+            <h3 className="text-3xl font-black text-slate-900 font-mono">
               {Number(indicadores?.indice_qualidade_base || 88.4).toFixed(1)}
             </h3>
-            <span className="text-xs text-zinc-400 font-bold">/ 100</span>
+            <span className="text-xs text-slate-600 font-bold">/ 100</span>
           </div>
           {/* Barra de Score */}
-          <div className="w-full bg-white/10 h-2 rounded-full mt-2 overflow-hidden">
+          <div className="w-full bg-slate-100 h-2 rounded-full mt-2 overflow-hidden">
             <div
               className="h-full rounded-full bg-gradient-to-r from-blue-500 via-indigo-500 to-emerald-400"
               style={{ width: `${Math.min(100, indicadores?.indice_qualidade_base || 88.4)}%` }}
             />
           </div>
-          <p className="text-[10px] text-zinc-500 mt-2 italic">
+          <p className="text-[10px] text-slate-500 mt-2 italic">
             Adimplência (40%) + Tempo de Casa (30%) + Baixa Sinistralidade (30%)
           </p>
         </div>
@@ -284,22 +284,22 @@ const IndicatorsDashboard: React.FC = () => {
       {/* Gráficos Recharts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Gráfico 1: Receita vs Custo de Eventos */}
-        <div className="glass-card p-5 rounded-2xl border border-white/5 bg-white/[0.02]">
+        <div className="glass-card p-5 rounded-2xl border border-slate-200 bg-slate-50/80">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h4 className="text-sm font-bold text-white uppercase tracking-wider">
+              <h4 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
                 Evolução Financeira: Receita vs Custo de Sinistros
               </h4>
-              <p className="text-xs text-zinc-400">Histórico de receita recebida e desembolsos operacionais</p>
+              <p className="text-xs text-slate-600">Histórico de receita recebida e desembolsos operacionais</p>
             </div>
             <div className="flex items-center space-x-3 text-xs">
               <span className="flex items-center space-x-1.5">
                 <span className="w-3 h-3 rounded-full bg-blue-500 inline-block" />
-                <span className="text-zinc-300">Receita</span>
+                <span className="text-slate-700">Receita</span>
               </span>
               <span className="flex items-center space-x-1.5">
                 <span className="w-3 h-3 rounded-full bg-rose-500 inline-block" />
-                <span className="text-zinc-300">Sinistros</span>
+                <span className="text-slate-700">Sinistros</span>
               </span>
             </div>
           </div>
@@ -317,7 +317,7 @@ const IndicatorsDashboard: React.FC = () => {
                     <stop offset="95%" stopColor="#F43F5E" stopOpacity={0.0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.06)" />
                 <XAxis dataKey="mes" stroke="#71717A" fontSize={11} />
                 <YAxis
                   stroke="#71717A"
@@ -326,8 +326,8 @@ const IndicatorsDashboard: React.FC = () => {
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#0B1120',
-                    border: '1px solid rgba(255,255,255,0.1)',
+                    backgroundColor: '#ffffff',
+                    border: '1px solid #e2e8f0',
                     borderRadius: '12px',
                     fontSize: '12px',
                   }}
@@ -357,22 +357,22 @@ const IndicatorsDashboard: React.FC = () => {
         </div>
 
         {/* Gráfico 2: Entradas vs Cancelamentos */}
-        <div className="glass-card p-5 rounded-2xl border border-white/5 bg-white/[0.02]">
+        <div className="glass-card p-5 rounded-2xl border border-slate-200 bg-slate-50/80">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h4 className="text-sm font-bold text-white uppercase tracking-wider">
+              <h4 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
                 Fluxo da Base: Entradas vs Cancelamentos
               </h4>
-              <p className="text-xs text-zinc-400">Balanço de novos associados e evasão mensal</p>
+              <p className="text-xs text-slate-600">Balanço de novos associados e evasão mensal</p>
             </div>
             <div className="flex items-center space-x-3 text-xs">
               <span className="flex items-center space-x-1.5">
                 <span className="w-3 h-3 rounded-full bg-emerald-500 inline-block" />
-                <span className="text-zinc-300">Entradas</span>
+                <span className="text-slate-700">Entradas</span>
               </span>
               <span className="flex items-center space-x-1.5">
                 <span className="w-3 h-3 rounded-full bg-rose-500 inline-block" />
-                <span className="text-zinc-300">Cancelados</span>
+                <span className="text-slate-700">Cancelados</span>
               </span>
             </div>
           </div>
@@ -380,13 +380,13 @@ const IndicatorsDashboard: React.FC = () => {
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.06)" />
                 <XAxis dataKey="mes" stroke="#71717A" fontSize={11} />
                 <YAxis stroke="#71717A" fontSize={11} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#0B1120',
-                    border: '1px solid rgba(255,255,255,0.1)',
+                    backgroundColor: '#ffffff',
+                    border: '1px solid #e2e8f0',
                     borderRadius: '12px',
                     fontSize: '12px',
                   }}
@@ -399,26 +399,26 @@ const IndicatorsDashboard: React.FC = () => {
         </div>
 
         {/* Gráfico 3: Sinistralidade vs Meta */}
-        <div className="glass-card p-5 rounded-2xl border border-white/5 bg-white/[0.02]">
+        <div className="glass-card p-5 rounded-2xl border border-slate-200 bg-slate-50/80">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h4 className="text-sm font-bold text-white uppercase tracking-wider">
+              <h4 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
                 Taxa de Sinistralidade vs Meta (55%)
               </h4>
-              <p className="text-xs text-zinc-400">Acompanhamento do índice de sinistralidade ao longo do tempo</p>
+              <p className="text-xs text-slate-600">Acompanhamento do índice de sinistralidade ao longo do tempo</p>
             </div>
           </div>
 
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={chartData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.06)" />
                 <XAxis dataKey="mes" stroke="#71717A" fontSize={11} />
                 <YAxis stroke="#71717A" fontSize={11} domain={[0, 80]} tickFormatter={(v) => `${v}%`} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#0B1120',
-                    border: '1px solid rgba(255,255,255,0.1)',
+                    backgroundColor: '#ffffff',
+                    border: '1px solid #e2e8f0',
                     borderRadius: '12px',
                     fontSize: '12px',
                   }}
@@ -445,26 +445,26 @@ const IndicatorsDashboard: React.FC = () => {
         </div>
 
         {/* Gráfico 4: Taxa de Inadimplência */}
-        <div className="glass-card p-5 rounded-2xl border border-white/5 bg-white/[0.02]">
+        <div className="glass-card p-5 rounded-2xl border border-slate-200 bg-slate-50/80">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h4 className="text-sm font-bold text-white uppercase tracking-wider">
+              <h4 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
                 Comportamento da Inadimplência
               </h4>
-              <p className="text-xs text-zinc-400">Percentual do faturamento em aberto após o vencimento</p>
+              <p className="text-xs text-slate-600">Percentual do faturamento em aberto após o vencimento</p>
             </div>
           </div>
 
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={chartData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.06)" />
                 <XAxis dataKey="mes" stroke="#71717A" fontSize={11} />
                 <YAxis stroke="#71717A" fontSize={11} domain={[0, 10]} tickFormatter={(v) => `${v}%`} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#0B1120',
-                    border: '1px solid rgba(255,255,255,0.1)',
+                    backgroundColor: '#ffffff',
+                    border: '1px solid #e2e8f0',
                     borderRadius: '12px',
                     fontSize: '12px',
                   }}

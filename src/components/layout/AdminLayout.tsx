@@ -96,7 +96,7 @@ const AdminLayout = () => {
           style={{ background: `linear-gradient(to right, transparent, ${accentHex}60, transparent)` }}
         />
         <div>
-          <div className="p-8 flex items-center justify-start border-b border-white/5">
+          <div className="p-8 flex items-center justify-start border-b border-slate-200/80">
             <Logo size="lg" />
           </div>
           <div className="px-4 mb-4 mt-4">
@@ -104,14 +104,14 @@ const AdminLayout = () => {
               to="/quote/new"
               className={({ isActive }) =>
                 `group flex items-center justify-center space-x-2 w-full py-3 px-4 rounded-xl font-black transition-all ${
-                  isActive ? `${bgClass} text-white` : 'bg-white text-black hover:bg-zinc-200 shadow-[0_0_15px_rgba(255,255,255,0.1)]'
+                  isActive ? `${bgClass} text-white` : 'bg-slate-900 text-white hover:bg-slate-800 shadow-sm'
                 }`
               }
-              style={location.pathname === '/quote/new' ? { boxShadow: `0 0 20px ${accentShadow}` } : {}}
+              style={location.pathname === '/quote/new' ? { boxShadow: `0 4px 16px ${accentShadow}` } : {}}
             >
               {({ isActive }) => (
                 <>
-                  <Zap size={18} className={isActive ? 'fill-white text-white' : 'fill-black text-black'} />
+                  <Zap size={18} className="fill-white text-white" />
                   <span>Nova Cotação</span>
                 </>
               )}
@@ -126,17 +126,16 @@ const AdminLayout = () => {
                 className={({ isActive }) =>
                   `flex items-center space-x-3 px-4 py-3 rounded-xl font-bold transition-all ${
                     isActive
-                      ? 'text-white border'
-                      : 'text-zinc-500 hover:text-zinc-300 hover:bg-white/5'
+                      ? 'text-slate-900 border shadow-2xs'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80'
                   }`
                 }
                 style={({ isActive }) =>
                   isActive
                     ? {
-                        backgroundColor: `${accentHex}14`,
-                        borderColor: `${accentHex}30`,
-                        boxShadow: `0 0 20px ${accentShadow}`,
-                        color: '#fff',
+                        backgroundColor: `${accentHex}12`,
+                        borderColor: `${accentHex}35`,
+                        color: accentHex,
                       }
                     : {}
                 }
@@ -153,23 +152,23 @@ const AdminLayout = () => {
         </div>
 
         {/* User Card */}
-        <div className="p-4 border-t border-white/5 bg-black/20">
+        <div className="p-4 border-t border-slate-200/80 bg-slate-50/90">
           <div className="flex items-center justify-between p-2 rounded-xl">
             <div className="flex items-center space-x-3">
               <div
                 className="w-10 h-10 rounded-full flex items-center justify-center font-black text-sm border"
-                style={{ backgroundColor: `${accentHex}18`, borderColor: `${accentHex}40`, color: accentHex }}
+                style={{ backgroundColor: `${accentHex}15`, borderColor: `${accentHex}35`, color: accentHex }}
               >
                 {admin?.nome?.charAt(0) || 'A'}
               </div>
               <div className="overflow-hidden">
-                <p className="text-sm font-bold text-white truncate max-w-[100px]">{admin?.nome || 'Admin'}</p>
-                <p className="text-[10px] text-zinc-500 uppercase tracking-widest font-mono">Gestor</p>
+                <p className="text-sm font-bold text-slate-900 truncate max-w-[100px]">{admin?.nome || 'Admin'}</p>
+                <p className="text-[10px] text-slate-500 uppercase tracking-widest font-mono">Gestor</p>
               </div>
             </div>
             <button
               onClick={handleLogout}
-              className="p-2 text-zinc-500 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors"
+              className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
               title="Sair"
             >
               <LogOut size={16} />
@@ -181,7 +180,7 @@ const AdminLayout = () => {
       {/* ── Main View Area ───────────────────────────────────── */}
       <main className="flex-1 flex flex-col h-full min-h-0 overflow-hidden relative">
         {/* Top Header */}
-        <header className="h-20 px-4 md:px-8 flex items-center justify-between border-b border-white/5 bg-[#0a0f1d]/50 backdrop-blur-xl shrink-0 z-10 relative">
+        <header className="h-20 px-4 md:px-8 flex items-center justify-between border-b border-slate-200/90 bg-white/90 backdrop-blur-xl shrink-0 z-10 relative">
           <div
             className="absolute top-0 left-0 right-0 h-px"
             style={{ background: `linear-gradient(to right, transparent, ${accentHex}40, transparent)` }}
@@ -197,38 +196,38 @@ const AdminLayout = () => {
             <button
               type="button"
               onClick={() => setAssistantOpen(true)}
-              className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl border font-bold text-xs uppercase tracking-wider transition-all hover:scale-105 active:scale-95 shadow-md"
+              className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl border font-bold text-xs uppercase tracking-wider transition-all hover:scale-105 active:scale-95 shadow-xs"
               style={{
-                backgroundColor: `${accentHex}18`,
-                borderColor: `${accentHex}50`,
+                backgroundColor: `${accentHex}12`,
+                borderColor: `${accentHex}35`,
                 color: accentHex,
               }}
               title="Abrir Cote AI Manager"
             >
               <Sparkles size={14} className="animate-pulse" />
               <span className="font-extrabold text-[11px] sm:text-xs">Cote AI Manager</span>
-              <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-400 font-bold border border-emerald-500/30">
+              <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-emerald-50 text-emerald-700 font-bold border border-emerald-200">
                 IA
               </span>
             </button>
 
             <InstallAppButton accentColor={accentHex} />
-            <button className="relative p-2 text-zinc-500 hover:text-white transition-colors">
+            <button className="relative p-2 text-slate-500 hover:text-slate-900 transition-colors">
               <Bell size={20} />
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full border-2 border-[#0E1629]" style={{ backgroundColor: accentHex }} />
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full border-2 border-white" style={{ backgroundColor: accentHex }} />
             </button>
-            <div className="flex items-center space-x-3 pl-3 border-l border-white/10">
+            <div className="flex items-center space-x-3 pl-3 border-l border-slate-200">
               <div className="text-right hidden sm:block">
-                <p className="text-sm font-bold text-white">{admin?.nome || 'Admin'}</p>
-                <p className="text-xs text-zinc-500 truncate max-w-[130px]">{admin?.admin_email}</p>
+                <p className="text-sm font-bold text-slate-900">{admin?.nome || 'Admin'}</p>
+                <p className="text-xs text-slate-500 truncate max-w-[130px]">{admin?.admin_email}</p>
               </div>
               <div
                 className="w-8 h-8 rounded-full flex items-center justify-center font-black text-sm border shrink-0"
-                style={{ backgroundColor: `${accentHex}18`, borderColor: `${accentHex}40`, color: accentHex }}
+                style={{ backgroundColor: `${accentHex}15`, borderColor: `${accentHex}35`, color: accentHex }}
               >
                 {admin?.nome?.charAt(0) || 'A'}
               </div>
-              <button onClick={handleLogout} className="hidden md:flex ml-1 p-1.5 text-zinc-500 hover:text-red-400 transition-colors rounded-lg hover:bg-white/5" title="Sair">
+              <button onClick={handleLogout} className="hidden md:flex ml-1 p-1.5 text-slate-400 hover:text-red-600 transition-colors rounded-lg hover:bg-slate-100" title="Sair">
                 <LogOut size={16} />
               </button>
             </div>
@@ -250,12 +249,12 @@ const AdminLayout = () => {
         {moreMenuOpen && (
           <div
             ref={moreMenuRef}
-            className="absolute bottom-full right-4 mb-2 glass-panel rounded-2xl overflow-hidden border border-white/10 w-52"
-            style={{ boxShadow: `0 -8px 40px rgba(0,0,0,0.5)` }}
+            className="absolute bottom-full right-4 mb-2 bg-white rounded-2xl overflow-hidden border border-slate-200 w-52"
+            style={{ boxShadow: `0 -8px 30px rgba(15,23,42,0.12)` }}
           >
-            <div className="flex items-center justify-between px-4 py-3 border-b border-white/5">
-              <span className="text-xs font-bold uppercase tracking-widest text-zinc-400">Menu</span>
-              <button onClick={() => setMoreMenuOpen(false)} className="text-zinc-500 hover:text-white transition-colors"><X size={14} /></button>
+            <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100">
+              <span className="text-xs font-bold uppercase tracking-widest text-slate-500">Menu</span>
+              <button onClick={() => setMoreMenuOpen(false)} className="text-slate-400 hover:text-slate-900 transition-colors"><X size={14} /></button>
             </div>
             {moreItems.map((item) => {
               const isActive = location.pathname === item.path;
@@ -264,8 +263,8 @@ const AdminLayout = () => {
                   key={item.name}
                   to={item.path}
                   onClick={() => setMoreMenuOpen(false)}
-                  className="flex items-center space-x-3 px-4 py-3 hover:bg-white/5 transition-colors"
-                  style={isActive ? { color: accentHex } : { color: '#94a3b8' }}
+                  className="flex items-center space-x-3 px-4 py-3 hover:bg-slate-50 transition-colors"
+                  style={isActive ? { color: accentHex } : { color: '#475569' }}
                 >
                   {item.icon}
                   <span className="text-sm font-semibold">{item.name}</span>
@@ -274,7 +273,7 @@ const AdminLayout = () => {
             })}
             <button
               onClick={() => { handleLogout(); setMoreMenuOpen(false); }}
-              className="flex items-center space-x-3 px-4 py-3 text-zinc-500 hover:text-red-400 transition-colors w-full border-t border-white/5"
+              className="flex items-center space-x-3 px-4 py-3 text-slate-500 hover:text-red-600 hover:bg-red-50/60 transition-colors w-full border-t border-slate-100"
             >
               <LogOut size={18} />
               <span className="text-sm font-semibold">Sair</span>
@@ -284,11 +283,11 @@ const AdminLayout = () => {
 
         {/* Bar */}
         <div
-          className="flex items-end justify-around px-2 pt-2"
+          className="flex items-end justify-around px-2 pt-2 shadow-[0_-4px_20px_rgba(15,23,42,0.06)]"
           style={{
-            background: 'rgba(10, 15, 28, 0.97)',
+            background: 'rgba(255, 255, 255, 0.96)',
             backdropFilter: 'blur(24px)',
-            borderTop: '1px solid rgba(255,255,255,0.06)',
+            borderTop: '1px solid rgba(15,23,42,0.08)',
             paddingBottom: 'max(env(safe-area-inset-bottom), 10px)',
           }}
         >
@@ -299,7 +298,7 @@ const AdminLayout = () => {
               to={item.path}
               end={item.end}
               className="flex flex-col items-center justify-center py-2 px-2 transition-all flex-1"
-              style={({ isActive }) => isActive ? { color: accentHex } : { color: '#71717a' }}
+              style={({ isActive }) => isActive ? { color: accentHex } : { color: '#64748b' }}
             >
               {item.icon}
               <span className="text-[9px] font-bold mt-1 uppercase tracking-wider">{item.name}</span>
@@ -313,8 +312,8 @@ const AdminLayout = () => {
               className="flex items-center justify-center w-16 h-16 rounded-full text-white border-4 transition-transform active:scale-90"
               style={{
                 backgroundColor: accentHex,
-                borderColor: 'rgba(10,15,28,1)',
-                boxShadow: `0 4px 24px ${accentShadow}, 0 0 0 1px ${accentHex}30`,
+                borderColor: '#ffffff',
+                boxShadow: `0 6px 20px ${accentShadow}, 0 0 0 1px ${accentHex}30`,
               }}
             >
               <Zap size={26} className="fill-white" />
@@ -330,7 +329,7 @@ const AdminLayout = () => {
               key={item.name}
               to={item.path}
               className="flex flex-col items-center justify-center py-2 px-2 transition-all flex-1"
-              style={({ isActive }) => isActive ? { color: accentHex } : { color: '#71717a' }}
+              style={({ isActive }) => isActive ? { color: accentHex } : { color: '#64748b' }}
             >
               {item.icon}
               <span className="text-[9px] font-bold mt-1 uppercase tracking-wider">{item.name}</span>
@@ -344,7 +343,7 @@ const AdminLayout = () => {
             style={{
               color: moreMenuOpen || moreItems.some((i) => location.pathname === i.path)
                 ? accentHex
-                : '#71717a',
+                : '#64748b',
             }}
           >
             <MoreHorizontal size={22} />

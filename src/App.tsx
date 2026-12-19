@@ -68,7 +68,7 @@ function App() {
                     <Route
                       path="ranking"
                       element={
-                        <Suspense fallback={<div className="p-8 text-center text-xs text-zinc-400">Carregando Ranking Comercial...</div>}>
+                        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">Carregando Ranking Comercial...</div>}>
                           <CommercialRanking />
                         </Suspense>
                       }

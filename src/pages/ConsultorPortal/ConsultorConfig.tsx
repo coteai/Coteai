@@ -25,7 +25,7 @@ const ConsultorConfig = () => {
         <h1 className="premium-title text-3xl md:text-4xl uppercase tracking-tighter mb-1">
           Configurações
         </h1>
-        <p className="text-slate-400 text-sm">
+        <p className="text-slate-600 text-sm">
           Ajuste a aparência e preferências da sua conta.
         </p>
       </div>
@@ -35,15 +35,15 @@ const ConsultorConfig = () => {
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="glass-card p-6 md:p-8 flex flex-col border border-white/5 bg-[#121212]"
+          className="glass-card p-6 md:p-8 flex flex-col border border-slate-200 bg-slate-50"
         >
           <div className="flex items-center space-x-3 mb-6">
-            <div className="p-3 rounded-xl bg-black/40 border border-white/5">
+            <div className="p-3 rounded-xl bg-slate-100/90 border border-slate-200">
               <Palette size={24} style={{ color: accentHex }} />
             </div>
             <div>
-              <h3 className="text-lg font-black text-white uppercase tracking-tight">Cores da Cotação</h3>
-              <p className="text-xs text-zinc-500">Escolha o tema visual das suas cotações geradas.</p>
+              <h3 className="text-lg font-black text-slate-900 uppercase tracking-tight">Cores da Cotação</h3>
+              <p className="text-xs text-slate-500">Escolha o tema visual das suas cotações geradas.</p>
             </div>
           </div>
           
@@ -53,12 +53,12 @@ const ConsultorConfig = () => {
                 key={t.id}
                 onClick={() => updateTheme(t.id)}
                 className={`flex flex-col items-center p-3 md:p-4 rounded-2xl border transition-all ${
-                  selectedThemeConfig.id === t.id ? 'bg-white/5' : 'border-white/5 hover:border-white/20 bg-black/20'
+                  selectedThemeConfig.id === t.id ? 'bg-slate-50' : 'border-slate-200 hover:border-slate-300 bg-slate-50'
                 }`}
                 style={selectedThemeConfig.id === t.id ? { borderColor: t.colors.glowHex, boxShadow: `0 0 20px ${t.colors.shadow}` } : {}}
               >
                 <div className="w-6 h-6 md:w-8 md:h-8 rounded-full mb-2 md:mb-3 shadow-lg" style={{ backgroundColor: t.colors.glowHex }} />
-                <span className="text-[9px] md:text-[10px] font-bold uppercase tracking-wider text-zinc-300 text-center">{t.name.split(' ')[0]}</span>
+                <span className="text-[9px] md:text-[10px] font-bold uppercase tracking-wider text-slate-700 text-center">{t.name.split(' ')[0]}</span>
               </button>
             ))}
           </div>
@@ -69,19 +69,19 @@ const ConsultorConfig = () => {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="glass-card p-6 md:p-8 flex flex-col border border-white/5 bg-[#121212] opacity-50 grayscale"
+          className="glass-card p-6 md:p-8 flex flex-col border border-slate-200 bg-slate-50 opacity-50 grayscale"
         >
            <div className="flex items-center space-x-3 mb-6">
-            <div className="p-3 rounded-xl bg-black/40 border border-white/5">
-              <Settings size={24} className="text-zinc-500" />
+            <div className="p-3 rounded-xl bg-slate-100/90 border border-slate-200">
+              <Settings size={24} className="text-slate-500" />
             </div>
             <div>
-              <h3 className="text-lg font-black text-white uppercase tracking-tight">Perfil</h3>
-              <p className="text-xs text-zinc-500">Em breve.</p>
+              <h3 className="text-lg font-black text-slate-900 uppercase tracking-tight">Perfil</h3>
+              <p className="text-xs text-slate-500">Em breve.</p>
             </div>
           </div>
-          <div className="flex-1 flex items-center justify-center border-2 border-dashed border-white/10 rounded-2xl p-6 min-h-[150px]">
-             <p className="text-xs md:text-sm font-bold text-zinc-500 uppercase tracking-widest text-center">Mais opções disponíveis em atualizações futuras</p>
+          <div className="flex-1 flex items-center justify-center border-2 border-dashed border-slate-200 rounded-2xl p-6 min-h-[150px]">
+             <p className="text-xs md:text-sm font-bold text-slate-500 uppercase tracking-widest text-center">Mais opções disponíveis em atualizações futuras</p>
           </div>
         </motion.div>
       </div>

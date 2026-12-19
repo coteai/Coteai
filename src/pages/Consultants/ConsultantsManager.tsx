@@ -177,7 +177,7 @@ const ConsultantsManager = () => {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-3">
         <div>
           <h1 className="premium-title text-2xl md:text-4xl uppercase tracking-tighter mb-1">Gestão de Equipe</h1>
-          <p className="text-slate-400 text-sm">Acompanhe a performance, taxa de conversão e acessos dos consultores.</p>
+          <p className="text-slate-600 text-sm">Acompanhe a performance, taxa de conversão e acessos dos consultores.</p>
         </div>
         <button onClick={openNew} className="premium-button flex items-center space-x-2 shrink-0 w-full sm:w-auto justify-center">
           <Plus size={18} />
@@ -187,63 +187,63 @@ const ConsultantsManager = () => {
 
       {/* KPI Cards de Performance da Equipe */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-        <div className="glass-card p-4 rounded-2xl border border-white/5">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Total da Equipe</p>
-          <p className="text-2xl font-black text-white mt-1">{totalConsultants}</p>
-          <p className="text-[11px] text-zinc-500 mt-0.5">{activeConsultants} ativos na plataforma</p>
+        <div className="glass-card p-4 rounded-2xl border border-slate-200">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-600">Total da Equipe</p>
+          <p className="text-2xl font-black text-slate-900 mt-1">{totalConsultants}</p>
+          <p className="text-[11px] text-slate-500 mt-0.5">{activeConsultants} ativos na plataforma</p>
         </div>
 
-        <div className="glass-card p-4 rounded-2xl border border-white/5">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-blue-400">Total de Cotações</p>
-          <p className="text-2xl font-black text-white mt-1">{totalTeamQuotes}</p>
-          <p className="text-[11px] text-zinc-500 mt-0.5">{totalTeamSales} vendas convertidas</p>
+        <div className="glass-card p-4 rounded-2xl border border-slate-200">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-blue-600">Total de Cotações</p>
+          <p className="text-2xl font-black text-slate-900 mt-1">{totalTeamQuotes}</p>
+          <p className="text-[11px] text-slate-500 mt-0.5">{totalTeamSales} vendas convertidas</p>
         </div>
 
-        <div className="glass-card p-4 rounded-2xl border border-emerald-500/20 bg-emerald-500/5">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Taxa Média da Equipe</p>
-          <p className="text-2xl font-black text-emerald-400 mt-1">{teamAvgRate}%</p>
-          <p className="text-[11px] text-zinc-400 mt-0.5">Eficiência comercial geral</p>
+        <div className="glass-card p-4 rounded-2xl border border-emerald-200 bg-emerald-50">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-600">Taxa Média da Equipe</p>
+          <p className="text-2xl font-black text-emerald-600 mt-1">{teamAvgRate}%</p>
+          <p className="text-[11px] text-slate-600 mt-0.5">Eficiência comercial geral</p>
         </div>
 
-        <div className="glass-card p-4 rounded-2xl border border-violet-500/20 bg-violet-500/5">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-violet-400">Top Conversão</p>
-          <p className="text-xl font-black text-white mt-1 truncate">
+        <div className="glass-card p-4 rounded-2xl border border-violet-200 bg-violet-50">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-violet-600">Top Conversão</p>
+          <p className="text-xl font-black text-slate-900 mt-1 truncate">
             {topPerformer ? topPerformer.nome.split(' ')[0] : '—'}
           </p>
-          <p className="text-[11px] text-violet-400 font-bold mt-0.5 font-mono">
+          <p className="text-[11px] text-violet-600 font-bold mt-0.5 font-mono">
             {topPerformer ? `${topPerformer.convRate}% (${topPerformer.salesCount} vendas)` : 'Sem vendas'}
           </p>
         </div>
       </div>
 
       {/* FILTER TRAY */}
-      <div className="glass-card p-3 rounded-xl flex flex-col sm:flex-row items-stretch sm:items-center gap-3 border border-white/5">
+      <div className="glass-card p-3 rounded-xl flex flex-col sm:flex-row items-stretch sm:items-center gap-3 border border-slate-200">
         <div className="relative flex-1">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" />
+          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
           <input
             type="text"
             placeholder="Buscar consultor por nome ou e-mail..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-black/40 border border-white/10 rounded-lg pl-9 pr-4 py-2 text-white text-sm focus:outline-none focus:border-white/30 transition-all font-medium"
+            className="w-full bg-slate-100/90 border border-slate-200 rounded-lg pl-9 pr-4 py-2 text-slate-900 text-sm focus:outline-none focus:border-slate-300 transition-all font-medium"
           />
         </div>
-        <div className="text-sm text-zinc-500 font-medium">
-          Total: <span className="text-white">{filteredConsultants.length}</span>
+        <div className="text-sm text-slate-500 font-medium">
+          Total: <span className="text-slate-900">{filteredConsultants.length}</span>
         </div>
       </div>
 
       {/* MOBILE: LISTA COMPACTADA (TOQUE PARA EXPANDIR) */}
-      <div className="md:hidden glass-panel rounded-2xl overflow-hidden border border-white/10 divide-y divide-white/5">
+      <div className="md:hidden glass-panel rounded-2xl overflow-hidden border border-slate-200 divide-y divide-slate-200">
         {loading ? (
           <div className="p-10 text-center">
-            <Loader2 size={28} className="animate-spin text-zinc-400 mx-auto" />
+            <Loader2 size={28} className="animate-spin text-slate-600 mx-auto" />
           </div>
         ) : filteredConsultants.length === 0 ? (
           <div className="p-10 text-center">
-            <Users size={36} className="text-zinc-700 mx-auto mb-3" />
-            <p className="text-white font-bold text-sm">Nenhum consultor encontrado</p>
-            <p className="text-zinc-500 text-xs mt-1">Cadastre sua equipe para que eles gerem cotações.</p>
+            <Users size={36} className="text-slate-400 mx-auto mb-3" />
+            <p className="text-slate-900 font-bold text-sm">Nenhum consultor encontrado</p>
+            <p className="text-slate-500 text-xs mt-1">Cadastre sua equipe para que eles gerem cotações.</p>
           </div>
         ) : (
           filteredConsultants.map((consultant) => {
@@ -253,11 +253,11 @@ const ConsultantsManager = () => {
                 <button
                   type="button"
                   onClick={() => setExpandedConsultantId(isExpanded ? null : consultant.id)}
-                  className="w-full p-3.5 flex items-center justify-between gap-3 text-left hover:bg-white/[0.02] active:bg-white/[0.04]"
+                  className="w-full p-3.5 flex items-center justify-between gap-3 text-left hover:bg-slate-100/80 active:bg-slate-50/80"
                 >
                   <div className="flex items-center space-x-3 min-w-0 flex-1">
                     <div className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 border uppercase font-black text-xs relative
-                      ${consultant.ativo ? 'bg-white/10 border-white/20 text-white' : 'bg-white/5 border-white/10 text-zinc-500'}`}>
+                      ${consultant.ativo ? 'bg-slate-100 border-slate-300 text-slate-900' : 'bg-slate-50 border-slate-200 text-slate-500'}`}>
                       {consultant.nome.charAt(0)}
                       <span
                         className={`absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 border-[#0B1120] ${
@@ -266,9 +266,9 @@ const ConsultantsManager = () => {
                       />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="font-bold text-white text-sm truncate">{consultant.nome}</p>
-                      <p className="text-[11px] text-zinc-400 mt-0.5 font-mono">
-                        {consultant.quotesCount || 0} cot. • <span className="text-emerald-400 font-bold">{consultant.salesCount || 0} vendas</span>
+                      <p className="font-bold text-slate-900 text-sm truncate">{consultant.nome}</p>
+                      <p className="text-[11px] text-slate-600 mt-0.5 font-mono">
+                        {consultant.quotesCount || 0} cot. • <span className="text-emerald-600 font-bold">{consultant.salesCount || 0} vendas</span>
                       </p>
                     </div>
                   </div>
@@ -276,48 +276,48 @@ const ConsultantsManager = () => {
                   <div className="flex items-center space-x-2 shrink-0">
                     <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold font-mono border ${
                       (consultant.convRateNum || 0) >= 15
-                        ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
+                        ? 'bg-emerald-50 text-emerald-600 border-emerald-200'
                         : (consultant.convRateNum || 0) >= 5
-                        ? 'bg-blue-500/20 text-blue-400 border-blue-500/30'
+                        ? 'bg-blue-50 text-blue-600 border-blue-200'
                         : (consultant.quotesCount || 0) > 0
-                        ? 'bg-white/5 text-slate-300 border-white/10'
-                        : 'bg-zinc-800/40 text-zinc-500 border-zinc-700/30'
+                        ? 'bg-slate-50 text-slate-700 border-slate-200'
+                        : 'bg-slate-100 text-slate-500 border-slate-300'
                     }`}>
                       {consultant.convRate || '0.0'}%
                     </span>
                     <ChevronDown
                       size={16}
-                      className={`text-zinc-400 transition-transform duration-200 ${isExpanded ? 'rotate-180 text-white' : ''}`}
+                      className={`text-slate-600 transition-transform duration-200 ${isExpanded ? 'rotate-180 text-slate-900' : ''}`}
                     />
                   </div>
                 </button>
 
                 {isExpanded && (
-                  <div className="px-3.5 pb-3.5 pt-2 bg-black/25 border-t border-white/5 space-y-3">
+                  <div className="px-3.5 pb-3.5 pt-2 bg-slate-50 border-t border-slate-200 space-y-3">
                     <div className="grid grid-cols-2 gap-2.5 text-xs">
-                      <div className="p-2.5 rounded-xl bg-white/[0.02] border border-white/5">
-                        <span className="text-[10px] uppercase tracking-wider text-zinc-500 block">Status & Cadastro</span>
+                      <div className="p-2.5 rounded-xl bg-slate-50/80 border border-slate-200">
+                        <span className="text-[10px] uppercase tracking-wider text-slate-500 block">Status & Cadastro</span>
                         <div className="mt-1 flex items-center justify-between gap-1">
-                          <span className={`font-bold text-xs ${consultant.ativo ? 'text-emerald-400' : 'text-red-400'}`}>
+                          <span className={`font-bold text-xs ${consultant.ativo ? 'text-emerald-600' : 'text-red-600'}`}>
                             {consultant.ativo ? 'Ativo' : 'Inativo'}
                           </span>
-                          <span className="text-[11px] text-zinc-400 font-mono">
+                          <span className="text-[11px] text-slate-600 font-mono">
                             {new Date(consultant.created_at).toLocaleDateString('pt-BR')}
                           </span>
                         </div>
                       </div>
-                      <div className="p-2.5 rounded-xl bg-white/[0.02] border border-white/5">
-                        <span className="text-[10px] uppercase tracking-wider text-zinc-500 block">Desempenho</span>
-                        <div className="mt-1 font-mono font-bold text-white text-xs">
+                      <div className="p-2.5 rounded-xl bg-slate-50/80 border border-slate-200">
+                        <span className="text-[10px] uppercase tracking-wider text-slate-500 block">Desempenho</span>
+                        <div className="mt-1 font-mono font-bold text-slate-900 text-xs">
                           {consultant.quotesCount || 0} cot. / {consultant.salesCount || 0} vendas
                         </div>
                       </div>
                     </div>
 
-                    <div className="p-2.5 rounded-xl bg-white/[0.02] border border-white/5 text-xs space-y-1">
-                      <span className="text-[10px] uppercase tracking-wider text-zinc-500 block">Contato</span>
-                      <p className="text-zinc-200 font-medium">{consultant.whatsapp || 'Sem WhatsApp'}</p>
-                      <p className="text-zinc-400 font-mono text-[11px] break-all">{consultant.email || 'Sem e-mail'}</p>
+                    <div className="p-2.5 rounded-xl bg-slate-50/80 border border-slate-200 text-xs space-y-1">
+                      <span className="text-[10px] uppercase tracking-wider text-slate-500 block">Contato</span>
+                      <p className="text-slate-800 font-medium">{consultant.whatsapp || 'Sem WhatsApp'}</p>
+                      <p className="text-slate-600 font-mono text-[11px] break-all">{consultant.email || 'Sem e-mail'}</p>
                     </div>
 
                     <div className="grid grid-cols-3 gap-2">
@@ -326,8 +326,8 @@ const ConsultantsManager = () => {
                         onClick={() => toggleActive(consultant)}
                         className={`px-2.5 py-2 rounded-xl border text-xs font-bold flex items-center justify-center space-x-1.5 transition-colors ${
                           consultant.ativo
-                            ? 'border-amber-500/30 bg-amber-500/10 text-amber-300'
-                            : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
+                            ? 'border-amber-200 bg-amber-50 text-amber-700'
+                            : 'border-emerald-200 bg-emerald-50 text-emerald-700'
                         }`}
                       >
                         <CheckCircle size={13} />
@@ -336,7 +336,7 @@ const ConsultantsManager = () => {
                       <button
                         type="button"
                         onClick={() => setEditingConsultant(consultant)}
-                        className="px-2.5 py-2 rounded-xl border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 text-xs font-bold flex items-center justify-center space-x-1.5"
+                        className="px-2.5 py-2 rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-700 text-xs font-bold flex items-center justify-center space-x-1.5"
                       >
                         <Edit3 size={13} />
                         <span>Editar</span>
@@ -344,7 +344,7 @@ const ConsultantsManager = () => {
                       <button
                         type="button"
                         onClick={() => handleDelete(consultant.id)}
-                        className="px-2.5 py-2 rounded-xl border border-red-500/30 bg-red-500/10 text-red-300 text-xs font-bold flex items-center justify-center space-x-1.5"
+                        className="px-2.5 py-2 rounded-xl border border-red-200 bg-red-50 text-red-700 text-xs font-bold flex items-center justify-center space-x-1.5"
                       >
                         <Trash2 size={13} />
                         <span>Excluir</span>
@@ -364,78 +364,78 @@ const ConsultantsManager = () => {
           <table className="w-full text-left border-collapse min-w-[680px]">
             <thead>
               <tr>
-                <th className="p-3.5 border-b border-white/5 bg-white/5 text-xs font-black text-zinc-400 uppercase tracking-widest">Consultor</th>
-                <th className="p-3.5 border-b border-white/5 bg-white/5 text-xs font-black text-zinc-400 uppercase tracking-widest text-center">Cotações</th>
-                <th className="p-3.5 border-b border-white/5 bg-white/5 text-xs font-black text-zinc-400 uppercase tracking-widest text-center">Vendas</th>
-                <th className="p-3.5 border-b border-white/5 bg-white/5 text-xs font-black text-emerald-400 uppercase tracking-widest text-center">Taxa de Conversão</th>
-                <th className="p-3.5 border-b border-white/5 bg-white/5 text-xs font-black text-zinc-400 uppercase tracking-widest hidden md:table-cell">Contato</th>
-                <th className="p-3.5 border-b border-white/5 bg-white/5 text-xs font-black text-zinc-400 uppercase tracking-widest text-center">Status</th>
-                <th className="p-3.5 border-b border-white/5 bg-white/5 text-xs font-black text-zinc-400 uppercase tracking-widest text-right">Ações</th>
+                <th className="p-3.5 border-b border-slate-200 bg-slate-50 text-xs font-black text-slate-600 uppercase tracking-widest">Consultor</th>
+                <th className="p-3.5 border-b border-slate-200 bg-slate-50 text-xs font-black text-slate-600 uppercase tracking-widest text-center">Cotações</th>
+                <th className="p-3.5 border-b border-slate-200 bg-slate-50 text-xs font-black text-slate-600 uppercase tracking-widest text-center">Vendas</th>
+                <th className="p-3.5 border-b border-slate-200 bg-slate-50 text-xs font-black text-emerald-600 uppercase tracking-widest text-center">Taxa de Conversão</th>
+                <th className="p-3.5 border-b border-slate-200 bg-slate-50 text-xs font-black text-slate-600 uppercase tracking-widest hidden md:table-cell">Contato</th>
+                <th className="p-3.5 border-b border-slate-200 bg-slate-50 text-xs font-black text-slate-600 uppercase tracking-widest text-center">Status</th>
+                <th className="p-3.5 border-b border-slate-200 bg-slate-50 text-xs font-black text-slate-600 uppercase tracking-widest text-right">Ações</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
                 <tr>
                   <td colSpan={7} className="p-12 text-center">
-                    <Loader2 size={32} className="animate-spin text-zinc-400 mx-auto" />
+                    <Loader2 size={32} className="animate-spin text-slate-600 mx-auto" />
                   </td>
                 </tr>
               ) : filteredConsultants.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="p-12 text-center">
-                    <Users size={40} className="text-zinc-700 mx-auto mb-3" />
-                    <p className="text-white font-bold">Nenhum consultor encontrado</p>
-                    <p className="text-zinc-500 text-sm">Cadastre sua equipe para que eles gerem cotações.</p>
+                    <Users size={40} className="text-slate-400 mx-auto mb-3" />
+                    <p className="text-slate-900 font-bold">Nenhum consultor encontrado</p>
+                    <p className="text-slate-500 text-sm">Cadastre sua equipe para que eles gerem cotações.</p>
                   </td>
                 </tr>
               ) : (
                 filteredConsultants.map((consultant) => (
-                  <tr key={consultant.id} className="hover:bg-white/[0.02] transition-colors border-b border-white/5 group">
+                  <tr key={consultant.id} className="hover:bg-slate-100/80 transition-colors border-b border-slate-200 group">
                     <td className="p-3.5">
                       <div className="flex items-center space-x-3">
                         <div className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 border uppercase font-black text-xs
-                          ${consultant.ativo ? 'bg-white/10 border-white/20 text-white' : 'bg-white/5 border-white/10 text-zinc-500'}`}>
+                          ${consultant.ativo ? 'bg-slate-100 border-slate-300 text-slate-900' : 'bg-slate-50 border-slate-200 text-slate-500'}`}>
                           {consultant.nome.charAt(0)}
                         </div>
                         <div className="flex flex-col min-w-0">
-                          <span className="font-bold text-white text-sm truncate">{consultant.nome}</span>
-                          <span className="text-xs text-zinc-500">{new Date(consultant.created_at).toLocaleDateString('pt-BR')}</span>
+                          <span className="font-bold text-slate-900 text-sm truncate">{consultant.nome}</span>
+                          <span className="text-xs text-slate-500">{new Date(consultant.created_at).toLocaleDateString('pt-BR')}</span>
                         </div>
                       </div>
                     </td>
                     <td className="p-3.5 text-center">
-                      <span className="font-mono text-sm text-zinc-200 font-bold">{consultant.quotesCount || 0}</span>
+                      <span className="font-mono text-sm text-slate-800 font-bold">{consultant.quotesCount || 0}</span>
                     </td>
                     <td className="p-3.5 text-center">
-                      <span className="font-mono text-sm text-emerald-400 font-extrabold">{consultant.salesCount || 0}</span>
+                      <span className="font-mono text-sm text-emerald-600 font-extrabold">{consultant.salesCount || 0}</span>
                     </td>
                     <td className="p-3.5 text-center">
                       <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold font-mono border ${
                         (consultant.convRateNum || 0) >= 15
-                          ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40 shadow-[0_0_10px_rgba(16,185,129,0.2)]'
+                          ? 'bg-emerald-50 text-emerald-600 border-emerald-200 shadow-[0_0_10px_rgba(16,185,129,0.2)]'
                           : (consultant.convRateNum || 0) >= 5
-                          ? 'bg-blue-500/20 text-blue-400 border-blue-500/30'
+                          ? 'bg-blue-50 text-blue-600 border-blue-200'
                           : (consultant.quotesCount || 0) > 0
-                          ? 'bg-white/5 text-slate-300 border-white/10'
-                          : 'bg-zinc-800/40 text-zinc-500 border-zinc-700/30'
+                          ? 'bg-slate-50 text-slate-700 border-slate-200'
+                          : 'bg-slate-100 text-slate-500 border-slate-300'
                       }`}>
                         {consultant.convRate || '0.0'}%
                       </span>
                     </td>
                     <td className="p-3.5 hidden md:table-cell">
                       <div className="flex flex-col">
-                        <span className="text-sm font-medium text-zinc-300">{consultant.whatsapp || '—'}</span>
-                        <span className="text-xs text-zinc-500 font-mono">{consultant.email || '—'}</span>
+                        <span className="text-sm font-medium text-slate-700">{consultant.whatsapp || '—'}</span>
+                        <span className="text-xs text-slate-500 font-mono">{consultant.email || '—'}</span>
                       </div>
                     </td>
                     <td className="p-3.5 text-center">
                       {consultant.ativo ? (
-                        <span className="inline-flex items-center space-x-1.5 px-2 py-1 rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-xs font-bold text-emerald-400">
+                        <span className="inline-flex items-center space-x-1.5 px-2 py-1 rounded-lg border border-emerald-200 bg-emerald-50 text-xs font-bold text-emerald-600">
                           <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></div>
                           <span>Ativo</span>
                         </span>
                       ) : (
-                        <span className="inline-flex items-center space-x-1.5 px-2 py-1 rounded-lg border border-red-500/30 bg-red-500/10 text-xs font-bold text-red-400">
+                        <span className="inline-flex items-center space-x-1.5 px-2 py-1 rounded-lg border border-red-200 bg-red-50 text-xs font-bold text-red-600">
                           <div className="w-1.5 h-1.5 rounded-full bg-red-400"></div>
                           <span>Inativo</span>
                         </span>
@@ -447,8 +447,8 @@ const ConsultantsManager = () => {
                           onClick={() => toggleActive(consultant)}
                           className={`p-1.5 rounded-lg transition-colors ${
                             consultant.ativo
-                              ? 'text-zinc-500 hover:text-amber-400 hover:bg-amber-500/10'
-                              : 'text-zinc-500 hover:text-emerald-400 hover:bg-emerald-500/10'
+                              ? 'text-slate-500 hover:text-amber-600 hover:bg-amber-50'
+                              : 'text-slate-500 hover:text-emerald-600 hover:bg-emerald-50'
                           }`}
                           title={consultant.ativo ? 'Bloquear' : 'Liberar'}
                         >
@@ -456,14 +456,14 @@ const ConsultantsManager = () => {
                         </button>
                         <button
                           onClick={() => setEditingConsultant(consultant)}
-                          className="p-1.5 text-indigo-400 hover:bg-indigo-500/10 rounded-lg transition-colors"
+                          className="p-1.5 text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
                           title="Editar Consultor"
                         >
                           <Edit3 size={15} />
                         </button>
                         <button
                           onClick={() => handleDelete(consultant.id)}
-                          className="p-1.5 text-red-500/50 hover:bg-red-500/10 hover:text-red-400 rounded-lg transition-colors"
+                          className="p-1.5 text-red-500/50 hover:bg-red-50 hover:text-red-600 rounded-lg transition-colors"
                           title="Remover Consultor"
                         >
                           <Trash2 size={15} />
@@ -483,15 +483,15 @@ const ConsultantsManager = () => {
         <AnimatePresence>
           {editingConsultant && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              className="fixed inset-0 z-[9999] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 backdrop-blur-sm">
+              className="fixed inset-0 z-[9999] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-white backdrop-blur-sm">
               <motion.div initial={{ scale: 0.95, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.95, y: 20 }}
-                className="bg-zinc-950 border border-white/10 shadow-[0_0_60px_rgba(0,0,0,0.5)] rounded-t-3xl sm:rounded-2xl w-full max-w-lg max-h-[92dvh] flex flex-col overflow-hidden relative">
-                <div className="absolute top-0 w-full h-px bg-white/20"></div>
+                className="bg-white border border-slate-200 shadow-[0_0_60px_rgba(15,23,42,0.12)] rounded-t-3xl sm:rounded-2xl w-full max-w-lg max-h-[92dvh] flex flex-col overflow-hidden relative">
+                <div className="absolute top-0 w-full h-px bg-slate-100"></div>
 
                 {/* Header */}
-                <div className="p-5 sm:p-6 border-b border-white/10 flex justify-between items-center shrink-0">
-                  <h3 className="text-lg sm:text-xl font-black text-white">{editingConsultant.id ? 'Editar Consultor' : 'Novo Consultor'}</h3>
-                  <button onClick={() => setEditingConsultant(null)} className="p-2 text-zinc-400 hover:text-white bg-white/5 rounded-full hover:bg-red-500/20 transition-all">
+                <div className="p-5 sm:p-6 border-b border-slate-200 flex justify-between items-center shrink-0">
+                  <h3 className="text-lg sm:text-xl font-black text-slate-900">{editingConsultant.id ? 'Editar Consultor' : 'Novo Consultor'}</h3>
+                  <button onClick={() => setEditingConsultant(null)} className="p-2 text-slate-600 hover:text-slate-900 bg-slate-50 rounded-full hover:bg-red-50 transition-all">
                     <X size={20} />
                   </button>
                 </div>
@@ -499,57 +499,57 @@ const ConsultantsManager = () => {
                 {/* Body */}
                 <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-5 sm:p-6 space-y-5">
                 {error && (
-                  <div className="flex items-center space-x-3 bg-red-500/10 border border-red-500/30 text-red-400 rounded-xl px-4 py-3 text-sm">
+                  <div className="flex items-center space-x-3 bg-red-50 border border-red-200 text-red-600 rounded-xl px-4 py-3 text-sm">
                     <AlertCircle size={16} className="shrink-0" /><span>{error}</span>
                   </div>
                 )}
 
                 <div>
-                  <label className="block text-xs font-black text-zinc-500 uppercase tracking-widest mb-2">Nome Completo *</label>
+                  <label className="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">Nome Completo *</label>
                   <input type="text" value={editingConsultant.nome || ''}
                     onChange={e => setEditingConsultant({ ...editingConsultant, nome: e.target.value })}
                     placeholder="Ex: João da Silva"
-                    className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/30 transition-colors"
+                    className="w-full bg-slate-100/90 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 focus:outline-none focus:border-slate-300 transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-black text-zinc-500 uppercase tracking-widest mb-2">Login / E-mail</label>
+                  <label className="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">Login / E-mail</label>
                   <input type="email" value={editingConsultant.email || ''}
                     onChange={e => setEditingConsultant({ ...editingConsultant, email: e.target.value })}
                     placeholder="E-mail de acesso ao CRM"
-                    className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/30 transition-colors"
+                    className="w-full bg-slate-100/90 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 focus:outline-none focus:border-slate-300 transition-colors"
                   />
-                  <p className="text-xs text-zinc-600 mt-1">Este e-mail será usado para o consultor logar na plataforma.</p>
+                  <p className="text-xs text-slate-400 mt-1">Este e-mail será usado para o consultor logar na plataforma.</p>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-black text-zinc-500 uppercase tracking-widest mb-2">WhatsApp</label>
+                  <label className="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">WhatsApp</label>
                   <input type="text" value={editingConsultant.whatsapp || ''}
                     onChange={e => setEditingConsultant({ ...editingConsultant, whatsapp: e.target.value })}
                     placeholder="(00) 00000-0000"
-                    className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/30 transition-colors font-mono"
+                    className="w-full bg-slate-100/90 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 focus:outline-none focus:border-slate-300 transition-colors font-mono"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-black text-zinc-500 uppercase tracking-widest mb-2">Senha de Acesso</label>
+                  <label className="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">Senha de Acesso</label>
                   <div className="flex space-x-2">
                     <input type="text" value={editingConsultant.senha || ''}
                       onChange={e => setEditingConsultant({ ...editingConsultant, senha: e.target.value })}
                       placeholder="••••••••"
-                      className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white/30 transition-colors font-mono"
+                      className="w-full bg-slate-100/90 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 focus:outline-none focus:border-slate-300 transition-colors font-mono"
                     />
                     <button
                       type="button"
                       onClick={() => setEditingConsultant({ ...editingConsultant, senha: Math.random().toString(36).slice(-8) })}
-                      className="px-4 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-zinc-400 hover:text-white transition-colors flex items-center justify-center shrink-0"
+                      className="px-4 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl text-slate-600 hover:text-slate-900 transition-colors flex items-center justify-center shrink-0"
                       title="Gerar Senha"
                     >
                       <Zap size={18} />
                     </button>
                   </div>
-                  <p className="text-xs text-zinc-600 mt-1">Senha que o consultor usará para logar no portal.</p>
+                  <p className="text-xs text-slate-400 mt-1">Senha que o consultor usará para logar no portal.</p>
                 </div>
 
                 <div className="pt-2">
@@ -558,20 +558,20 @@ const ConsultantsManager = () => {
                       onChange={e => setEditingConsultant({ ...editingConsultant, ativo: e.target.checked })}
                       className="hidden"
                     />
-                    <div className={`w-12 h-6 rounded-full flex items-center p-1 transition-colors ${editingConsultant.ativo ? 'bg-white/80' : 'bg-white/10'}`}>
-                      <div className={`w-4 h-4 rounded-full transition-transform ${editingConsultant.ativo ? 'translate-x-6 bg-black' : 'bg-white/50'}`}></div>
+                    <div className={`w-12 h-6 rounded-full flex items-center p-1 transition-colors ${editingConsultant.ativo ? 'bg-emerald-500' : 'bg-slate-300'}`}>
+                      <div className={`w-4 h-4 rounded-full bg-white shadow-xs transition-transform ${editingConsultant.ativo ? 'translate-x-6' : ''}`}></div>
                     </div>
-                    <span className="text-sm font-bold text-white">Acesso Ativo</span>
+                    <span className="text-sm font-bold text-slate-900">Acesso Ativo</span>
                   </label>
-                  <p className="text-xs text-zinc-500 mt-2">
+                  <p className="text-xs text-slate-500 mt-2">
                     {editingConsultant.ativo ? 'Consultor poderá logar e gerar novas cotações.' : 'Acesso bloqueado. O consultor não poderá logar na plataforma.'}
                   </p>
                 </div>
               </div>
 
                 {/* Footer */}
-                <div className="shrink-0 p-5 sm:p-6 border-t border-white/10 bg-black/30 flex justify-end space-x-3">
-                  <button onClick={() => setEditingConsultant(null)} className="px-5 py-3 text-zinc-400 font-bold hover:text-white transition-colors">
+                <div className="shrink-0 p-5 sm:p-6 border-t border-slate-200 bg-slate-50 flex justify-end space-x-3">
+                  <button onClick={() => setEditingConsultant(null)} className="px-5 py-3 text-slate-600 font-bold hover:text-slate-900 transition-colors">
                     Cancelar
                   </button>
                   <button onClick={handleSave} disabled={saving} className="premium-button flex items-center space-x-2 disabled:opacity-50 min-w-[140px] justify-center">

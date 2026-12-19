@@ -71,13 +71,13 @@ export const DemoBanner: React.FC = () => {
   };
 
   return (
-    <div className="w-full bg-[#060C1A] border-b border-blue-500/30 px-3 md:px-6 py-2 flex flex-wrap items-center justify-between gap-2 z-50 relative shrink-0">
+    <div className="w-full bg-blue-50/90 border-b border-blue-200 px-3 md:px-6 py-2 flex flex-wrap items-center justify-between gap-2 z-50 relative shrink-0">
       <div className="flex items-center gap-2.5">
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-500/15 border border-blue-500/40 text-[10px] font-mono font-bold uppercase tracking-wider text-blue-300">
-          <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-100 border border-blue-300 text-[10px] font-mono font-bold uppercase tracking-wider text-blue-700">
+          <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse" />
           Ambiente Espelho • Dados Fictícios
         </span>
-        <span className="hidden lg:inline text-[11px] text-slate-400">
+        <span className="hidden lg:inline text-[11px] text-slate-600 font-medium">
           Cotações liberadas sem limite de valor FIPE (R$ 1M+)
         </span>
       </div>
@@ -88,8 +88,8 @@ export const DemoBanner: React.FC = () => {
           onClick={switchToAdmin}
           className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all border ${
             !isConsultorArea
-              ? 'bg-blue-600 text-white border-blue-400/50'
-              : 'bg-white/5 text-slate-300 border-white/10 hover:bg-white/10'
+              ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
+              : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
           }`}
         >
           <Shield size={12} />
@@ -101,8 +101,8 @@ export const DemoBanner: React.FC = () => {
           onClick={switchToConsultor}
           className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all border ${
             isConsultorArea
-              ? 'bg-blue-600 text-white border-blue-400/50'
-              : 'bg-white/5 text-slate-300 border-white/10 hover:bg-white/10'
+              ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
+              : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
           }`}
         >
           <UserCheck size={12} />
@@ -112,16 +112,16 @@ export const DemoBanner: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate(isConsultorArea ? '/consultor/cotacao' : '/quote/new')}
-          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/10 hover:bg-white/15 text-white border border-white/15 transition-all"
+          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 transition-all shadow-2xs"
         >
-          <Zap size={12} className="text-blue-400" />
+          <Zap size={12} className="text-blue-600" />
           <span>Cotar Veículo</span>
         </button>
 
         <button
           type="button"
           onClick={handleReset}
-          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition-all"
+          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 transition-all"
           title="Restaurar dados fictícios originais"
         >
           <RotateCcw size={11} />
@@ -132,7 +132,7 @@ export const DemoBanner: React.FC = () => {
           <button
             type="button"
             onClick={handleExit}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white/5 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 border border-white/10 transition-all"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200 hover:border-rose-200 transition-all"
             title="Sair do modo espelho"
           >
             <LogOut size={11} />

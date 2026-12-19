@@ -4,7 +4,7 @@ import { LayoutDashboard, Building2, LogOut, Shield, Bell } from 'lucide-react';
 import { useSuperAdminAuth } from '../../contexts/SuperAdminAuthContext';
 import InstallAppButton from '../common/InstallAppButton';
 
-const DEV_ACCENT = '#6366f1';
+const DEV_ACCENT = '#4f46e5';
 
 const DevLayout = () => {
   const { superAdmin, logout } = useSuperAdminAuth();
@@ -21,21 +21,21 @@ const DevLayout = () => {
   ];
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[#020617]">
+    <div className="flex h-screen overflow-hidden bg-[var(--color-background)]">
       {/* Sidebar */}
-      <aside className="w-64 m-4 flex-col justify-between hidden md:flex relative z-20 shrink-0 rounded-3xl overflow-hidden" style={{ background: 'rgba(10,10,30,0.85)', backdropFilter: 'blur(24px)', border: '1px solid rgba(99,102,241,0.15)', boxShadow: `0 0 60px ${DEV_ACCENT}10` }}>
+      <aside className="w-64 m-4 flex-col justify-between hidden md:flex relative z-20 shrink-0 rounded-3xl overflow-hidden bg-white border border-slate-200 shadow-sm">
         {/* Top accent */}
         <div className="absolute top-0 left-0 right-0 h-px" style={{ background: `linear-gradient(to right, transparent, ${DEV_ACCENT}70, transparent)` }} />
 
         <div>
           {/* Logo/Brand */}
-          <div className="p-8 flex items-center space-x-3 border-b" style={{ borderColor: 'rgba(99,102,241,0.12)' }}>
-            <div className="w-9 h-9 rounded-xl flex items-center justify-center border" style={{ backgroundColor: `${DEV_ACCENT}18`, borderColor: `${DEV_ACCENT}40` }}>
+          <div className="p-8 flex items-center space-x-3 border-b border-slate-200/80">
+            <div className="w-9 h-9 rounded-xl flex items-center justify-center border" style={{ backgroundColor: `${DEV_ACCENT}12`, borderColor: `${DEV_ACCENT}35` }}>
               <Shield size={18} style={{ color: DEV_ACCENT }} />
             </div>
             <div>
-              <p className="text-white font-black text-sm tracking-tight">COTE AI</p>
-              <p className="text-[10px] font-black uppercase tracking-[0.2em]" style={{ color: `${DEV_ACCENT}90` }}>Dev Console</p>
+              <p className="text-slate-900 font-black text-sm tracking-tight">COTE AI</p>
+              <p className="text-[10px] font-black uppercase tracking-[0.2em]" style={{ color: DEV_ACCENT }}>Dev Console</p>
             </div>
           </div>
 
@@ -47,10 +47,9 @@ const DevLayout = () => {
                   <div
                     className="flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200 cursor-pointer border"
                     style={{
-                      backgroundColor: isActive ? `${DEV_ACCENT}15` : 'transparent',
+                      backgroundColor: isActive ? `${DEV_ACCENT}12` : 'transparent',
                       borderColor: isActive ? `${DEV_ACCENT}35` : 'transparent',
-                      color: isActive ? '#fff' : 'rgba(148,163,184,0.7)',
-                      boxShadow: isActive ? `0 0 20px ${DEV_ACCENT}20` : 'none',
+                      color: isActive ? DEV_ACCENT : '#475569',
                     }}
                   >
                     <span style={{ color: isActive ? DEV_ACCENT : 'inherit' }}>{item.icon}</span>
@@ -63,19 +62,19 @@ const DevLayout = () => {
         </div>
 
         {/* Bottom user info */}
-        <div className="p-6 border-t" style={{ borderColor: 'rgba(99,102,241,0.12)' }}>
+        <div className="p-6 border-t border-slate-200/80 bg-slate-50/80">
           <div className="flex items-center space-x-3 mb-4">
-            <div className="w-9 h-9 rounded-full flex items-center justify-center font-black text-sm border shrink-0" style={{ backgroundColor: `${DEV_ACCENT}18`, borderColor: `${DEV_ACCENT}40`, color: DEV_ACCENT }}>
+            <div className="w-9 h-9 rounded-full flex items-center justify-center font-black text-sm border shrink-0" style={{ backgroundColor: `${DEV_ACCENT}12`, borderColor: `${DEV_ACCENT}35`, color: DEV_ACCENT }}>
               {superAdmin?.nome?.charAt(0) ?? 'A'}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-bold text-white truncate">{superAdmin?.nome}</p>
-              <p className="text-xs truncate" style={{ color: `${DEV_ACCENT}70` }}>Super Admin</p>
+              <p className="text-sm font-bold text-slate-900 truncate">{superAdmin?.nome}</p>
+              <p className="text-xs truncate" style={{ color: DEV_ACCENT }}>Super Admin</p>
             </div>
           </div>
           <button
             onClick={handleLogout}
-            className="flex items-center space-x-2 text-zinc-600 hover:text-red-400 transition-all text-xs font-bold uppercase tracking-widest group"
+            className="flex items-center space-x-2 text-slate-500 hover:text-red-600 transition-all text-xs font-bold uppercase tracking-widest group"
           >
             <LogOut size={14} className="group-hover:translate-x-0.5 transition-transform" />
             <span>Sair</span>
@@ -89,24 +88,24 @@ const DevLayout = () => {
         style={{ paddingTop: 'max(env(safe-area-inset-top, 20px), 20px)' }}
       >
         {/* Header */}
-        <header className="h-16 mb-4 flex items-center justify-between px-6 md:px-8 rounded-2xl shrink-0 border" style={{ background: 'rgba(10,10,30,0.8)', backdropFilter: 'blur(20px)', borderColor: 'rgba(99,102,241,0.12)' }}>
+        <header className="h-16 mb-4 flex items-center justify-between px-6 md:px-8 rounded-2xl shrink-0 border border-slate-200 bg-white/95 backdrop-blur-xl shadow-xs">
           <div className="flex items-center space-x-4">
-            <h2 className="text-lg font-black text-white uppercase tracking-tight">Cote AI</h2>
-            <span className="text-xs font-black uppercase tracking-widest px-2.5 py-1 rounded-lg border" style={{ color: DEV_ACCENT, borderColor: `${DEV_ACCENT}40`, backgroundColor: `${DEV_ACCENT}12` }}>
+            <h2 className="text-lg font-black text-slate-900 uppercase tracking-tight">Cote AI</h2>
+            <span className="text-xs font-black uppercase tracking-widest px-2.5 py-1 rounded-lg border" style={{ color: DEV_ACCENT, borderColor: `${DEV_ACCENT}35`, backgroundColor: `${DEV_ACCENT}10` }}>
               Developer
             </span>
           </div>
           <div className="flex items-center space-x-4">
             <InstallAppButton accentColor={DEV_ACCENT} />
-            <button className="relative p-2 text-zinc-500 hover:text-white transition-colors">
+            <button className="relative p-2 text-slate-500 hover:text-slate-900 transition-colors">
               <Bell size={20} />
             </button>
-            <div className="flex items-center space-x-3 pl-4 border-l border-white/10">
+            <div className="flex items-center space-x-3 pl-4 border-l border-slate-200">
               <div className="text-right hidden sm:block">
-                <p className="text-sm font-bold text-white">{superAdmin?.nome}</p>
-                <p className="text-xs" style={{ color: `${DEV_ACCENT}70` }}>Super Admin</p>
+                <p className="text-sm font-bold text-slate-900">{superAdmin?.nome}</p>
+                <p className="text-xs" style={{ color: DEV_ACCENT }}>Super Admin</p>
               </div>
-              <div className="w-8 h-8 rounded-full flex items-center justify-center font-black text-sm border shrink-0" style={{ backgroundColor: `${DEV_ACCENT}18`, borderColor: `${DEV_ACCENT}40`, color: DEV_ACCENT }}>
+              <div className="w-8 h-8 rounded-full flex items-center justify-center font-black text-sm border shrink-0" style={{ backgroundColor: `${DEV_ACCENT}12`, borderColor: `${DEV_ACCENT}35`, color: DEV_ACCENT }}>
                 {superAdmin?.nome?.charAt(0) ?? 'A'}
               </div>
             </div>

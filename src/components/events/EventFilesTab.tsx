@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { Upload, Download, FileText, Image as ImageIcon } from 'lucide-react';
 import type { EventoArquivo } from '../../types/events';
 
@@ -30,7 +30,7 @@ export const EventFilesTab: React.FC<Props> = ({
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+        <h4 className="text-xs font-bold uppercase tracking-wider text-slate-600">
           Anexos, Vistorias & Laudos ({arquivos.length})
         </h4>
       </div>
@@ -38,7 +38,7 @@ export const EventFilesTab: React.FC<Props> = ({
       {!readOnly && (
         <form
           onSubmit={handleSubmit}
-          className="p-4 rounded-2xl border border-white/10 bg-white/[0.02] flex flex-col sm:flex-row gap-3"
+          className="p-4 rounded-2xl border border-slate-200 bg-slate-50/80 flex flex-col sm:flex-row gap-3"
         >
           <input
             type="text"
@@ -46,12 +46,12 @@ export const EventFilesTab: React.FC<Props> = ({
             placeholder="Nome do arquivo (ex: foto_lateral.jpg, nf_pecas.pdf)"
             value={novoArquivo.nome}
             onChange={(e) => setNovoArquivo({ ...novoArquivo, nome: e.target.value })}
-            className="flex-1 bg-black/50 border border-white/10 rounded-xl px-3 py-2 text-xs text-white"
+            className="flex-1 bg-slate-100/90 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900"
           />
           <select
             value={novoArquivo.tipo}
             onChange={(e) => setNovoArquivo({ ...novoArquivo, tipo: e.target.value as any })}
-            className="bg-black/50 border border-white/10 rounded-xl px-3 py-2 text-xs text-white"
+            className="bg-slate-100/90 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900"
           >
             <option value="foto">Foto</option>
             <option value="laudo">Laudo</option>
@@ -60,7 +60,7 @@ export const EventFilesTab: React.FC<Props> = ({
           </select>
           <button
             type="submit"
-            className="px-4 py-2 rounded-xl text-xs font-bold text-white flex items-center justify-center space-x-1.5 shadow-md"
+            className="px-4 py-2 rounded-xl text-xs font-bold text-slate-900 flex items-center justify-center space-x-1.5 shadow-md"
             style={{ backgroundColor: accentHex }}
           >
             <Upload size={14} />
@@ -73,23 +73,23 @@ export const EventFilesTab: React.FC<Props> = ({
         {arquivos.map((arq) => (
           <div
             key={arq.id}
-            className="p-4 rounded-2xl border border-white/5 bg-white/[0.015] hover:bg-white/[0.03] transition-all flex flex-col justify-between"
+            className="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100/80 transition-all flex flex-col justify-between"
           >
             <div className="space-y-2">
-              <div className="p-3 rounded-xl bg-white/5 w-fit text-blue-400">
+              <div className="p-3 rounded-xl bg-slate-50 w-fit text-blue-600">
                 {arq.tipo === 'foto' ? <ImageIcon size={20} /> : <FileText size={20} />}
               </div>
-              <p className="text-xs font-bold text-white truncate" title={arq.nome}>
+              <p className="text-xs font-bold text-slate-900 truncate" title={arq.nome}>
                 {arq.nome}
               </p>
-              <p className="text-[10px] text-zinc-400 uppercase tracking-wider">{arq.tipo}</p>
+              <p className="text-[10px] text-slate-600 uppercase tracking-wider">{arq.tipo}</p>
             </div>
-            <div className="flex items-center justify-between pt-3 mt-3 border-t border-white/5 text-[10px] text-zinc-500">
+            <div className="flex items-center justify-between pt-3 mt-3 border-t border-slate-200 text-[10px] text-slate-500">
               <span>{new Date(arq.criado_em).toLocaleDateString('pt-BR')}</span>
               <button
                 type="button"
                 onClick={() => alert(`Simulação de download do arquivo: ${arq.nome}`)}
-                className="text-blue-400 hover:text-blue-300 font-bold flex items-center space-x-1"
+                className="text-blue-600 hover:text-blue-700 font-bold flex items-center space-x-1"
               >
                 <Download size={12} />
                 <span>Baixar</span>

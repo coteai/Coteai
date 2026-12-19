@@ -9,7 +9,7 @@ const SuperAdminGuard = () => {
   if (loading) {
     return (
       <div className="flex h-screen items-center justify-center bg-[var(--color-background)]">
-        <Loader2 className="animate-spin text-blue-400 w-10 h-10" />
+        <Loader2 className="animate-spin text-blue-600 w-10 h-10" />
       </div>
     );
   }

@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Sparkles, Clock, Send, CheckCircle2, XCircle, ChevronRight,
@@ -47,11 +47,11 @@ export const CrmPipeline: React.FC<CrmPipelineProps> = ({
   });
 
   const columns: { id: CommercialStatus; title: string; icon: React.ReactNode }[] = [
-    { id: 'nova', title: 'Novas', icon: <Sparkles size={14} className="text-blue-400" /> },
-    { id: 'negociacao', title: 'Negociação', icon: <Clock size={14} className="text-amber-400" /> },
-    { id: 'proposta_enviada', title: 'Proposta Enviada', icon: <Send size={14} className="text-indigo-400" /> },
-    { id: 'convertida', title: 'Convertidas', icon: <CheckCircle2 size={14} className="text-emerald-400" /> },
-    { id: 'nao_convertida', title: 'Não Convertidas', icon: <XCircle size={14} className="text-rose-400" /> },
+    { id: 'nova', title: 'Novas', icon: <Sparkles size={14} className="text-blue-600" /> },
+    { id: 'negociacao', title: 'Negociação', icon: <Clock size={14} className="text-amber-600" /> },
+    { id: 'proposta_enviada', title: 'Proposta Enviada', icon: <Send size={14} className="text-indigo-600" /> },
+    { id: 'convertida', title: 'Convertidas', icon: <CheckCircle2 size={14} className="text-emerald-600" /> },
+    { id: 'nao_convertida', title: 'Não Convertidas', icon: <XCircle size={14} className="text-rose-600" /> },
   ];
 
   // Agrupamento por status
@@ -92,19 +92,19 @@ export const CrmPipeline: React.FC<CrmPipelineProps> = ({
   return (
     <div className="space-y-4">
       {/* Barra de Busca do Pipeline */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-black/30 p-3 rounded-xl border border-white/5">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
         <div className="relative flex-1 max-w-sm w-full">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" />
+          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Buscar por cliente, placa ou modelo..."
-            className="w-full bg-black/40 border border-white/10 rounded-lg pl-9 pr-3 py-1.5 text-xs text-white placeholder:text-zinc-600 focus:outline-none focus:border-white/20 transition-all font-medium"
+            className="w-full bg-slate-100/90 border border-slate-200 rounded-lg pl-9 pr-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-600 focus:outline-none focus:border-slate-300 transition-all font-medium"
           />
         </div>
-        <div className="text-xs text-zinc-400 font-mono">
-          Total de <strong className="text-white">{filteredQuotes.length}</strong> cotações no funil
+        <div className="text-xs text-slate-600 font-mono">
+          Total de <strong className="text-slate-900">{filteredQuotes.length}</strong> cotações no funil
         </div>
       </div>
 
@@ -118,13 +118,13 @@ export const CrmPipeline: React.FC<CrmPipelineProps> = ({
           return (
             <div
               key={col.id}
-              className="bg-[#0b1224]/80 rounded-2xl border border-white/10 p-3 flex flex-col min-h-[500px] shadow-lg backdrop-blur-sm"
+              className="bg-white rounded-2xl border border-slate-200 p-3 flex flex-col min-h-[500px] shadow-lg backdrop-blur-sm"
             >
               {/* Col Header */}
-              <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/5">
+              <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-200">
                 <div className="flex items-center space-x-2">
-                  <div className="p-1 rounded-md bg-white/5 border border-white/10">{col.icon}</div>
-                  <h4 className="text-xs font-black uppercase tracking-wider text-white">
+                  <div className="p-1 rounded-md bg-slate-50 border border-slate-200">{col.icon}</div>
+                  <h4 className="text-xs font-black uppercase tracking-wider text-slate-900">
                     {col.title}
                   </h4>
                 </div>
@@ -139,16 +139,16 @@ export const CrmPipeline: React.FC<CrmPipelineProps> = ({
 
               {/* Subtotal da Coluna */}
               {colQuotes.length > 0 && (
-                <div className="text-[10px] text-zinc-500 font-mono mb-2 px-1 flex justify-between">
+                <div className="text-[10px] text-slate-500 font-mono mb-2 px-1 flex justify-between">
                   <span>Mensalidade total:</span>
-                  <span className="font-bold text-zinc-300">{formatCurrency(totalValor)}</span>
+                  <span className="font-bold text-slate-700">{formatCurrency(totalValor)}</span>
                 </div>
               )}
 
               {/* Cards List */}
               <div className="space-y-2.5 flex-1 overflow-y-auto styled-scrollbar max-h-[600px] pr-0.5">
                 {colQuotes.length === 0 ? (
-                  <div className="h-32 flex items-center justify-center border border-dashed border-white/5 rounded-xl text-[11px] text-zinc-600 uppercase tracking-widest font-mono">
+                  <div className="h-32 flex items-center justify-center border border-dashed border-slate-200 rounded-xl text-[11px] text-slate-400 uppercase tracking-widest font-mono">
                     Vazio
                   </div>
                 ) : (
@@ -161,7 +161,7 @@ export const CrmPipeline: React.FC<CrmPipelineProps> = ({
                         key={quote.id}
                         layout
                         onClick={() => setSelectedQuote(quote)}
-                        className={`p-3 rounded-xl bg-black/40 border border-white/5 hover:border-white/20 transition-all cursor-pointer relative group flex flex-col justify-between shadow-sm hover:shadow-md ${
+                        className={`p-3 rounded-xl bg-slate-100/90 border border-slate-200 hover:border-slate-300 transition-all cursor-pointer relative group flex flex-col justify-between shadow-sm hover:shadow-md ${
                           timeInfo.isCritical && (col.id === 'nova' || col.id === 'negociacao' || col.id === 'proposta_enviada')
                             ? 'border-l-2 border-l-rose-500'
                             : ''
@@ -169,14 +169,14 @@ export const CrmPipeline: React.FC<CrmPipelineProps> = ({
                       >
                         {/* Top: Cliente + Alerta de tempo */}
                         <div className="flex items-start justify-between gap-1 mb-1.5">
-                          <p className="font-bold text-white text-xs truncate flex-1">
+                          <p className="font-bold text-slate-900 text-xs truncate flex-1">
                             {quote.cliente_nome || 'Cliente não informado'}
                           </p>
                           <span
                             className={`text-[9px] font-mono px-1.5 py-0.5 rounded ${
                               timeInfo.isCritical
-                                ? 'bg-rose-500/20 text-rose-300 font-bold'
-                                : 'bg-white/5 text-zinc-500'
+                                ? 'bg-rose-50 text-rose-700 font-bold'
+                                : 'bg-slate-50 text-slate-500'
                             }`}
                           >
                             {timeInfo.text}
@@ -184,16 +184,16 @@ export const CrmPipeline: React.FC<CrmPipelineProps> = ({
                         </div>
 
                         {/* Veículo & Placa */}
-                        <div className="text-[11px] text-zinc-400 mb-2">
-                          <p className="font-semibold text-zinc-200 truncate">{quote.modelo || 'Veículo'}</p>
+                        <div className="text-[11px] text-slate-600 mb-2">
+                          <p className="font-semibold text-slate-800 truncate">{quote.modelo || 'Veículo'}</p>
                           <div className="flex items-center gap-1.5 mt-0.5">
                             {quote.placa && (
-                              <span className="font-mono text-[10px] bg-white/5 px-1 py-0.2 rounded border border-white/5 text-zinc-300">
+                              <span className="font-mono text-[10px] bg-slate-50 px-1 py-0.2 rounded border border-slate-200 text-slate-700">
                                 {quote.placa}
                               </span>
                             )}
                             {quote.valor_fipe > 0 && (
-                              <span className="text-[10px] text-zinc-500 font-mono">
+                              <span className="text-[10px] text-slate-500 font-mono">
                                 FIPE: {formatCurrency(quote.valor_fipe)}
                               </span>
                             )}
@@ -202,19 +202,19 @@ export const CrmPipeline: React.FC<CrmPipelineProps> = ({
 
                         {/* Consultor (se exibido no Admin) */}
                         {quote.consultants?.nome && (
-                          <div className="text-[10px] text-zinc-500 mb-2 flex items-center gap-1 truncate">
+                          <div className="text-[10px] text-slate-500 mb-2 flex items-center gap-1 truncate">
                             <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
                             <span className="truncate">{quote.consultants.nome}</span>
                           </div>
                         )}
 
                         {/* Bottom: Valor + Ação Rápida */}
-                        <div className="pt-2 border-t border-white/5 flex items-center justify-between gap-1.5">
+                        <div className="pt-2 border-t border-slate-200 flex items-center justify-between gap-1.5">
                           <div>
-                            <span className="text-[10px] text-zinc-500 block leading-none">Proposta</span>
-                            <span className="text-xs font-black text-emerald-400">
+                            <span className="text-[10px] text-slate-500 block leading-none">Proposta</span>
+                            <span className="text-xs font-black text-emerald-600">
                               {formatCurrency(quote.mensalidade)}
-                              <span className="text-[9px] font-normal text-zinc-500">/mês</span>
+                              <span className="text-[9px] font-normal text-slate-500">/mês</span>
                             </span>
                           </div>
 
@@ -225,7 +225,7 @@ export const CrmPipeline: React.FC<CrmPipelineProps> = ({
                                 e.stopPropagation();
                                 setShareQuote(quote);
                               }}
-                              className="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-zinc-400 hover:text-white border border-white/10 transition-all active:scale-95"
+                              className="p-1.5 rounded-lg bg-slate-50 hover:bg-slate-200/70 text-slate-600 hover:text-slate-900 border border-slate-200 transition-all active:scale-95"
                               title="Visualizar e Recompartilhar Proposta"
                             >
                               <Share2 size={12} />
@@ -234,7 +234,7 @@ export const CrmPipeline: React.FC<CrmPipelineProps> = ({
                               <button
                                 type="button"
                                 onClick={(e) => handleQuickAdvance(quote, next, e)}
-                                className="flex items-center space-x-1 px-2 py-1 text-[10px] font-black uppercase tracking-wider rounded-lg bg-white/5 hover:bg-white/15 text-zinc-300 hover:text-white border border-white/10 transition-all active:scale-95"
+                                className="flex items-center space-x-1 px-2 py-1 text-[10px] font-black uppercase tracking-wider rounded-lg bg-slate-50 hover:bg-slate-200/70 text-slate-700 hover:text-slate-900 border border-slate-200 transition-all active:scale-95"
                                 title={`Avançar para ${COMMERCIAL_STATUSES[next].shortLabel}`}
                               >
                                 <span>Avançar</span>
