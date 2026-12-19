@@ -1,8 +1,8 @@
 ﻿import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
-  Sparkles, Clock, Send, CheckCircle2, XCircle, ChevronRight, ChevronLeft,
-  FileText, MessageSquare, Phone, User, Search, Filter, MoreHorizontal
+  Sparkles, Clock, Send, CheckCircle2, XCircle, ChevronRight,
+  Search, Share2
 } from 'lucide-react';
 import type { CommercialStatus } from '../../utils/crmStatus';
 import {
@@ -12,6 +12,7 @@ import {
   updateQuoteCommercialStatus,
 } from '../../utils/crmStatus';
 import { QuoteObservationsModal } from './QuoteObservationsModal';
+import { ProposalShareModal } from '../quotes/ProposalShareModal';
 import { supabase } from '@/lib/supabase';
 
 const formatCurrency = (val: number) =>
@@ -31,6 +32,7 @@ export const CrmPipeline: React.FC<CrmPipelineProps> = ({
   isReadOnly = false,
 }) => {
   const [selectedQuote, setSelectedQuote] = useState<any | null>(null);
+  const [shareQuote, setShareQuote] = useState<any | null>(null);
   const [search, setSearch] = useState('');
 
   // Filtragem por busca
@@ -207,7 +209,7 @@ export const CrmPipeline: React.FC<CrmPipelineProps> = ({
                         )}
 
                         {/* Bottom: Valor + Ação Rápida */}
-                        <div className="pt-2 border-t border-white/5 flex items-center justify-between">
+                        <div className="pt-2 border-t border-white/5 flex items-center justify-between gap-1.5">
                           <div>
                             <span className="text-[10px] text-zinc-500 block leading-none">Proposta</span>
                             <span className="text-xs font-black text-emerald-400">
@@ -216,17 +218,30 @@ export const CrmPipeline: React.FC<CrmPipelineProps> = ({
                             </span>
                           </div>
 
-                          {!isReadOnly && next && (
+                          <div className="flex items-center gap-1">
                             <button
                               type="button"
-                              onClick={(e) => handleQuickAdvance(quote, next, e)}
-                              className="flex items-center space-x-1 px-2 py-1 text-[10px] font-black uppercase tracking-wider rounded-lg bg-white/5 hover:bg-white/15 text-zinc-300 hover:text-white border border-white/10 transition-all active:scale-95"
-                              title={`Avançar para ${COMMERCIAL_STATUSES[next].shortLabel}`}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setShareQuote(quote);
+                              }}
+                              className="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-zinc-400 hover:text-white border border-white/10 transition-all active:scale-95"
+                              title="Visualizar e Recompartilhar Proposta"
                             >
-                              <span>Avançar</span>
-                              <ChevronRight size={12} />
+                              <Share2 size={12} />
                             </button>
-                          )}
+                            {!isReadOnly && next && (
+                              <button
+                                type="button"
+                                onClick={(e) => handleQuickAdvance(quote, next, e)}
+                                className="flex items-center space-x-1 px-2 py-1 text-[10px] font-black uppercase tracking-wider rounded-lg bg-white/5 hover:bg-white/15 text-zinc-300 hover:text-white border border-white/10 transition-all active:scale-95"
+                                title={`Avançar para ${COMMERCIAL_STATUSES[next].shortLabel}`}
+                              >
+                                <span>Avançar</span>
+                                <ChevronRight size={12} />
+                              </button>
+                            )}
+                          </div>
                         </div>
                       </motion.div>
                     );
@@ -247,6 +262,21 @@ export const CrmPipeline: React.FC<CrmPipelineProps> = ({
           onUpdated={(updated) => {
             onQuoteUpdated(updated);
             setSelectedQuote(null);
+          }}
+          accentHex={accentHex}
+        />
+      )}
+
+      {/* Modal de Visualização e Recompartilhamento da Proposta */}
+      {shareQuote && (
+        <ProposalShareModal
+          quote={shareQuote}
+          isOpen={!!shareQuote}
+          onClose={() => setShareQuote(null)}
+          onQuoteUpdated={onQuoteUpdated}
+          onOpenCrmEdit={(q) => {
+            setShareQuote(null);
+            setSelectedQuote(q);
           }}
           accentHex={accentHex}
         />

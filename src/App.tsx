@@ -1,4 +1,4 @@
-﻿import React from 'react';
+﻿import React, { Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import AdminLayout from './components/layout/AdminLayout';
 import Dashboard from './pages/Dashboard/Dashboard';
@@ -12,6 +12,8 @@ import EventsManager from './pages/Events/EventsManager';
 import IndicatorsDashboard from './pages/Indicators/IndicatorsDashboard';
 import FinanceManager from './pages/Finance/FinanceManager';
 import { isDemoMode } from './lib/demoMode';
+
+const CommercialRanking = React.lazy(() => import('./pages/Ranking/CommercialRanking'));
 
 import { AssociationProvider } from './contexts/AssociationContext';
 import { ConsultorAuthProvider } from './contexts/ConsultorAuthContext';
@@ -63,6 +65,14 @@ function App() {
                     <Route path="financeiro" element={isDemoMode() ? <FinanceManager /> : <Navigate to="/" replace />} />
                     <Route path="quote/new" element={<QuoteGenerator />} />
                     <Route path="sales" element={<QuotesManager />} />
+                    <Route
+                      path="ranking"
+                      element={
+                        <Suspense fallback={<div className="p-8 text-center text-xs text-zinc-400">Carregando Ranking Comercial...</div>}>
+                          <CommercialRanking />
+                        </Suspense>
+                      }
+                    />
                     <Route path="consultants" element={<ConsultantsManager />} />
                     <Route path="config" element={<SettingsConfig />} />
                     <Route path="plans" element={<PlansList />} />

@@ -1,5 +1,5 @@
-﻿import React, { useState } from 'react';
-import { X, Save, FileText, CheckCircle2, Clock, Send, XCircle, Sparkles, Phone, User, Calendar } from 'lucide-react';
+﻿import React, { useEffect, useState } from 'react';
+import { X, Save, FileText, CheckCircle2, Clock, Send, XCircle, Sparkles, Phone, User, Calendar, Share2 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import type { CommercialStatus } from '../../utils/crmStatus';
 import {
@@ -7,6 +7,7 @@ import {
   normalizeCommercialStatus,
   updateQuoteCommercialStatus,
 } from '../../utils/crmStatus';
+import { ProposalShareModal } from '../quotes/ProposalShareModal';
 
 interface QuoteObservationsModalProps {
   quote: any;
@@ -23,15 +24,39 @@ export const QuoteObservationsModal: React.FC<QuoteObservationsModalProps> = ({
   onUpdated,
   accentHex = '#10b981',
 }) => {
-  if (!isOpen || !quote) return null;
-
-  const currentStatus = normalizeCommercialStatus(quote.status);
+  const [showProposalModal, setShowProposalModal] = useState(false);
+  const currentStatus = normalizeCommercialStatus(quote?.status);
   const [status, setStatus] = useState<CommercialStatus>(currentStatus);
-  const [observacoes, setObservacoes] = useState<string>(quote.observacoes || '');
-  const [clienteNome, setClienteNome] = useState<string>(quote.cliente_nome || '');
-  const [clienteWhatsapp, setClienteWhatsapp] = useState<string>(quote.cliente_whatsapp || '');
+  const [observacoes, setObservacoes] = useState<string>(quote?.observacoes || '');
+  const [clienteNome, setClienteNome] = useState<string>(quote?.cliente_nome || '');
+  const [clienteWhatsapp, setClienteWhatsapp] = useState<string>(quote?.cliente_whatsapp || '');
   const [saving, setSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+
+  useEffect(() => {
+    if (quote) {
+      setStatus(normalizeCommercialStatus(quote.status));
+      setObservacoes(quote.observacoes || '');
+      setClienteNome(quote.cliente_nome || '');
+      setClienteWhatsapp(quote.cliente_whatsapp || '');
+      setErrorMsg('');
+    }
+  }, [quote?.id, quote?.status]);
+
+  if (!isOpen || !quote) return null;
+
+  if (showProposalModal) {
+    return (
+      <ProposalShareModal
+        quote={quote}
+        isOpen={true}
+        onClose={() => setShowProposalModal(false)}
+        onQuoteUpdated={onUpdated}
+        onOpenCrmEdit={() => setShowProposalModal(false)}
+        accentHex={accentHex}
+      />
+    );
+  }
 
   const handleSave = async () => {
     setSaving(true);
@@ -102,20 +127,35 @@ export const QuoteObservationsModal: React.FC<QuoteObservationsModalProps> = ({
             </div>
           )}
 
-          {/* Dados do Veículo */}
-          <div className="bg-black/30 border border-white/5 rounded-xl p-3 text-xs flex justify-between items-center">
-            <div>
-              <p className="text-zinc-500 text-[10px] uppercase font-bold tracking-wider">Veículo</p>
-              <p className="text-white font-semibold">{quote.modelo || 'Modelo não informado'}</p>
-              <p className="text-zinc-400 font-mono mt-0.5">{quote.placa || 'Sem placa'}</p>
+          {/* Dados do Veículo + Botão Recompartilhar Proposta */}
+          <div className="bg-black/30 border border-white/5 rounded-xl p-3.5 space-y-3">
+            <div className="text-xs flex justify-between items-center">
+              <div>
+                <p className="text-zinc-500 text-[10px] uppercase font-bold tracking-wider">Veículo</p>
+                <p className="text-white font-semibold">{quote.modelo || 'Modelo não informado'}</p>
+                <p className="text-zinc-400 font-mono mt-0.5">{quote.placa || 'Sem placa'}</p>
+              </div>
+              <div className="text-right">
+                <p className="text-zinc-500 text-[10px] uppercase font-bold tracking-wider">Mensalidade</p>
+                <p className="text-emerald-400 font-bold text-sm">
+                  {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(quote.mensalidade || 0)}
+                </p>
+                <p className="text-zinc-500 text-[10px]">{quote.plano_selecionado || 'Plano Cotado'}</p>
+              </div>
             </div>
-            <div className="text-right">
-              <p className="text-zinc-500 text-[10px] uppercase font-bold tracking-wider">Mensalidade</p>
-              <p className="text-emerald-400 font-bold text-sm">
-                {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(quote.mensalidade || 0)}
-              </p>
-              <p className="text-zinc-500 text-[10px]">{quote.plano_selecionado || 'Plano Cotado'}</p>
-            </div>
+            <button
+              type="button"
+              onClick={() => setShowProposalModal(true)}
+              className="w-full py-2.5 px-3 rounded-xl border text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 transition-all hover:brightness-110 active:scale-[0.99]"
+              style={{
+                backgroundColor: `${accentHex}15`,
+                borderColor: `${accentHex}40`,
+                color: accentHex,
+              }}
+            >
+              <Share2 size={14} />
+              <span>Visualizar &amp; Recompartilhar Proposta (WhatsApp / PDF)</span>
+            </button>
           </div>
 
           {/* Alteração do Status Comercial */}

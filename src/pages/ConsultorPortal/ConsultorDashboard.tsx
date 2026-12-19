@@ -1,9 +1,13 @@
-﻿import React, { useEffect, useState, useCallback } from 'react';
+﻿import React, { useEffect, useState, useCallback, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import {
   TrendingUp, FileText, CheckCircle2, DollarSign, Clock, Zap, RefreshCw,
-  Loader2, Send, XCircle, Sparkles, AlertTriangle, ArrowUpRight, ChevronRight
+  Loader2, Send, XCircle, Sparkles, AlertTriangle, ArrowUpRight, ChevronRight,
+  Calendar, Share2, BarChart3
 } from 'lucide-react';
+import {
+  AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer
+} from 'recharts';
 import { supabase } from '@/lib/supabase';
 import { fetchAllRows } from '@/lib/supabasePagination';
 import { useConsultorAuth } from '../../contexts/ConsultorAuthContext';
@@ -20,6 +24,14 @@ import { DailyClosingSection } from '../../components/crm/DailyClosingSection';
 import { PendingQuotesSection } from '../../components/crm/PendingQuotesSection';
 import { CrmPipeline } from '../../components/crm/CrmPipeline';
 import { QuoteObservationsModal } from '../../components/crm/QuoteObservationsModal';
+import { ProposalShareModal } from '../../components/quotes/ProposalShareModal';
+import {
+  PERIOD_OPTIONS,
+  getDateRangeForPreset,
+  filterByDateRange,
+  toLocalDateInputValue,
+  type PeriodPreset,
+} from '../../utils/datePeriods';
 // CoteAiAssistantModal hosted in ConsultorLayout
 
 const formatCurrency = (val: number) =>
@@ -82,8 +94,15 @@ const ConsultorDashboard = () => {
   const [quotes, setQuotes] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedQuote, setSelectedQuote] = useState<any | null>(null);
-  
-  
+  const [shareQuote, setShareQuote] = useState<any | null>(null);
+  const [periodPreset, setPeriodPreset] = useState<PeriodPreset>('tudo');
+  const [customStart, setCustomStart] = useState<string>(() => {
+    const d = new Date();
+    d.setDate(d.getDate() - 30);
+    return toLocalDateInputValue(d);
+  });
+  const [customEnd, setCustomEnd] = useState<string>(() => toLocalDateInputValue(new Date()));
+
   const [activeTab, setActiveTab] = useState<'pipeline' | 'fechamento' | 'pendentes'>('pipeline');
 
   const theme = getThemeConfig(consultor?.tema_cor || 'emerald');
@@ -127,8 +146,42 @@ const ConsultorDashboard = () => {
     );
   };
 
-  // Métricas comerciais reais calculadas diretamente sobre as cotações do consultor
-  const metrics: CrmMetrics = calculateCrmMetrics(quotes);
+  // Filtragem por período + Métricas comerciais reais calculadas diretamente sobre as cotações do consultor
+  const dateRange = useMemo(
+    () => getDateRangeForPreset(periodPreset, customStart, customEnd),
+    [periodPreset, customStart, customEnd]
+  );
+
+  const periodQuotes = useMemo(
+    () => filterByDateRange(quotes, dateRange),
+    [quotes, dateRange]
+  );
+
+  const metrics: CrmMetrics = useMemo(
+    () => calculateCrmMetrics(periodQuotes),
+    [periodQuotes]
+  );
+
+  const chartData = useMemo(() => {
+    const map: Record<string, { label: string; sortKey: string; cotacoes: number; vendas: number }> = {};
+    periodQuotes.forEach((q) => {
+      if (!q.created_at) return;
+      const d = new Date(q.created_at);
+      if (Number.isNaN(d.getTime())) return;
+      const sortKey = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      const label = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
+      if (!map[sortKey]) {
+        map[sortKey] = { label, sortKey, cotacoes: 0, vendas: 0 };
+      }
+      map[sortKey].cotacoes += 1;
+      if (normalizeCommercialStatus(q.status) === 'convertida') {
+        map[sortKey].vendas += 1;
+      }
+    });
+    return Object.values(map)
+      .sort((a, b) => a.sortKey.localeCompare(b.sortKey))
+      .slice(-14);
+  }, [periodQuotes]);
 
   const getStatusBadge = (status: string) => {
     const s = normalizeCommercialStatus(status);
@@ -175,7 +228,22 @@ const ConsultorDashboard = () => {
           </p>
         </div>
 
-        <div className="flex items-center space-x-2.5 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 bg-[#0d1527]/80 border border-white/10 rounded-xl px-2.5 py-2 text-xs text-zinc-200">
+            <Calendar size={13} className="text-zinc-400 shrink-0" />
+            <select
+              value={periodPreset}
+              onChange={(e) => setPeriodPreset(e.target.value as PeriodPreset)}
+              className="bg-transparent text-xs font-bold text-white outline-none cursor-pointer pr-1"
+            >
+              {PERIOD_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value} className="bg-[#0b1224] text-white">
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
           <button
             onClick={fetchQuotes}
             disabled={loading}
@@ -195,6 +263,26 @@ const ConsultorDashboard = () => {
           </button>
         </div>
       </div>
+
+      {periodPreset === 'personalizado' && (
+        <div className="flex flex-wrap items-center gap-2.5 p-3 rounded-xl bg-white/[0.03] border border-white/10 text-xs">
+          <span className="text-zinc-400 font-bold uppercase text-[10px]">Período Personalizado:</span>
+          <input
+            type="date"
+            value={customStart}
+            onChange={(e) => setCustomStart(e.target.value)}
+            className="bg-black/40 border border-white/10 rounded-lg px-2.5 py-1.5 text-white outline-none"
+          />
+          <span className="text-zinc-500">até</span>
+          <input
+            type="date"
+            value={customEnd}
+            onChange={(e) => setCustomEnd(e.target.value)}
+            className="bg-black/40 border border-white/10 rounded-lg px-2.5 py-1.5 text-white outline-none"
+          />
+          <span className="text-[11px] text-zinc-400 ml-auto font-mono">{dateRange.label}</span>
+        </div>
+      )}
 
             
 
@@ -339,10 +427,84 @@ const ConsultorDashboard = () => {
               )}
 
               <CrmPipeline
-                quotes={quotes}
+                quotes={periodQuotes}
                 onQuoteUpdated={handleQuoteUpdated}
                 accentHex={accentHex}
               />
+            </div>
+          )}
+
+          {/* Gráfico de Produção do Consultor */}
+          {chartData.length > 0 && (
+            <div className="glass-card p-4 sm:p-6 rounded-2xl border border-white/5 bg-[#0b1224]/60">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-white/5">
+                <div className="flex items-center gap-2">
+                  <BarChart3 size={16} style={{ color: accentHex }} />
+                  <div>
+                    <h3 className="text-sm font-black text-white uppercase tracking-wider">
+                      Sua Produção no Período
+                    </h3>
+                    <p className="text-xs text-zinc-500">{dateRange.label} • Cotações emitidas vs vendas</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 text-[11px]">
+                  <span className="flex items-center gap-1.5 text-zinc-300 font-bold">
+                    <span className="w-2.5 h-2.5 rounded-full bg-blue-500" />
+                    Cotações ({metrics.total})
+                  </span>
+                  <span className="flex items-center gap-1.5 text-emerald-400 font-bold">
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+                    Vendas ({metrics.convertidas})
+                  </span>
+                </div>
+              </div>
+
+              <div className="h-[190px] w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={chartData} margin={{ top: 5, right: 10, left: -24, bottom: 0 }}>
+                    <defs>
+                      <linearGradient id="consultorGradQuotes" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.35} />
+                        <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
+                      </linearGradient>
+                      <linearGradient id="consultorGradSales" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#10b981" stopOpacity={0.35} />
+                        <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
+                    <XAxis dataKey="label" stroke="#64748b" fontSize={10} tickLine={false} axisLine={false} />
+                    <YAxis stroke="#64748b" fontSize={10} tickLine={false} axisLine={false} allowDecimals={false} />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: '#0f172a',
+                        borderColor: '#1e293b',
+                        borderRadius: '10px',
+                        fontSize: '12px',
+                        color: '#fff',
+                      }}
+                    />
+                    <Area
+                      type="monotone"
+                      dataKey="cotacoes"
+                      name="Cotações"
+                      stroke="#3b82f6"
+                      strokeWidth={2}
+                      fillOpacity={1}
+                      fill="url(#consultorGradQuotes)"
+                    />
+                    <Area
+                      type="monotone"
+                      dataKey="vendas"
+                      name="Vendas"
+                      stroke="#10b981"
+                      strokeWidth={2}
+                      fillOpacity={1}
+                      fill="url(#consultorGradSales)"
+                    />
+                  </AreaChart>
+                </ResponsiveContainer>
+              </div>
             </div>
           )}
 
@@ -383,19 +545,19 @@ const ConsultorDashboard = () => {
             </div>
 
             <div className="space-y-2">
-              {quotes.slice(0, 5).length === 0 ? (
+              {periodQuotes.slice(0, 6).length === 0 ? (
                 <div className="text-center py-8 text-xs text-zinc-500">
-                  Nenhuma cotação gerada ainda.{' '}
+                  Nenhuma cotação encontrada no período selecionado.{' '}
                   <button
                     onClick={() => navigate('/consultor/cotacao')}
                     className="underline font-bold"
                     style={{ color: accentHex }}
                   >
-                    Gerar a primeira
+                    Gerar nova cotação
                   </button>
                 </div>
               ) : (
-                quotes.slice(0, 5).map((q) => (
+                periodQuotes.slice(0, 6).map((q) => (
                   <div
                     key={q.id}
                     onClick={() => setSelectedQuote(q)}
@@ -420,11 +582,22 @@ const ConsultorDashboard = () => {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-3 shrink-0">
+                    <div className="flex items-center gap-2 shrink-0">
                       <span className="text-[10px] text-zinc-500 font-mono hidden sm:inline">
                         {new Date(q.created_at).toLocaleDateString('pt-BR')}
                       </span>
                       {getStatusBadge(q.status)}
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setShareQuote(q);
+                        }}
+                        title="Recompartilhar Proposta (WhatsApp / PDF)"
+                        className="p-1.5 rounded-lg bg-white/5 hover:bg-emerald-500/20 text-zinc-400 hover:text-emerald-400 border border-white/10 transition-colors"
+                      >
+                        <Share2 size={13} />
+                      </button>
                     </div>
                   </div>
                 ))
@@ -432,6 +605,22 @@ const ConsultorDashboard = () => {
             </div>
           </div>
         </>
+      )}
+
+      {/* Modal de Recompartilhamento de Proposta Salva */}
+      {shareQuote && (
+        <ProposalShareModal
+          quote={shareQuote}
+          isOpen={!!shareQuote}
+          onClose={() => setShareQuote(null)}
+          onQuoteUpdated={handleQuoteUpdated}
+          onOpenCrmEdit={() => {
+            const q = shareQuote;
+            setShareQuote(null);
+            setSelectedQuote(q);
+          }}
+          accentHex={accentHex}
+        />
       )}
 
             {/* CoteAiAssistantModal is hosted globally in ConsultorLayout */}

@@ -1,8 +1,8 @@
-﻿import React, { useEffect, useState, useCallback } from 'react';
+﻿import React, { useEffect, useState, useCallback, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import {
-  FileText, CheckCircle2, Clock, Zap, RefreshCw, Search, Loader2,
-  Sparkles, Send, XCircle, LayoutGrid, ListFilter, ChevronRight
+  FileText, Zap, RefreshCw, Search, Loader2,
+  LayoutGrid, ListFilter, ChevronRight, Calendar, Share2
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { fetchAllRows } from '@/lib/supabasePagination';
@@ -10,14 +10,21 @@ import { useConsultorAuth } from '../../contexts/ConsultorAuthContext';
 import { useAssociation } from '../../contexts/AssociationContext';
 import { getThemeConfig } from '../../utils/themePresets';
 import { useNavigate } from 'react-router-dom';
-import type { CommercialStatus } from '../../utils/crmStatus';
 import {
   COMMERCIAL_STATUSES,
   normalizeCommercialStatus,
-  getTimeSinceLastUpdate,
+  calculateCrmMetrics,
 } from '../../utils/crmStatus';
+import {
+  PERIOD_OPTIONS,
+  getDateRangeForPreset,
+  filterByDateRange,
+  toLocalDateInputValue,
+  type PeriodPreset,
+} from '../../utils/datePeriods';
 import { CrmPipeline } from '../../components/crm/CrmPipeline';
 import { QuoteObservationsModal } from '../../components/crm/QuoteObservationsModal';
+import { ProposalShareModal } from '../../components/quotes/ProposalShareModal';
 
 const formatCurrency = (val: number) =>
   new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(val || 0);
@@ -31,8 +38,16 @@ const ConsultorVendas = () => {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [filterStatus, setFilterStatus] = useState<string>('all');
+  const [periodPreset, setPeriodPreset] = useState<PeriodPreset>('tudo');
+  const [customStart, setCustomStart] = useState<string>(() => {
+    const d = new Date();
+    d.setDate(1);
+    return toLocalDateInputValue(d);
+  });
+  const [customEnd, setCustomEnd] = useState<string>(() => toLocalDateInputValue(new Date()));
   const [viewMode, setViewMode] = useState<'table' | 'pipeline'>('table');
   const [selectedQuote, setSelectedQuote] = useState<any | null>(null);
+  const [shareQuote, setShareQuote] = useState<any | null>(null);
   const [visibleCount, setVisibleCount] = useState<number>(25);
 
   const theme = getThemeConfig(consultor?.tema_cor || 'emerald');
@@ -90,7 +105,7 @@ const ConsultorVendas = () => {
   // Resetar paginação ao filtrar ou buscar
   useEffect(() => {
     setVisibleCount(25);
-  }, [search, filterStatus]);
+  }, [search, filterStatus, periodPreset, customStart, customEnd]);
 
   const handleQuoteUpdated = (updatedQuote: any) => {
     setQuotes((prev) =>
@@ -98,7 +113,22 @@ const ConsultorVendas = () => {
     );
   };
 
-  const filtered = quotes.filter((q) => {
+  const dateRange = useMemo(
+    () => getDateRangeForPreset(periodPreset, customStart, customEnd),
+    [periodPreset, customStart, customEnd]
+  );
+
+  const periodQuotes = useMemo(
+    () => filterByDateRange(quotes, dateRange),
+    [quotes, dateRange]
+  );
+
+  const periodMetrics = useMemo(
+    () => calculateCrmMetrics(periodQuotes),
+    [periodQuotes]
+  );
+
+  const filtered = periodQuotes.filter((q) => {
     const s = normalizeCommercialStatus(q.status);
     const matchesStatus = filterStatus === 'all' || s === filterStatus;
     const term = search.toLowerCase();
@@ -126,12 +156,12 @@ const ConsultorVendas = () => {
   };
 
   const tabs: { label: string; value: string; count?: number }[] = [
-    { label: 'Todas', value: 'all', count: quotes.length },
-    { label: 'Novas', value: 'nova', count: quotes.filter((q) => normalizeCommercialStatus(q.status) === 'nova').length },
-    { label: 'Negociação', value: 'negociacao', count: quotes.filter((q) => normalizeCommercialStatus(q.status) === 'negociacao').length },
-    { label: 'Propostas Env.', value: 'proposta_enviada', count: quotes.filter((q) => normalizeCommercialStatus(q.status) === 'proposta_enviada').length },
-    { label: 'Convertidas', value: 'convertida', count: quotes.filter((q) => normalizeCommercialStatus(q.status) === 'convertida').length },
-    { label: 'Não Convertidas', value: 'nao_convertida', count: quotes.filter((q) => normalizeCommercialStatus(q.status) === 'nao_convertida').length },
+    { label: 'Todas', value: 'all', count: periodQuotes.length },
+    { label: 'Novas', value: 'nova', count: periodQuotes.filter((q) => normalizeCommercialStatus(q.status) === 'nova').length },
+    { label: 'Negociação', value: 'negociacao', count: periodQuotes.filter((q) => normalizeCommercialStatus(q.status) === 'negociacao').length },
+    { label: 'Propostas Env.', value: 'proposta_enviada', count: periodQuotes.filter((q) => normalizeCommercialStatus(q.status) === 'proposta_enviada').length },
+    { label: 'Convertidas', value: 'convertida', count: periodQuotes.filter((q) => normalizeCommercialStatus(q.status) === 'convertida').length },
+    { label: 'Não Convertidas', value: 'nao_convertida', count: periodQuotes.filter((q) => normalizeCommercialStatus(q.status) === 'nao_convertida').length },
   ];
 
   return (
@@ -200,10 +230,72 @@ const ConsultorVendas = () => {
         </div>
       </div>
 
+      {/* Resumo Rápido do Período */}
+      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+        <div className="glass-card p-3 rounded-xl border border-white/5 bg-[#0d1527]/70">
+          <p className="text-[10px] font-black uppercase tracking-widest text-zinc-400">Cotações</p>
+          <p className="text-xl font-black text-white mt-0.5">{periodMetrics.total}</p>
+          <p className="text-[10px] text-zinc-500 font-mono truncate">{dateRange.label}</p>
+        </div>
+        <div className="glass-card p-3 rounded-xl border border-white/5 bg-[#0d1527]/70">
+          <p className="text-[10px] font-black uppercase tracking-widest text-amber-400">Em Aberto</p>
+          <p className="text-xl font-black text-white mt-0.5">{periodMetrics.pendentes_total}</p>
+          <p className="text-[10px] text-zinc-500 font-mono">Novas / Negoc. / Prop.</p>
+        </div>
+        <div className="glass-card p-3 rounded-xl border border-white/5 bg-[#0d1527]/70">
+          <p className="text-[10px] font-black uppercase tracking-widest text-emerald-400">Convertidas</p>
+          <p className="text-xl font-black text-white mt-0.5">{periodMetrics.convertidas}</p>
+          <p className="text-[10px] text-emerald-400 font-bold">{formatCurrency(periodMetrics.valor_total_convertidas)}/mês</p>
+        </div>
+        <div className="glass-card p-3 rounded-xl border border-white/5 bg-[#0d1527]/70">
+          <p className="text-[10px] font-black uppercase tracking-widest text-blue-400">Conversão</p>
+          <p className="text-xl font-black text-white mt-0.5">{periodMetrics.taxa_conversao}%</p>
+          <p className="text-[10px] text-zinc-500 font-mono">Ticket: {formatCurrency(periodMetrics.valor_medio_propostas)}</p>
+        </div>
+        <div className="glass-card p-3 rounded-xl border border-white/5 bg-[#0d1527]/70 col-span-2 sm:col-span-1">
+          <p className="text-[10px] font-black uppercase tracking-widest text-zinc-400">Período</p>
+          <div className="flex items-center gap-1.5 mt-1">
+            <Calendar size={13} className="text-zinc-400 shrink-0" />
+            <select
+              value={periodPreset}
+              onChange={(e) => setPeriodPreset(e.target.value as PeriodPreset)}
+              className="w-full bg-black/50 border border-white/10 rounded-lg px-2 py-1 text-xs text-white focus:outline-none cursor-pointer"
+            >
+              {PERIOD_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value} className="bg-[#0b1329]">
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+      </div>
+
+      {periodPreset === 'personalizado' && (
+        <div className="glass-card p-3 rounded-xl border border-white/10 bg-[#0d1527]/70 flex flex-wrap items-center gap-3 text-xs">
+          <span className="text-zinc-400 font-bold uppercase tracking-wider text-[11px]">Intervalo:</span>
+          <div className="flex items-center gap-2">
+            <input
+              type="date"
+              value={customStart}
+              onChange={(e) => setCustomStart(e.target.value)}
+              className="bg-black/40 border border-white/10 rounded-lg px-2.5 py-1.5 text-white text-xs"
+            />
+            <span className="text-zinc-500">até</span>
+            <input
+              type="date"
+              value={customEnd}
+              onChange={(e) => setCustomEnd(e.target.value)}
+              className="bg-black/40 border border-white/10 rounded-lg px-2.5 py-1.5 text-white text-xs"
+            />
+          </div>
+        </div>
+      )}
+
       {/* Visualização Pipeline vs Lista */}
       {viewMode === 'pipeline' ? (
         <CrmPipeline
-          quotes={quotes}
+          quotes={periodQuotes}
           onQuoteUpdated={handleQuoteUpdated}
           accentHex={accentHex}
         />
@@ -307,25 +399,43 @@ const ConsultorVendas = () => {
                       </span>
                     </div>
 
-                    {/* Rodapé: Valor + Data/Hora */}
-                    <div className="pt-2 border-t border-white/5 flex items-center justify-between text-xs">
+                    {/* Rodapé: Valor + Data/Hora + Recompartilhar */}
+                    <div className="pt-2 border-t border-white/5 flex items-center justify-between gap-2 text-xs">
                       <div>
                         <span className="font-black text-emerald-400 text-sm">
                           {formatCurrency(quote.mensalidade)}
                           <span className="text-[10px] text-zinc-500 font-normal">/mês</span>
                         </span>
-                        <span className="text-[10px] text-zinc-400 block truncate max-w-[150px]">
+                        <span className="text-[10px] text-zinc-400 block truncate max-w-[140px]">
                           {quote.plano_selecionado || 'Cotação'}
                         </span>
                       </div>
 
-                      <div className="text-right">
-                        <span className="text-[10px] text-zinc-400 font-mono block">
-                          {new Date(quote.created_at).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}, {new Date(quote.created_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
-                        </span>
-                        <span className="text-[10px] font-bold mt-0.5 inline-block" style={{ color: accentHex }}>
-                          Ver detalhes →
-                        </span>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setShareQuote(quote);
+                          }}
+                          className="px-2.5 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider border flex items-center gap-1 transition-all active:scale-95"
+                          style={{
+                            backgroundColor: `${accentHex}15`,
+                            borderColor: `${accentHex}40`,
+                            color: accentHex,
+                          }}
+                        >
+                          <Share2 size={12} />
+                          <span>Proposta</span>
+                        </button>
+                        <div className="text-right">
+                          <span className="text-[10px] text-zinc-400 font-mono block">
+                            {new Date(quote.created_at).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}
+                          </span>
+                          <span className="text-[10px] font-bold text-zinc-400 block">
+                            CRM →
+                          </span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -403,7 +513,26 @@ const ConsultorVendas = () => {
                         </td>
 
                         <td className="p-3.5 text-right">
-                          {getStatusBadge(quote.status)}
+                          <div className="flex items-center justify-end gap-2">
+                            {getStatusBadge(quote.status)}
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setShareQuote(quote);
+                              }}
+                              className="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider border flex items-center gap-1 transition-all hover:brightness-110 active:scale-95"
+                              style={{
+                                backgroundColor: `${accentHex}15`,
+                                borderColor: `${accentHex}40`,
+                                color: accentHex,
+                              }}
+                              title="Visualizar e Recompartilhar Proposta Salva"
+                            >
+                              <Share2 size={12} />
+                              <span>Compartilhar</span>
+                            </button>
+                          </div>
                         </td>
                       </motion.tr>
                     ))}
@@ -441,6 +570,21 @@ const ConsultorVendas = () => {
           onUpdated={(updated) => {
             handleQuoteUpdated(updated);
             setSelectedQuote(null);
+          }}
+          accentHex={accentHex}
+        />
+      )}
+
+      {/* Modal de Visualização e Recompartilhamento da Proposta */}
+      {shareQuote && (
+        <ProposalShareModal
+          quote={shareQuote}
+          isOpen={!!shareQuote}
+          onClose={() => setShareQuote(null)}
+          onQuoteUpdated={handleQuoteUpdated}
+          onOpenCrmEdit={(q) => {
+            setShareQuote(null);
+            setSelectedQuote(q);
           }}
           accentHex={accentHex}
         />

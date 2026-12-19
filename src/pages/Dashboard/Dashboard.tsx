@@ -1,10 +1,13 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import {
+  AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
+  ResponsiveContainer, Legend
+} from 'recharts';
 import {
   TrendingUp, Users, FileText, CheckCircle2, Car, Bike, Truck, Loader2,
   DollarSign, Sparkles, ShieldAlert, ArrowRight, LayoutGrid, Clock, Send,
-  XCircle, Award, BarChart3, ChevronRight, Zap, Target
+  XCircle, Award, BarChart3, ChevronRight, Zap, Target, Calendar, Trophy
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
@@ -12,6 +15,13 @@ import { fetchAllRows } from '@/lib/supabasePagination';
 import { normalizeCommercialStatus, COMMERCIAL_STATUSES } from '../../utils/crmStatus';
 import { useAssociation } from '../../contexts/AssociationContext';
 import { getThemeConfig } from '../../utils/themePresets';
+import {
+  PERIOD_OPTIONS,
+  getDateRangeForPreset,
+  filterByDateRange,
+  toLocalDateInputValue,
+  type PeriodPreset,
+} from '../../utils/datePeriods';
 
 const formatCurrency = (val: number) =>
   new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(val || 0);
@@ -106,32 +116,17 @@ const Dashboard = () => {
   const { associationData } = useAssociation();
   const [loading, setLoading] = useState(true);
 
-  const [kpis, setKpis] = useState({
-    total: 0,
-    converted: 0,
-    convertedRevenue: 0,
-    conversionRate: '0.0',
-    inPipeline: 0,
-    novas: 0,
-    pipelineRevenue: 0,
+  const [allQuotes, setAllQuotes] = useState<any[]>([]);
+  const [consultantsList, setConsultantsList] = useState<any[]>([]);
+  const [periodPreset, setPeriodPreset] = useState<PeriodPreset>('tudo');
+  const [customStart, setCustomStart] = useState<string>(() => {
+    const d = new Date();
+    d.setDate(d.getDate() - 30);
+    return toLocalDateInputValue(d);
   });
-
-  const [crmFunnel, setCrmFunnel] = useState<{
-    novas: number;
-    negociacao: number;
-    proposta_enviada: number;
-    convertidas: number;
-    nao_convertidas: number;
-  }>({ novas: 0, negociacao: 0, proposta_enviada: 0, convertidas: 0, nao_convertidas: 0 });
+  const [customEnd, setCustomEnd] = useState<string>(() => toLocalDateInputValue(new Date()));
 
   const [rankingTab, setRankingTab] = useState<'vendas' | 'cotacoes' | 'conversao'>('vendas');
-  const [conversionRanking, setConversionRanking] = useState<any[]>([]);
-  const [salesRanking, setSalesRanking] = useState<any[]>([]);
-  const [quotesRanking, setQuotesRanking] = useState<any[]>([]);
-  const [chartData, setChartData] = useState<any[]>([]);
-  const [topVehicles, setTopVehicles] = useState<any[]>([]);
-  const [plansDist, setPlansDist] = useState<any[]>([]);
-  const [segments, setSegments] = useState<any[]>([]);
 
   const themeConfig = getThemeConfig(associationData?.theme || 'emerald');
   const accentHex = themeConfig.primary;
@@ -141,71 +136,110 @@ const Dashboard = () => {
     if (!silent) setLoading(true);
 
     try {
-      const { data: quotesData, error } = await fetchAllRows((from, to) =>
+      const [{ data: quotesData, error }, { data: consData }] = await Promise.all([
+        fetchAllRows((from, to) =>
+          supabase
+            .from('quotes')
+            .select('id, created_at, status, mensalidade, plano_selecionado, modelo, valor_fipe, consultant_id, consultants(id, nome), vehicle_categories(tipo_veiculo)')
+            .eq('association_id', associationData.id)
+            .order('created_at', { ascending: false })
+            .order('id', { ascending: false })
+            .range(from, to)
+        ),
         supabase
-          .from('quotes')
-          .select('id, created_at, status, mensalidade, plano_selecionado, modelo, valor_fipe, consultant_id, consultants(id, nome), vehicle_categories(tipo_veiculo)')
+          .from('consultants')
+          .select('id, nome, ativo')
           .eq('association_id', associationData.id)
-          .order('created_at', { ascending: false })
-          .order('id', { ascending: false })
-          .range(from, to)
-      );
+          .eq('ativo', true)
+          .order('nome'),
+      ]);
 
       if (error) {
         console.error('Erro ao buscar cotações do dashboard:', error);
       }
 
-      const quotes = quotesData || [];
+      setAllQuotes(quotesData || []);
+      if (consData) setConsultantsList(consData);
+    } catch (err) {
+      console.error('Erro geral no Dashboard:', err);
+    } finally {
+      if (!silent) setLoading(false);
+    }
+  }, [associationData?.id]);
 
-      // 1. Funil Comercial & KPIs
-      let novasCount = 0;
-      let negociacaoCount = 0;
-      let propostaEnviadaCount = 0;
-      let convertidasCount = 0;
-      let naoConvertidasCount = 0;
-      let convertedRev = 0;
-      let pipelineRev = 0;
+  const dateRange = useMemo(
+    () => getDateRangeForPreset(periodPreset, customStart, customEnd),
+    [periodPreset, customStart, customEnd]
+  );
 
-      quotes.forEach(q => {
-        const st = normalizeCommercialStatus(q.status);
-        const val = Number(q.mensalidade) || 0;
-        if (st === 'nova') novasCount++;
-        else if (st === 'negociacao') {
-          negociacaoCount++;
-          pipelineRev += val;
-        } else if (st === 'proposta_enviada') {
-          propostaEnviadaCount++;
-          pipelineRev += val;
-        } else if (st === 'convertida') {
-          convertidasCount++;
-          convertedRev += val;
-        } else if (st === 'nao_convertida') {
-          naoConvertidasCount++;
-        }
-      });
+  const quotes = useMemo(
+    () => filterByDateRange(allQuotes, dateRange),
+    [allQuotes, dateRange]
+  );
 
-      const inPipelineCount = negociacaoCount + propostaEnviadaCount;
-      const convRate = quotes.length > 0 ? ((convertidasCount / quotes.length) * 100).toFixed(1) : '0.0';
+  const {
+    kpis,
+    crmFunnel,
+    chartData,
+    salesRanking,
+    quotesRanking,
+    conversionRanking,
+    consultantChart,
+    topVehicles,
+    plansDist,
+    segments,
+  } = useMemo(() => {
+    // 1. Funil Comercial & KPIs
+    let novasCount = 0;
+    let negociacaoCount = 0;
+    let propostaEnviadaCount = 0;
+    let convertidasCount = 0;
+    let naoConvertidasCount = 0;
+    let convertedRev = 0;
+    let pipelineRev = 0;
 
-      setKpis({
-        total: quotes.length,
-        converted: convertidasCount,
-        convertedRevenue: convertedRev,
-        conversionRate: convRate,
-        inPipeline: inPipelineCount,
-        novas: novasCount,
-        pipelineRevenue: pipelineRev,
-      });
+    quotes.forEach((q) => {
+      const st = normalizeCommercialStatus(q.status);
+      const val = Number(q.mensalidade) || 0;
+      if (st === 'nova') novasCount++;
+      else if (st === 'negociacao') {
+        negociacaoCount++;
+        pipelineRev += val;
+      } else if (st === 'proposta_enviada') {
+        propostaEnviadaCount++;
+        pipelineRev += val;
+      } else if (st === 'convertida') {
+        convertidasCount++;
+        convertedRev += val;
+      } else if (st === 'nao_convertida') {
+        naoConvertidasCount++;
+      }
+    });
 
-      setCrmFunnel({
-        novas: novasCount,
-        negociacao: negociacaoCount,
-        proposta_enviada: propostaEnviadaCount,
-        convertidas: convertidasCount,
-        nao_convertidas: naoConvertidasCount,
-      });
+    const inPipelineCount = negociacaoCount + propostaEnviadaCount;
+    const convRate = quotes.length > 0 ? ((convertidasCount / quotes.length) * 100).toFixed(1) : '0.0';
 
-      // 2. Gráfico de Atividade (Últimos 14 dias)
+    const kpisData = {
+      total: quotes.length,
+      converted: convertidasCount,
+      convertedRevenue: convertedRev,
+      conversionRate: convRate,
+      inPipeline: inPipelineCount,
+      novas: novasCount,
+      pipelineRevenue: pipelineRev,
+    };
+
+    const crmFunnelData = {
+      novas: novasCount,
+      negociacao: negociacaoCount,
+      proposta_enviada: propostaEnviadaCount,
+      convertidas: convertidasCount,
+      nao_convertidas: naoConvertidasCount,
+    };
+
+    // 2. Gráfico de Atividade (Últimos 14 dias quando "tudo", ou dias do período)
+    let activityData: { name: string; cotacoes: number; convertidas: number }[] = [];
+    if (periodPreset === 'tudo' || periodPreset === 'ultimos_14_dias') {
       const days: Record<string, { name: string; cotacoes: number; convertidas: number }> = {};
       for (let i = 13; i >= 0; i--) {
         const d = new Date();
@@ -213,7 +247,7 @@ const Dashboard = () => {
         const key = d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
         days[key] = { name: key, cotacoes: 0, convertidas: 0 };
       }
-      quotes.forEach(q => {
+      quotes.forEach((q) => {
         const date = new Date(q.created_at).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
         if (days[date]) {
           days[date].cotacoes++;
@@ -222,155 +256,194 @@ const Dashboard = () => {
           }
         }
       });
-      setChartData(Object.values(days));
-
-      // 3. Ranking Completo dos Consultores (Vendas e Cotações)
-      const consultantsMap: Record<string, { id: string; name: string; quotesCount: number; salesCount: number; revenue: number }> = {};
-
-      quotes.forEach(q => {
-        if (q.consultants && q.consultant_id) {
-          const id = q.consultant_id;
-          const name = (q.consultants as any)?.nome || 'Consultor';
-          if (!consultantsMap[id]) {
-            consultantsMap[id] = { id, name, quotesCount: 0, salesCount: 0, revenue: 0 };
-          }
-          consultantsMap[id].quotesCount++;
-          if (normalizeCommercialStatus(q.status) === 'convertida') {
-            consultantsMap[id].salesCount++;
-            consultantsMap[id].revenue += (Number(q.mensalidade) || 0);
-          }
+      activityData = Object.values(days);
+    } else {
+      const daysMap: Record<string, { name: string; sortKey: string; cotacoes: number; convertidas: number }> = {};
+      quotes.forEach((q) => {
+        if (!q.created_at) return;
+        const d = new Date(q.created_at);
+        if (Number.isNaN(d.getTime())) return;
+        const sortKey = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const name = d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+        if (!daysMap[sortKey]) {
+          daysMap[sortKey] = { name, sortKey, cotacoes: 0, convertidas: 0 };
+        }
+        daysMap[sortKey].cotacoes++;
+        if (normalizeCommercialStatus(q.status) === 'convertida') {
+          daysMap[sortKey].convertidas++;
         }
       });
-
-      const statsList = Object.values(consultantsMap).map(c => {
-        const rate = c.quotesCount > 0 ? (c.salesCount / c.quotesCount) * 100 : 0;
-        return {
-          ...c,
-          convRateNum: rate,
-          convRate: rate.toFixed(1),
-        };
-      });
-
-      // Ranking por Vendas
-      const bySales = [...statsList]
-        .sort((a, b) => b.salesCount - a.salesCount || b.convRateNum - a.convRateNum || b.quotesCount - a.quotesCount)
-        .slice(0, 5)
-        .map((c, i) => ({ pos: i + 1, ...c }));
-      setSalesRanking(bySales);
-
-      // Ranking por Cotações Totais
-      const byQuotes = [...statsList]
-        .sort((a, b) => b.quotesCount - a.quotesCount || b.salesCount - a.salesCount)
-        .slice(0, 5)
-        .map((c, i) => ({ pos: i + 1, ...c }));
-      setQuotesRanking(byQuotes);
-
-      // Ranking por Taxa de Conversão Individual
-      const byConversion = [...statsList]
-        .filter(c => c.quotesCount > 0)
-        .sort((a, b) => b.convRateNum - a.convRateNum || b.salesCount - a.salesCount || b.quotesCount - a.quotesCount)
-        .slice(0, 5)
-        .map((c, i) => ({ pos: i + 1, ...c }));
-      setConversionRanking(byConversion);
-
-      // 4. Veículos em Alta
-      const vehiclesMap: Record<string, { name: string; tipo: string; count: number }> = {};
-      quotes.forEach(q => {
-        if (q.modelo) {
-          if (!vehiclesMap[q.modelo]) {
-            const tipo = (q.vehicle_categories as any)?.tipo_veiculo || 'carro';
-            vehiclesMap[q.modelo] = { name: q.modelo, tipo, count: 0 };
-          }
-          vehiclesMap[q.modelo].count++;
-        }
-      });
-      const topV = Object.values(vehiclesMap)
-        .sort((a, b) => b.count - a.count)
-        .slice(0, 5)
-        .map((v, i) => ({
-          pos: i + 1,
-          name: v.name,
-          tipo: v.tipo === 'moto' ? 'Moto' : v.tipo === 'caminhao' ? 'Caminhão' : 'Carro',
-          conv: v.count,
-        }));
-      setTopVehicles(topV);
-
-      // 5. Planos Convertidos
-      const plansMap: Record<string, number> = {};
-      const convertedQuotes = quotes.filter(q => normalizeCommercialStatus(q.status) === 'convertida');
-      convertedQuotes.forEach(q => {
-        if (q.plano_selecionado) {
-          plansMap[q.plano_selecionado] = (plansMap[q.plano_selecionado] || 0) + 1;
-        }
-      });
-      const totalPlans = convertedQuotes.length || 1;
-      const plansArray = Object.entries(plansMap)
-        .map(([name, count]) => ({
-          name,
-          count,
-          pct: Math.round((count / totalPlans) * 100),
-        }))
-        .sort((a, b) => b.count - a.count);
-
-      const colors = ['bg-blue-500', 'bg-violet-500', 'bg-emerald-500', 'bg-amber-500'];
-      const textColors = ['text-blue-400', 'text-violet-400', 'text-emerald-400', 'text-amber-400'];
-
-      setPlansDist(
-        plansArray.map((p, i) => ({
-          ...p,
-          color: colors[i % colors.length],
-          textColor: textColors[i % textColors.length],
-        }))
-      );
-
-      // 6. Segmentação Geral
-      const segMap: Record<string, { count: number; fipeSum: number }> = {
-        carro: { count: 0, fipeSum: 0 },
-        moto: { count: 0, fipeSum: 0 },
-        caminhao: { count: 0, fipeSum: 0 },
-      };
-      quotes.forEach(q => {
-        const tipo = (q.vehicle_categories as any)?.tipo_veiculo || 'carro';
-        if (segMap[tipo]) {
-          segMap[tipo].count++;
-          segMap[tipo].fipeSum += Number(q.valor_fipe) || 0;
-        }
-      });
-
-      const totalSeg = quotes.length || 1;
-      const segs = [
-        {
-          id: 'carro',
-          Icon: Car,
-          name: 'Carros',
-          pct: `${Math.round((segMap.carro.count / totalSeg) * 100)}%`,
-          avg: segMap.carro.count > 0 ? segMap.carro.fipeSum / segMap.carro.count : 0,
-          color: 'bg-blue-500/10 border-blue-500/20 text-blue-400',
-        },
-        {
-          id: 'moto',
-          Icon: Bike,
-          name: 'Motos',
-          pct: `${Math.round((segMap.moto.count / totalSeg) * 100)}%`,
-          avg: segMap.moto.count > 0 ? segMap.moto.fipeSum / segMap.moto.count : 0,
-          color: 'bg-orange-500/10 border-orange-500/20 text-orange-400',
-        },
-        {
-          id: 'caminhao',
-          Icon: Truck,
-          name: 'Caminhões',
-          pct: `${Math.round((segMap.caminhao.count / totalSeg) * 100)}%`,
-          avg: segMap.caminhao.count > 0 ? segMap.caminhao.fipeSum / segMap.caminhao.count : 0,
-          color: 'bg-amber-500/10 border-amber-500/20 text-amber-400',
-        },
-      ];
-      setSegments(segs);
-    } catch (err) {
-      console.error('Erro geral no Dashboard:', err);
-    } finally {
-      if (!silent) setLoading(false);
+      activityData = Object.values(daysMap)
+        .sort((a, b) => a.sortKey.localeCompare(b.sortKey))
+        .map(({ name, cotacoes, convertidas }) => ({ name, cotacoes, convertidas }));
     }
-  }, [associationData?.id]);
+
+    // 3. Ranking Completo dos Consultores (Vendas, Cotações e Gráfico Comparativo)
+    const consultantsMap: Record<string, { id: string; name: string; quotesCount: number; salesCount: number; revenue: number }> = {};
+
+    consultantsList.forEach((c) => {
+      consultantsMap[c.id] = {
+        id: c.id,
+        name: c.nome || 'Consultor',
+        quotesCount: 0,
+        salesCount: 0,
+        revenue: 0,
+      };
+    });
+
+    quotes.forEach((q) => {
+      if (q.consultants && q.consultant_id) {
+        const id = q.consultant_id;
+        const name = (q.consultants as any)?.nome || 'Consultor';
+        if (!consultantsMap[id]) {
+          consultantsMap[id] = { id, name, quotesCount: 0, salesCount: 0, revenue: 0 };
+        }
+        consultantsMap[id].quotesCount++;
+        if (normalizeCommercialStatus(q.status) === 'convertida') {
+          consultantsMap[id].salesCount++;
+          consultantsMap[id].revenue += Number(q.mensalidade) || 0;
+        }
+      }
+    });
+
+    const statsList = Object.values(consultantsMap).map((c) => {
+      const rate = c.quotesCount > 0 ? (c.salesCount / c.quotesCount) * 100 : 0;
+      return {
+        ...c,
+        convRateNum: rate,
+        convRate: rate.toFixed(1),
+      };
+    });
+
+    const bySales = [...statsList]
+      .sort((a, b) => b.salesCount - a.salesCount || b.convRateNum - a.convRateNum || b.quotesCount - a.quotesCount)
+      .slice(0, 5)
+      .map((c, i) => ({ pos: i + 1, ...c }));
+
+    const byQuotes = [...statsList]
+      .sort((a, b) => b.quotesCount - a.quotesCount || b.salesCount - a.salesCount)
+      .slice(0, 5)
+      .map((c, i) => ({ pos: i + 1, ...c }));
+
+    const byConversion = [...statsList]
+      .filter((c) => c.quotesCount > 0)
+      .sort((a, b) => b.convRateNum - a.convRateNum || b.salesCount - a.salesCount || b.quotesCount - a.quotesCount)
+      .slice(0, 5)
+      .map((c, i) => ({ pos: i + 1, ...c }));
+
+    const chartConsultants = [...statsList]
+      .sort((a, b) => b.quotesCount - a.quotesCount || b.salesCount - a.salesCount)
+      .slice(0, 10)
+      .map((c) => ({
+        name: c.name.split(' ').slice(0, 2).join(' '),
+        fullName: c.name,
+        cotacoes: c.quotesCount,
+        vendas: c.salesCount,
+        conversao: Number(c.convRate),
+      }));
+
+    // 4. Veículos em Alta
+    const vehiclesMap: Record<string, { name: string; tipo: string; count: number }> = {};
+    quotes.forEach((q) => {
+      if (q.modelo) {
+        if (!vehiclesMap[q.modelo]) {
+          const tipo = (q.vehicle_categories as any)?.tipo_veiculo || 'carro';
+          vehiclesMap[q.modelo] = { name: q.modelo, tipo, count: 0 };
+        }
+        vehiclesMap[q.modelo].count++;
+      }
+    });
+    const topV = Object.values(vehiclesMap)
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 5)
+      .map((v, i) => ({
+        pos: i + 1,
+        name: v.name,
+        tipo: v.tipo === 'moto' ? 'Moto' : v.tipo === 'caminhao' ? 'Caminhão' : 'Carro',
+        conv: v.count,
+      }));
+
+    // 5. Planos Convertidos
+    const plansMap: Record<string, number> = {};
+    const convertedQuotes = quotes.filter((q) => normalizeCommercialStatus(q.status) === 'convertida');
+    convertedQuotes.forEach((q) => {
+      if (q.plano_selecionado) {
+        plansMap[q.plano_selecionado] = (plansMap[q.plano_selecionado] || 0) + 1;
+      }
+    });
+    const totalPlans = convertedQuotes.length || 1;
+    const plansArray = Object.entries(plansMap)
+      .map(([name, count]) => ({
+        name,
+        count,
+        pct: Math.round((count / totalPlans) * 100),
+      }))
+      .sort((a, b) => b.count - a.count);
+
+    const colors = ['bg-blue-500', 'bg-violet-500', 'bg-emerald-500', 'bg-amber-500'];
+    const textColors = ['text-blue-400', 'text-violet-400', 'text-emerald-400', 'text-amber-400'];
+
+    const plansData = plansArray.map((p, i) => ({
+      ...p,
+      color: colors[i % colors.length],
+      textColor: textColors[i % textColors.length],
+    }));
+
+    // 6. Segmentação Geral
+    const segMap: Record<string, { count: number; fipeSum: number }> = {
+      carro: { count: 0, fipeSum: 0 },
+      moto: { count: 0, fipeSum: 0 },
+      caminhao: { count: 0, fipeSum: 0 },
+    };
+    quotes.forEach((q) => {
+      const tipo = (q.vehicle_categories as any)?.tipo_veiculo || 'carro';
+      if (segMap[tipo]) {
+        segMap[tipo].count++;
+        segMap[tipo].fipeSum += Number(q.valor_fipe) || 0;
+      }
+    });
+
+    const totalSeg = quotes.length || 1;
+    const segs = [
+      {
+        id: 'carro',
+        Icon: Car,
+        name: 'Carros',
+        pct: `${Math.round((segMap.carro.count / totalSeg) * 100)}%`,
+        avg: segMap.carro.count > 0 ? segMap.carro.fipeSum / segMap.carro.count : 0,
+        color: 'bg-blue-500/10 border-blue-500/20 text-blue-400',
+      },
+      {
+        id: 'moto',
+        Icon: Bike,
+        name: 'Motos',
+        pct: `${Math.round((segMap.moto.count / totalSeg) * 100)}%`,
+        avg: segMap.moto.count > 0 ? segMap.moto.fipeSum / segMap.moto.count : 0,
+        color: 'bg-orange-500/10 border-orange-500/20 text-orange-400',
+      },
+      {
+        id: 'caminhao',
+        Icon: Truck,
+        name: 'Caminhões',
+        pct: `${Math.round((segMap.caminhao.count / totalSeg) * 100)}%`,
+        avg: segMap.caminhao.count > 0 ? segMap.caminhao.fipeSum / segMap.caminhao.count : 0,
+        color: 'bg-amber-500/10 border-amber-500/20 text-amber-400',
+      },
+    ];
+
+    return {
+      kpis: kpisData,
+      crmFunnel: crmFunnelData,
+      chartData: activityData,
+      salesRanking: bySales,
+      quotesRanking: byQuotes,
+      conversionRanking: byConversion,
+      consultantChart: chartConsultants,
+      topVehicles: topV,
+      plansDist: plansData,
+      segments: segs,
+    };
+  }, [quotes, consultantsList, periodPreset]);
 
   useEffect(() => {
     if (!associationData?.id) return;
@@ -438,7 +511,31 @@ const Dashboard = () => {
             Visão Global
           </h1>
         </div>
-        <div className="flex items-center gap-2 self-start sm:self-auto relative z-10">
+        <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto relative z-10">
+          {/* Seletor de Período */}
+          <div className="flex items-center gap-1.5 bg-[#0b1224]/90 border border-white/15 rounded-xl px-3 py-2 text-xs text-zinc-200">
+            <Calendar size={14} className="text-zinc-400 shrink-0" />
+            <select
+              value={periodPreset}
+              onChange={(e) => setPeriodPreset(e.target.value as PeriodPreset)}
+              className="bg-transparent text-xs font-bold text-white outline-none cursor-pointer pr-1"
+            >
+              {PERIOD_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value} className="bg-[#0b1224] text-white">
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <Link
+            to="/ranking"
+            className="px-3.5 py-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-md"
+          >
+            <Trophy size={14} />
+            <span className="hidden md:inline">Ranking & Controle</span>
+          </Link>
+
           <button
             type="button"
             onClick={() => handleOpenAiAssistant('Resumo completo da operação comercial')}
@@ -463,6 +560,26 @@ const Dashboard = () => {
           </button>
         </div>
       </div>
+
+      {periodPreset === 'personalizado' && (
+        <div className="flex flex-wrap items-center gap-2.5 p-3 rounded-xl bg-white/[0.03] border border-white/10 text-xs">
+          <span className="text-zinc-400 font-bold uppercase text-[10px]">Período Personalizado:</span>
+          <input
+            type="date"
+            value={customStart}
+            onChange={(e) => setCustomStart(e.target.value)}
+            className="bg-black/40 border border-white/10 rounded-lg px-2.5 py-1.5 text-white outline-none"
+          />
+          <span className="text-zinc-500">até</span>
+          <input
+            type="date"
+            value={customEnd}
+            onChange={(e) => setCustomEnd(e.target.value)}
+            className="bg-black/40 border border-white/10 rounded-lg px-2.5 py-1.5 text-white outline-none"
+          />
+          <span className="text-[11px] text-zinc-400 ml-auto font-mono">{dateRange.label}</span>
+        </div>
+      )}
 
       {loading ? (
         <div className="flex items-center justify-center h-64">
@@ -670,8 +787,10 @@ const Dashboard = () => {
               <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-transparent to-transparent pointer-events-none" />
               <div className="mb-4 md:mb-8 relative z-10 flex justify-between items-center">
                 <div>
-                  <h3 className="premium-label text-slate-400">Atividade — Últimos 14 dias</h3>
-                  <p className="text-xs text-zinc-400 mt-0.5">Evolução diária de cotações geradas vs vendas</p>
+                  <h3 className="premium-label text-slate-400">
+                    Atividade — {periodPreset === 'tudo' ? 'Últimos 14 dias' : dateRange.label}
+                  </h3>
+                  <p className="text-xs text-zinc-400 mt-0.5">Evolução de cotações geradas vs vendas</p>
                 </div>
                 <div className="hidden sm:flex space-x-4">
                   <div className="flex items-center space-x-2">
@@ -852,17 +971,98 @@ const Dashboard = () => {
                 )}
               </div>
 
-              <div className="mt-4 pt-3 border-t border-white/5 flex items-center justify-between">
+              <div className="mt-4 pt-3 border-t border-white/5 flex items-center justify-between gap-2 flex-wrap">
+                <Link
+                  to="/ranking"
+                  className="text-xs text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1 group"
+                >
+                  <span>Controle Completo & Gráficos</span>
+                  <ChevronRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
+                </Link>
                 <Link
                   to="/consultants"
                   className="text-xs text-blue-400 hover:text-blue-300 font-semibold flex items-center gap-1 group"
                 >
-                  <span>Gerenciar Equipe ({formatNumber(currentRanking.length)} exibidos)</span>
+                  <span>Equipe ({formatNumber(currentRanking.length)})</span>
                   <ChevronRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
                 </Link>
               </div>
             </motion.div>
           </div>
+
+          {/* ── Gráfico Comparativo dos Consultores (Cotações x Vendas) ── */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.62, duration: 0.4 }}
+            className="glass-card p-5 md:p-6 relative overflow-hidden"
+            style={{ background: `linear-gradient(135deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0) 100%)` }}
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-3 border-b border-white/5">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
+                  <BarChart3 size={18} />
+                </div>
+                <div>
+                  <h3 className="text-sm font-black text-white uppercase tracking-wider">
+                    Gráfico dos Consultores — Cotações x Vendas
+                  </h3>
+                  <p className="text-xs text-zinc-400">
+                    Comparativo individual no período: <span className="text-zinc-200 font-semibold">{dateRange.label}</span>
+                  </p>
+                </div>
+              </div>
+
+              <Link
+                to="/ranking"
+                className="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-white flex items-center gap-1.5 self-start sm:self-auto transition-all"
+              >
+                <Trophy size={13} className="text-amber-400" />
+                <span>Abrir Ranking & Histórico dos Consultores</span>
+                <ChevronRight size={14} />
+              </Link>
+            </div>
+
+            {consultantChart.length === 0 ? (
+              <div className="h-[220px] flex items-center justify-center text-xs text-zinc-500">
+                Nenhum dado de consultor encontrado para este período.
+              </div>
+            ) : (
+              <div className="h-[250px] md:h-[280px] w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={consultantChart} margin={{ top: 10, right: 12, left: -16, bottom: 10 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
+                    <XAxis
+                      dataKey="name"
+                      stroke="rgba(255,255,255,0.1)"
+                      tick={{ fill: '#cbd5e1', fontSize: 11 }}
+                      tickLine={false}
+                      axisLine={false}
+                    />
+                    <YAxis
+                      stroke="rgba(255,255,255,0.1)"
+                      tick={{ fill: '#94a3b8', fontSize: 11 }}
+                      tickLine={false}
+                      axisLine={false}
+                      allowDecimals={false}
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: '#0b1224',
+                        borderColor: 'rgba(255,255,255,0.15)',
+                        borderRadius: '12px',
+                        fontSize: '12px',
+                        color: '#fff',
+                      }}
+                    />
+                    <Legend wrapperStyle={{ fontSize: '12px' }} />
+                    <Bar dataKey="cotacoes" name="Cotações Geradas" fill="#3b82f6" radius={[6, 6, 0, 0]} maxBarSize={36} />
+                    <Bar dataKey="vendas" name="Vendas Convertidas" fill="#10b981" radius={[6, 6, 0, 0]} maxBarSize={36} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            )}
+          </motion.div>
 
           {/* ── Cote AI Manager Hub Card ──────────────────────────── */}
           <motion.div

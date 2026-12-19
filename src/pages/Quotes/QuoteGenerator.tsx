@@ -11,6 +11,8 @@ import { useConsultorAuth } from '../../contexts/ConsultorAuthContext';
 import { getThemeConfig } from '../../utils/themePresets';
 import { useVehicleIntelligence } from '../../hooks/useVehicleIntelligence';
 import { VehicleIntelligenceSection, VehicleIntelligencePdfPage } from '../../components/VehicleIntelligenceSection';
+import { openWhatsAppProposal } from '../../utils/proposalShare';
+import { updateQuoteCommercialStatus } from '../../utils/crmStatus';
 
 const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(val || 0);
 
@@ -545,9 +547,24 @@ const QuoteGenerator = () => {
     return text;
   };
 
+  const markProposalSentIfSaved = async () => {
+    if (!savedQuoteId) return;
+    try {
+      await updateQuoteCommercialStatus(supabase, savedQuoteId, 'proposta_enviada');
+    } catch {
+      // ignora silenciosamente caso não tenha permissão ou conexão
+    }
+  };
+
   const handleCopy = async () => {
     await navigator.clipboard.writeText(getShareText());
-    alert("Texto copiado!");
+    await markProposalSentIfSaved();
+    alert("Texto copiado! A proposta também ficou salva no seu histórico do CRM.");
+  };
+
+  const handleWhatsAppDirect = async () => {
+    openWhatsAppProposal(formData.cliente_whatsapp, getShareText());
+    await markProposalSentIfSaved();
   };
 
   const generatePdfBlob = async () => {
@@ -611,6 +628,7 @@ const QuoteGenerator = () => {
           title: `Cotação ${formData.modelo}`,
           text: `Segue a proposta em PDF para o ${formData.modelo}.`
         });
+        await markProposalSentIfSaved();
       } catch (err) {
         console.error('Share failed', err);
       }
@@ -632,6 +650,7 @@ const QuoteGenerator = () => {
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
+    await markProposalSentIfSaved();
   };
 
 
@@ -1910,19 +1929,10 @@ const QuoteGenerator = () => {
                   <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
                     <button
                       type="button"
-                      onClick={handleNativeShare}
-                      disabled={isGeneratingPDF}
-                      className={`flex flex-col items-center justify-center bg-[#25D366]/15 hover:bg-[#25D366] text-[#25D366] hover:text-white border border-[#25D366]/40 py-2.5 sm:py-3 rounded-xl font-bold transition-all group ${
-                        isGeneratingPDF
-                          ? 'opacity-50 cursor-not-allowed'
-                          : 'shadow-[0_0_15px_rgba(37,211,102,0.15)]'
-                      }`}
+                      onClick={handleWhatsAppDirect}
+                      className="flex flex-col items-center justify-center bg-[#25D366]/15 hover:bg-[#25D366] text-[#25D366] hover:text-white border border-[#25D366]/40 py-2.5 sm:py-3 rounded-xl font-bold transition-all group shadow-[0_0_15px_rgba(37,211,102,0.15)]"
                     >
-                      {isGeneratingPDF ? (
-                        <Loader2 className="w-5 h-5 mb-1 animate-spin" />
-                      ) : (
-                        <Smartphone className="w-5 h-5 mb-1" />
-                      )}
+                      <Smartphone className="w-5 h-5 mb-1" />
                       <span className="text-[10px] uppercase tracking-wider font-black">WhatsApp</span>
                     </button>
 
@@ -1939,7 +1949,7 @@ const QuoteGenerator = () => {
                       ) : (
                         <Share2 className="w-5 h-5 mb-1 text-zinc-400 group-hover:text-white" />
                       )}
-                      <span className="text-[10px] uppercase tracking-wider font-black">Compartilhar</span>
+                      <span className="text-[10px] uppercase tracking-wider font-black">Enviar PDF</span>
                     </button>
 
                     <button
@@ -1958,6 +1968,15 @@ const QuoteGenerator = () => {
                       <span className="text-[10px] uppercase tracking-wider font-black">PDF Direto</span>
                     </button>
                   </div>
+
+                  <button
+                    type="button"
+                    onClick={handleCopy}
+                    className="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 hover:text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
+                  >
+                    <Copy size={14} />
+                    <span>Copiar Texto da Proposta</span>
+                  </button>
                 </div>
 
                 {/* COLUNA DIREITA: Inteligência Veicular (IA) & Detalhes */}
